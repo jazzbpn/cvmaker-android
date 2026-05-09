@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?selectableItemBackground">
+
+    <LinearLayout
+        android:id="@+id/linear_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="5dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="5dp"
+        android:layout_marginBottom="10dp"
+        android:orientation="vertical"
+        android:background="@color/transparent_light_black"
+        android:paddingLeft="@dimen/card_margin"
+        android:paddingRight="@dimen/card_margin">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp">
+
+            <ImageView
+                android:id="@+id/drag_image_view"
+                android:layout_width="35dp"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:padding="@dimen/card_margin"
+                app:srcCompat="@drawable/ic_drag"
+                app:tint="@color/white" />
+
+        </RelativeLayout>
+
+        <EditText
+            android:id="@+id/companyName"
+            android:text="tootle.today"
+            style="@style/editTextStyle"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:hint="@string/company_name"
+            android:inputType="textCapWords" />
+
+        <EditText
+            android:id="@+id/jobTitle"
+            android:text="Android Developer"
+            style="@style/editTextStyle"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:hint="@string/jop_title"
+            android:inputType="textCapWords" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText
+                android:id="@+id/startDate"
+                style="@style/editTextStyle"
+                android:text="1/8/2016"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:hint="@string/start_date"
+                android:inputType="text" />
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="55dp" />
+
+            <EditText
+                android:id="@+id/endDate"
+                android:text="1/8/2016"
+                style="@style/editTextStyle"
+                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:hint="@string/end_date"
+                android:inputType="text" />
+
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/summary"
+            android:text="Summary about my job. Summary about my job. "
+            style="@style/editTextStyle"
+            android:layout_width="match_parent"
+            android:minHeight="150dp"
+            android:layout_height="wrap_content"
+            android:inputType="textMultiLine|textCapSentences"
+            android:gravity="left|top"
+            android:hint="@string/my_summary" />
+
+    </LinearLayout>
+
+</FrameLayout>

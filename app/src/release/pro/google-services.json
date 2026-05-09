@@ -1,0 +1,79 @@
+{
+  "project_info": {
+    "project_number": "430868467222",
+    "firebase_url": "https://cv-maker-7077c.firebaseio.com",
+    "project_id": "cv-maker-7077c",
+    "storage_bucket": "cv-maker-7077c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:430868467222:android:b00684874c7304f9",
+        "android_client_info": {
+          "package_name": "com.mobotechnology.cvmaker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "430868467222-4gejonk7nbsejsussc3sb5mfhod1pg9e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mobotechnology.cvmaker",
+            "certificate_hash": "7abdb73a4eda65c1dd7ca0bfbb8392c4c42e19d9"
+          }
+        },
+        {
+          "client_id": "430868467222-vtn165ld1aiiqq3rjhtltnfniataunpl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mobotechnology.cvmaker",
+            "certificate_hash": "c9519cb656460ff58452aa32490f0f64499981f5"
+          }
+        },
+        {
+          "client_id": "430868467222-fo3ki1e3bd5r43s14fe12m3k6bhp4pdt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mobotechnology.cvmaker",
+            "certificate_hash": "f3e2aad4c82da8e82b7f22632ff50a851d1f7088"
+          }
+        },
+        {
+          "client_id": "430868467222-qfuiqkdcve5uhfknff6e974cpodapmdr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mobotechnology.cvmaker",
+            "certificate_hash": "44c11cf69585d181d1e38e94f2f56a80b5da8798"
+          }
+        },
+        {
+          "client_id": "430868467222-vspjl9nvues87kf3sl07qenbgdlm1dj5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-oCB6Eb_v9H_xJprru-yl8OVnr3XJGUM"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "430868467222-vspjl9nvues87kf3sl07qenbgdlm1dj5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

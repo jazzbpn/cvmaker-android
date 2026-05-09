@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/primary"
+        android:fadeScrollbars="false"
+        android:scrollbarSize="1dp"
+        android:scrollbars="vertical"
+        android:scrollbarThumbVertical="@color/transparent_light_white">
+
+        <!--<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"-->
+        <!--xmlns:app="http://schemas.android.com/apk/res-auto"-->
+        <!--xmlns:tools="http://schemas.android.com/tools"-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:id="@+id/scroll_view"-->
+        <!--android:scrollbarThumbVertical="@color/transparent_light_white"-->
+        <!--android:background="@color/primary"-->
+        <!--android:fadeScrollbars="false"-->
+        <!--android:scrollbarSize="2dp"-->
+        <!--android:layout_height="match_parent">-->
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:descendantFocusability="blocksDescendants"
+            android:layout_height="match_parent">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                tools:context=".module.premium.SubscribeActivity"
+                tools:showIn="@layout/activity_subscribe">
+
+                <!--<LinearLayout-->
+                <!--android:layout_width="match_parent"-->
+                <!--android:layout_height="wrap_content"-->
+                <!--android:background="@color/primary"-->
+                <!--android:orientation="vertical"-->
+                <!--android:visibility="visible">-->
+
+                <!--<TextView-->
+                <!--android:id="@+id/textTitle"-->
+                <!--android:layout_width="match_parent"-->
+                <!--android:layout_height="wrap_content"-->
+                <!--android:layout_marginLeft="16dp"-->
+                <!--android:layout_marginRight="16dp"-->
+                <!--android:lineSpacingExtra="10dp"-->
+                <!--android:layout_marginTop="16dp"-->
+                <!--android:text="@string/premiumFeatureMessage"-->
+                <!--android:textColor="@color/white"-->
+                <!--android:textSize="14sp" />-->
+
+
+                <!--</LinearLayout>-->
+
+                <include layout="@layout/content_subscribe_header" />
+
+                <include layout="@layout/content_subscribe_user_data" />
+
+                <include layout="@layout/content_subscribe_features" />
+
+                <include layout="@layout/content_subscribe_user_rating" />
+
+                <include layout="@layout/content_subscribe_user_faqs" />
+
+                <include layout="@layout/content_subscribe_user_pay" />
+
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:animateLayoutChanges="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:animateLayoutChanges="true"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/image_scroll"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:animateLayoutChanges="true"
+                android:padding="@dimen/fab_margin"
+                app:srcCompat="@drawable/ic_down" />
+
+        </RelativeLayout>
+
+    </FrameLayout>
+
+</RelativeLayout>
+
+

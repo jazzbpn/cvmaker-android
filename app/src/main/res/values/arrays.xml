@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- todo Never change this default values caused used in LanguageUtils class after the language is selected -->
+    <!-- todo Never change this language positions -->
+    <string-array name="languageItems">
+        <item>English</item>
+        <item>Afrikaans</item>
+        <item>Arabic</item>
+        <item>Bengali</item>
+<!--        <item>Chinese-(Simplified)</item>-->
+<!--        <item>Chinese-(Traditional)</item>-->
+        <item>French</item>
+        <item>German</item>
+        <item>Hindi</item>
+        <item>Indonesian</item>
+        <item>Italian</item>
+        <item>Japanese</item>
+        <item>Javanese</item>
+        <item>Korean</item>
+        <item>Malay</item>
+        <item>Marathi</item>
+        <item>Portuguese</item>
+        <item>Romanian</item>
+        <item>Russian</item>
+        <item>Spanish</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Thai</item>
+        <item>Turkish</item>
+        <item>Urdu</item>
+        <item>Vietnamese</item>
+        <item>Zulu</item>
+    </string-array>
+
+    <!-- TODO  ====================================================LETTER-ID========================================== -->
+
+    <!-- TODO  ====================================================COLOR========================================== -->
+    <array name="letter_color">
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-11-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-21-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-31-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-41-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-51-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-61-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-71-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-81-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-91-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-101-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-111-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-121-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-131-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-141-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-151-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-161-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-171-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-181-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+        <!-- TODO @read LETTER-COLOR-191-->
+        <item>#fbdc2966</item>
+        <item>#cc550000</item>
+        <item>#cb000e66</item>
+        <item>#ca047700</item>
+        <item>#cc885d00</item>
+        <item>#99990008</item>
+        <item>#cba0af00</item>
+        <item>#cb5701ba</item>
+        <item>#cdc502cc</item>
+        <item>#99e40101</item>
+
+    </array>
+
+</resources>

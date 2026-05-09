@@ -1,0 +1,41 @@
+// TODO MUST: STORE LISTING
+
+// TODO Change localization properties in store listing for indonesia, french, bengali, portuguese, russian, South-African, Spanish, German
+// TODO Store listing analysis and optimization https://play.google.com/console/u/0/developers/5471290003183242567/app/4972482225746155864/reporting/acquisition/overview?dateRange=2022_10_15-2022_11_13
+// TODO MUST_ASAP: Change the logo in the play store issue with some shadow and Corner-Radius.
+// TODO MUST_ASAP: You need to optimize for google ads too.
+
+
+
+// todo remove unnecessary coding via problems beside logcat
+// todo Warning: The 'kotlin-android-extensions' Gradle plugin is deprecated. Please use this migration guide (https://goo.gle/kotlin-android-extensions-deprecation) to start working with View Binding (https://developer.android.com/topic/libraries/view-binding) and the 'kotlin-parcelize' plugin.
+FUTURE:
+RESEARCH NEEDED: For Arabic and Urdu that implement RTL
+Missing Languages:
+6. Arabic – 273 million speakers
+11. Urdu – 170 million speakers
+14. Punjabi – 100 million speakers
+15. Javanese – 84 million speakers
+
+// See ONE WEEK report for china users and if it do not shows any progress upload apk to Huawei App Market Store for china.
+// @READ After changing the languages to other lang and rollback to english and see the pdf the subtitle remains unchanged because it will be saved in local storage once it load for next time.
+
+1. The developer of play-services-safetynet (com.google.android.gms:play-services-safetynet) added
+the following note to SDK version 17.0.0:
+The SafetyNet Attestation API is being discontinued and replaced by the new Play Integrity API.
+ Begin migration as soon as possible to avoid user disruption. The Play Integrity API includes
+ all the integrity signals that SafetyNet Attestation offers and more, like Google Play licensing
+ and better error messaging. Learn more and start migrating at https://developer.android.com/training/safetynet/deprecation-timeline
+
+Learn more about the SDKs that you're using and make informed SDK choices with Google Play SDK Index.
+
+// TODO FUTURE Start working on Warning
+// TODO FUTURE when developing for Android 7.0 or higher versions, make sure to use formatters instead of hard coding numbers and date strings.
+// TODO FUTURE Add 20 more templates reusing same templates - FUTURE IS GONE NICE
+// TODO MUST: Plan to work on adaptive banners too.
+// TODO MUST: Arabic language app usage flow left to right animation to RTL - FUTURE IS GONE NICE
+// TODO MUST: Arabic language Letter Content is only translate in english - FUTURE IS GONE NICE
+
+// TODO MUST: ARABIC language check via fiverr users test.
+// TODO MUST: Weather to setup urdu as language.
+

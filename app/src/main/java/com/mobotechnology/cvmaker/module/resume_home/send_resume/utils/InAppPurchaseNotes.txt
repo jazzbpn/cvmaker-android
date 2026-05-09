@@ -1,0 +1,10 @@
+1. startSetup
+2. OnIabSetupFinishedListener , onIabSetupFinished
+3. queryInventoryAsync(mGotInventoryListener)
+4. QueryInventoryFinishedListener , onQueryInventoryFinished
+5. consumeAsync
+6. OnConsumeFinishedListener , onConsumeFinished
+
+
+1. launchPurchaseFlow
+2. OnIabPurchaseFinishedListener , onIabPurchaseFinished

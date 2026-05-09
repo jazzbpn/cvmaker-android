@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/layout_pdf_bg"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:context=".module.resume_home.send_resume.SendActivity"
+    tools:showIn="@layout/activity_send">
+
+    <!--<android.support.v4.widget.NestedScrollView-->
+    <!--android:layout_width="match_parent"-->
+    <!--android:layout_height="match_parent">-->
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--        <com.github.barteksc.pdfviewer.PDFView-->
+        <!--            android:id="@+id/pdfView"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="match_parent"-->
+        <!--            android:layout_marginStart="@dimen/activity_horizontal_margin"-->
+        <!--            android:layout_marginLeft="@dimen/activity_horizontal_margin"-->
+        <!--            android:layout_marginTop="@dimen/activity_horizontal_margin"-->
+        <!--            android:layout_marginBottom="@dimen/activity_horizontal_margin"-->
+        <!--            android:layout_marginEnd="@dimen/activity_horizontal_margin"-->
+        <!--            android:layout_marginRight="@dimen/activity_horizontal_margin"-->
+        <!--            android:background="@color/layout_pdf_bg2" />-->
+
+        <com.ortiz.touchview.TouchImageView
+            android:id="@+id/pdfView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="@dimen/activity_horizontal_margin"
+            android:layout_marginLeft="@dimen/activity_horizontal_margin"
+            android:layout_marginTop="@dimen/activity_horizontal_margin"
+            android:layout_marginBottom="@dimen/activity_horizontal_margin"
+            android:layout_marginEnd="@dimen/activity_horizontal_margin"
+            android:layout_marginRight="@dimen/activity_horizontal_margin"
+            android:background="@color/layout_pdf_bg2" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/grey_background"
+            android:scrollbars="vertical"
+            android:visibility="gone" />
+
+
+    </RelativeLayout>
+
+    <!--</android.support.v4.widget.NestedScrollView>-->
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

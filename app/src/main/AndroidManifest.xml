@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:dist="http://schemas.android.com/apk/distribution"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission
+        android:name="android.permission.MANAGE_DOCUMENTS"
+        tools:ignore="ProtectedPermissions" /> <!-- [START gcm_permission] -->
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+
+    <application
+        android:name=".singleton.AppSingleton"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="${appIcon}"
+        android:label="${applicationLabel}"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        tools:replace="android:label">
+
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true"/>
+
+        <activity
+            android:name=".module.other.language.LanguageActivity"
+            android:label="@string/title_activity_open_cv_file"
+            android:screenOrientation="portrait"
+            android:theme="@style/LetterGradientTheme"/>
+        <activity
+            android:name=".module.resume_home.unlock_template.UnlockTemplateActivity"
+            android:label="@string/unlock_template"
+            android:theme="@style/CvGeneratorTheme" />
+
+<!--        <property-->
+<!--            tools:replace="android:resource"-->
+<!--            android:name="android.adservices.AD_SERVICES_CONFIG"-->
+<!--            android:resource="@xml/ga_ad_services_config"/>-->
+
+        <meta-data
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/ga_ad_services_config"
+            tools:replace="android:resource"/>
+
+        <!-- Add the configuration for ad services -->
+        <property android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/ad_services_config" />
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-1830506164977974~2718988798" /> <!-- android:theme="@android:style/Theme.Translucent" -->
+
+        <activity
+            android:name="com.google.android.gms.ads.AdActivity"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            tools:replace="android:theme" /> <!-- Declaring Service in Manifest -->
+        <service android:name=".singleton.AdsServices" /> <!-- [START firebase_service] [START firebase_iid_service] -->
+        <service
+            android:name=".fcm.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service> <!-- <service android:name=".fcm.MyFirebaseInstanceIDService"> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="com.google.firebase.INSTANCE_ID_EVENT" /> -->
+        <!-- </intent-filter> -->
+        <!-- </service> -->
+        <!-- [END firebase_iid_service] [END firebase_service] -->
+        <!-- Firebase Performance -->
+        <meta-data
+            android:name="firebase_performance_logcat_enabled"
+            android:value="true" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="false" /> <!-- Facebook Stuffs Initialization -->
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />
+
+<!--        <activity-->
+<!--            android:name="com.facebook.FacebookActivity"-->
+<!--            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"-->
+<!--            android:label="@string/app_name"-->
+<!--            android:theme="@style/com_facebook_activity_theme"-->
+<!--            tools:replace="android:theme" />-->
+<!--        <activity-->
+<!--            android:name="com.facebook.CustomTabActivity"-->
+<!--            android:exported="true">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.VIEW" />-->
+
+<!--                <category android:name="android.intent.category.DEFAULT" />-->
+<!--                <category android:name="android.intent.category.BROWSABLE" />-->
+
+<!--                <data-->
+<!--                    android:scheme="@string/fb_login_protocol_scheme"-->
+<!--                    tools:ignore="ManifestResource" />-->
+<!--            </intent-filter>-->
+<!--        </activity>-->
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" /> <!-- <activity -->
+        <!-- android:name=".module.other.slider.SliderActivity" -->
+        <!-- android:screenOrientation="portrait" -->
+        <!-- android:theme="@style/AppTheme.NoActionBar"> -->
+        <!-- </activity> -->
+        <activity
+            android:name=".module.sign_in.login.LoginActivity"
+            android:label="@string/login"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.main.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme">
+
+            <!-- <meta-data -->
+            <!-- android:name="android.app.lib_name" -->
+            <!-- android:value="" /> -->
+        </activity>
+        <activity
+            android:name=".module.main.SplashActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".module.resume_home.section.SectionActivity"
+            android:label="${applicationLabel}"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
+        </activity>
+        <activity
+            android:name=".module.other.exported_resume.ExportedResumeActivity"
+            android:label="@string/title_activity_open_cv_file"
+            android:screenOrientation="portrait"
+            android:theme="@style/LetterGradientTheme" />
+        <activity
+            android:name=".module.resume_home.resume_preview.PDFPreviewActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.other.list_template.TemplateChooserActivity"
+            android:label="@string/title_activity_template_chooser"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.form.about.AboutActivity"
+            android:label="@string/title_activity_about"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.form.education.EducationActivity"
+            android:label="@string/title_activity_education"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.form.other_info.AdditionalInfoActivity"
+            android:label="@string/title_activity_additional_info"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.form.experience.ExperienceActivity"
+            android:label="@string/title_activity_experience"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.form.projects.ProjectActivity"
+            android:label="@string/title_activity_project"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.resume_home.send_resume.SendActivity"
+            android:label="@string/title_activity_send"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.letters.cover_letter.CoverLetterActivity"
+            android:label="@string/title_activity_cover_letter"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.other.interview_qn.InterviewQnActivity"
+            android:label="@string/title_activity_interview_qn"
+            android:screenOrientation="portrait"
+            android:theme="@style/LetterGradientTheme" />
+        <activity
+            android:name=".module.other.open_website.WebsiteActivity"
+            android:label="@string/title_activity_website"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.premium.SubscribeActivity"
+            android:label="@string/title_activity_subscribe"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.other.app_feedback.FeedbackActivity"
+            android:label="@string/send_feedback"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.settings.settings_user.AppSettings"
+            android:label="@string/title_activity_user_settings"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.form.signature.UserSignatureActivity"
+            android:label="@string/title_activity_user_signature"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".module.sign_in.account.AccountActivity"
+            android:label="@string/title_activity_account"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.sign_in.about_app.AboutAppActivity"
+            android:label="@string/title_activity_about_app"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.other.tutorial.TutorialActivity"
+            android:label="@string/title_activity_tutorial"
+            android:screenOrientation="portrait"
+            android:theme="@style/VideoTutorialTheme" />
+        <activity
+            android:name=".module.letters.letter_grid.LetterListingActivity"
+            android:exported="false"
+            android:label="@string/choose_cover_letter"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".module.letters.other_letters.OtherLettersActivity"
+            android:label="@string/letters"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.letters.preview.PreviewLetter"
+            android:label="@string/preview_letter"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+        <activity
+            android:name=".module.premium.StoreActivity"
+            android:label="@string/store"
+            android:screenOrientation="portrait"
+            android:theme="@style/CvGeneratorTheme" />
+    </application>
+
+</manifest>

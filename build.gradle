@@ -1,0 +1,87 @@
+//// Top-level build file where you can add configuration options common to all sub-projects/modules.
+//
+//buildscript {
+//    ext.kotlin_version = '1.6.21'
+//    repositories {
+//        google()
+////        mavenCentral() // TODO shows some build issue XXX
+//        jcenter()
+//
+//        maven {
+//            url 'https://maven.google.com/'
+//            name 'Google'
+//        }
+//    }
+//    dependencies {
+//        classpath 'com.android.tools.build:gradle:8.5.2'
+////        classpath 'com.android.tools.build:gradle:4.2.2'
+////        classpath 'com.google.gms:google-services:4.3.14'
+//        classpath 'com.google.gms:google-services:4.4.2'
+//        classpath 'com.google.firebase:firebase-plugins:2.0.0'
+////        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.6.0' // TODO @read Expected file collection to contain exactly one file, however, it contains no files.
+//        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.3'
+//        classpath 'com.jakewharton:butterknife-gradle-plugin:10.2.2'
+//        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"  // TODO shows some build issue XXX
+//
+//    }
+//}
+//
+//allprojects {
+//    repositories {
+//        google()
+//        maven {
+//            url 'https://maven.google.com/'
+//            name 'Google'
+//        }
+//        maven { url 'https://maven.google.com/' } // https://github.com/barteksc/AndroidPdfViewer/issues/755
+////        mavenCentral()
+//        jcenter()
+//        maven { url "https://jitpack.io" } /** SpotLight Library **/
+//
+//    }
+//}
+//
+//task clean(type: Delete) {
+//    delete rootProject.buildDir
+//}
+//
+
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    ext.kotlin_version = '1.6.21'
+
+    repositories {
+        google()
+        jcenter() // Deprecated, use with caution
+
+        maven { url 'https://maven.google.com/' } // Already covered by google()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.5.2'
+        classpath 'com.google.gms:google-services:4.4.2'
+
+        // ✅ Use this for Crashlytics instead of outdated firebase-plugins
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.3'
+
+        // ❌ Recommended: REMOVE - this is deprecated and no longer required
+        // classpath 'com.google.firebase:firebase-plugins:2.0.0'
+
+        classpath 'com.jakewharton:butterknife-gradle-plugin:10.2.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter() // Deprecated, but still necessary for some old libs
+
+        maven { url "https://jitpack.io" } // Custom libraries like SpotLight
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

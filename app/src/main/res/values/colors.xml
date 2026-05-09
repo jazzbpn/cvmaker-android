@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorAccent">#FF4081</color>
+
+    <!--Resume Theme Color-->
+    <color name="primary">#018C7F</color>
+    <color name="primary_dark">#00796B</color>
+    <color name="primary_dark_price">#CB00423A</color>
+    <color name="primary_dark3">#E1014941</color>
+    <color name="primary_dark4">#014941</color>
+    <color name="primary_dark_transparent">#a7000000</color>
+
+    <color name="primary_dark2">#006055</color>
+    <color name="layout_pdf_bg">#F001493D</color>
+    <color name="layout_pdf_bg2">#00000000</color>
+    <color name="primary_light_transparent">#6eb2dfdb</color>
+    <color name="learn_how_bg">#6EB1E7E3</color>
+    <color name="primary_light_2">#00af9f</color>
+    <color name="accent">#FF4081</color>
+    <color name="accent_dark">#fa689a</color>
+    <color name="accent_transparent">#A6FF4081</color>
+    <color name="transparent_accent">#84ff4081</color>
+    <color name="transparent_accent3">#2C7E6970</color>
+    <color name="secondary_text">#757575</color>
+
+    <!-- COLORS -->
+
+    <!-- Grey Theme -->
+
+    <!-- Green Theme -->
+
+    <!-- Brown Theme -->
+
+    <!-- Blue Theme -->
+    <color name="primary_blue">#3F51B5</color>
+    <color name="primary_dark_blue">#303F9F</color>
+    <color name="primary_blue_center">#3647b1</color>
+
+    <!-- Red Theme -->
+    <color name="primary_red">#F44336</color>
+    <color name="primary_dark_red">#D32F2F</color>
+    <color name="primary_red_center">#da362a</color>
+    <color name="primary_red_end">#ef645a</color>
+
+    <!--Welcome Screen-->
+
+    <!-- Screens background color-->
+
+    <!-- dots inactive colors -->
+
+    <!-- dots active colors -->
+    <color name="grey">#999</color>
+    <color name="light_grey">#f2f2f2</color>
+    <color name="light_grey2">#dfdfdf</color>
+    <color name="light_grey3">#cccccc</color>
+    <color name="light_grey4">#929292</color>
+    <color name="light_white">#6affffff</color>
+    <color name="light_white2">#BCFFFFFF</color>
+    <color name="light_white4">#43FFFFFF</color>
+    <color name="dark_grey">#777</color>
+    <color name="dark_grey_2">#444</color>
+    <color name="dark_grey_4">#ED7A7A7A</color>
+    <color name="white">#ffffff</color>
+    <color name="google_icon_color">#e8e8e8</color>
+    <color name="red_color">#db3236</color>
+    <color name="twitter_bg">#00aced</color>
+    <color name="transparent_black">#90000000</color>
+    <color name="transparent_black2">#98000000</color>
+    <color name="transparent_black3">#B9000000</color>
+    <color name="transparent_light_black">#25000000</color>
+    <color name="transparent_light_black22">#14000000</color>
+    <color name="transparent_light_white">#8cfcf7f7</color>
+    <color name="transparent_light_white4">#B5FCF7F7</color>
+    <color name="transparent_light_white3">#A8CCCBCB</color>
+    <color name="transparent">#00000000</color>
+    <color name="transparent_primary_1">#4f009688</color>
+    <color name="transparent_primary">#cb01544d</color>
+    <color name="grey_background">#e8e8e8</color>
+    <color name="grey_background_dark">#cfcfcf</color>
+    <color name="black">#000000</color>
+
+    <color name="color_picker_1">#2196F3</color>
+    <color name="color_picker_2">#4CAF50</color>
+    <color name="color_picker_3">#F44336</color>
+    <color name="color_picker_4">#795548</color>
+    <color name="color_picker_5">#009688</color>
+    <color name="color_picker_6">#FF9800</color>
+    <color name="color_picker_9">#607D8B</color>
+    <color name="color_picker_10">#673AB7</color>
+
+
+    <color name="rippelColor">#0099CC</color>
+    <color name="layout_bg">#f2f2f2</color>
+    <color name="layout_bg2">#E4E3E3</color>
+    <color name="layout_bg_transparent">#CEF2F2F2</color>
+
+</resources>

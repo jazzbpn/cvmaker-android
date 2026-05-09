@@ -1,0 +1,216 @@
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics'
+apply plugin: 'com.jakewharton.butterknife'
+apply plugin: 'kotlin-android' // https://stackoverflow.com/questions/55772345/unresolved-reference-parcelize-after-updating-to-kotlin-1-3-30
+apply plugin: 'kotlin-android-extensions'
+
+android {
+    namespace "com.mobotechnology.cvmaker" // Replace with your actual package name
+    compileSdkVersion 35
+    buildToolsVersion '34.0.0'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    bundle {
+        language {
+            // Specifies that the app bundle should not support configuration APKs for language
+            // resources. These resources are instead packaged with each base and  dynamic
+            // feature APK.
+            enableSplit = false // TODO @READ While enabling it the resources wont be be localized
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.mobotechnology.cvmaker"
+        minSdkVersion 23
+        targetSdkVersion 35
+        versionName "18.1.31"
+        versionCode 9100672 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
+        multiDexEnabled true
+        vectorDrawables.useSupportLibrary = true
+//        resConfigs "bn", "de", "es", "fr", "hi","in", "it", "ja", "ko", "mr","ms", "pt", "ro", "ru", "ta","te","th","tr","tw","vi","zh"
+    }
+
+    dexOptions {
+        javaMaxHeapSize "4g"
+    }
+
+    tasks.withType(JavaCompile).configureEach{
+        options.fork = true
+        options.forkOptions.jvmArgs +=[
+                '--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED',
+                '--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED',
+                '--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED']
+    }
+
+
+
+    signingConfigs {
+        proRelease {
+            keyAlias 'bipinpandey'
+            keyPassword '1379aaaa'
+            storePassword '1379aaaa'
+            storeFile file('/Users/bipin/work/profyl.org-android/cvmaker.jks')
+        }
+    }
+
+    flavorDimensions 'flavor'
+    productFlavors {
+        pro {
+            dimension 'flavor'
+            applicationId 'com.mobotechnology.cvmaker'
+            versionName android.defaultConfig.versionName + ".pro"
+            versionCode android.defaultConfig.versionCode
+            manifestPlaceholders = [applicationLabel: "Resume Builder Pro", appIcon: "@mipmap/ic_launcher"]
+            buildConfigField "int", "APP_VERSION_CODE", '241'
+            /** TODO Change App Version Code for different flavored apk ... */
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            buildConfigField "boolean", "PLAYSTORE_MODE", 'true'
+//            debuggable false
+            minifyEnabled true
+            shrinkResources true /** Resource shrinker cannot be used for multi-apk applications Affected Modules: */
+//            debuggable true
+//            minifyEnabled false
+//            shrinkResources false
+
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            productFlavors.pro.signingConfig signingConfigs.proRelease
+//            /** TODO COMMENT OUT BECAUSE BUILD IS SLOW **/
+            firebaseCrashlytics {
+                mappingFileUploadEnabled true
+            }
+        }
+        debug {
+            buildConfigField "boolean", "PLAYSTORE_MODE", 'true'
+            applicationIdSuffix ".debug"
+            /** TODO UNCOMMENT only when need to check debuggable FB_DB OUTPUT and stuffs*/
+            manifestPlaceholders = [
+                    applicationLabel: "Debug", appIcon: "@mipmap/ic_launcher"
+            ]
+            minifyEnabled false // FIX: Expected file collection to contain exactly one file, however, it contains no files.
+            // TODO @READ when enabling minifyEnabled true, in debug more premium template rendering issue so add proguard rules in debug mode too
+//            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
+        }
+    }
+
+     /** Error:Execution failed for task ':app:lintVitalRelease'. > java.lang.NullPointerException (no error message) */
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    dynamicFeatures = []
+
+}
+
+/**Facebook*/
+repositories {
+    google()
+    mavenCentral()
+//    maven { url "https://jitpack.io" } /** Blur stuffs*/
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
+    mavenCentral()
+
+}
+
+
+dependencies {
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+
+    /** Support libraries */
+    implementation 'androidx.appcompat:appcompat:1.5.1'
+    implementation 'com.google.android.material:material:1.6.1'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+
+    // UMP: User Consent Policy
+//    implementation 'com.google.android.ump:user-messaging-platform:2.1.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+
+    /** Square Libraries */
+    implementation 'com.jakewharton:butterknife:10.2.2'
+    annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.2'
+    implementation 'com.squareup.picasso:picasso:2.5.2'
+
+    // TODO Reminder: Starting on August 2, 2022, all new apps must use Billing Library version 4 or newer. By November 1, 2022, all updates to existing apps must use Billing Library version 4 or newer. Learn more.
+    def billing_version = "7.0.0"
+    implementation "com.android.billingclient:billing-ktx:$billing_version"
+
+    /** Google Play Services */
+    //    implementation 'com.google.android.gms:play-services-ads:22.6.0'
+    implementation 'com.google.android.gms:play-services-ads:24.1.0'
+//    implementation platform('com.google.firebase:firebase-bom:31.0.2')
+//    implementation platform('com.google.firebase:firebase-bom:33.11.0')
+    implementation platform('com.google.firebase:firebase-bom:33.12.0')
+    implementation('com.google.firebase:firebase-auth') {
+        exclude module: "play-services-safetynet"
+    }
+
+    /** Firebase Dependencies */
+    implementation 'com.google.firebase:firebase-messaging:23.0.8'
+    implementation 'com.google.firebase:firebase-database:20.0.6'
+    /** https://github.com/firebase/firebase-android-sdk/issues/4223#issuecomment-1284447351 */
+    implementation 'com.google.android.gms:play-services-auth:21.3.0'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-analytics'
+
+    /** App open ads implementation*/     // @MustRead https://github.com/firebase/firebase-android-sdk/issues/2124
+    implementation 'android.arch.lifecycle:extensions:1.1.0'
+    implementation 'android.arch.lifecycle:compiler:1.1.0'
+    implementation 'com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava' // Duplicate class com.google.common.util.concurrent.ListenableFuture found in modules guava
+
+
+
+    /** @read Android Studio allows Android Developers the ability to compile and execute a code-base with over 65,536 methods         */
+    implementation "androidx.multidex:multidex:2.0.1"
+
+    /** PDF Dependencies */
+    implementation files('libs/itextpdf-5.5.6.jar')
+//    implementation 'com.itextpdf:itextpdf:5.5.6' // todo @READ imported as jar for this plugin
+    // todo @READ when update the plugi, issue shows at 23th template
+
+    /** Image Cropper */
+    implementation 'com.github.yalantis:ucrop:2.2.6'
+
+
+    implementation project(path: ':showcaseview')
+//    implementation 'com.outlander.showcaseview:showcaseview:1.3.0'
+
+    /** View Dependencies */
+    implementation 'com.afollestad.material-dialogs:core:0.9.6.0'
+
+    /** Facebook Dependencies */
+//    implementation 'com.facebook.android:facebook-login:12.3.0'
+//    implementation 'androidx.annotation:annotation:1.5.0' // https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/android/add-sdk/
+//    implementation 'com.facebook.android:audience-network-sdk:6.8.0'
+
+    implementation 'com.github.MikeOrtiz:TouchImageView:3.0.1'
+    implementation 'com.google.code.gson:gson:2.9.0'
+    implementation project(':nativetemplates')
+
+//    /** Leak Canary */
+//    debugImplementation 'com.squareup.leakcanary:leakcanary-android:1.6.2'
+//    releaseImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.6.2'
+//    /** Optional, if you use support library fragments */
+//    debugImplementation 'com.squareup.leakcanary:leakcanary-support-fragment:1.6.2'
+
+
+
+
+
+}
+

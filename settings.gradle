@@ -1,0 +1,4 @@
+include ':app'
+//,':android-pdf-viewer'
+include ':nativetemplates'
+include ':showcaseview'

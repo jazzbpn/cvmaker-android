@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/primary"
+    android:orientation="vertical"
+    android:paddingLeft="36dp"
+    android:paddingRight="36dp"
+    android:paddingTop="@dimen/subs_layout_margin"
+    android:paddingBottom="@dimen/subs_layout_margin">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/fab_margin"
+        android:gravity="center|left"
+        android:paddingTop="10dp"
+        android:text="@string/lookFAQs"
+        android:textColor="@color/white"
+        android:textSize="@dimen/descriptionSize" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fab_margin"
+        android:text="@string/whatPremiumInclude"
+        android:textColor="@color/white"
+        android:textSize="@dimen/descriptionSize3"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/whatPremiumIncludeMsz"
+        android:textColor="@color/light_white2"
+        android:textSize="@dimen/descriptionSize" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fab_margin"
+        android:text="@string/howToUse"
+        android:textColor="@color/white"
+        android:textSize="@dimen/descriptionSize3"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/howToUseMsz"
+        android:textColor="@color/light_white2"
+        android:textSize="@dimen/descriptionSize" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fab_margin"
+        android:text="@string/howToCancelSubs"
+        android:textColor="@color/white"
+        android:textSize="@dimen/descriptionSize3"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/howToCancelSubsMsz"
+        android:textColor="@color/light_white2"
+        android:textSize="@dimen/descriptionSize" />
+
+
+</LinearLayout>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_invite"
+            android:icon="@drawable/ic_share"
+            android:title="@string/inviteFriends"
+            android:visible="true" />
+
+        <item
+            android:icon="@drawable/ic_templates_cv"
+            android:title="@string/templates"
+            android:visible="false" />
+        <item
+            android:id="@+id/nav_exported_resume"
+            android:icon="@drawable/ic_download"
+            android:title="@string/downloads"
+            app:actionLayout="@layout/menu_counter"
+            android:visible="false"/>
+
+        <item
+            android:id="@+id/nav_feedback"
+            android:icon="@drawable/ic_message"
+            android:title="@string/contact_us"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_interview_qns"
+            android:icon="@drawable/ic_idea"
+            android:title="@string/job_interview_qn"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_subscribe"
+            android:icon="@drawable/ic_premium_lock"
+            android:title="@string/unlockFullVersion"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_store"
+            android:icon="@drawable/ic_store"
+            android:title="@string/store"
+            android:visible="false" />
+
+    </group>
+
+    <item android:title="@string/tutorial">
+        <menu>
+
+            <item
+                android:id="@+id/nav_spotlight_tour"
+                android:icon="@drawable/ic_touch"
+                android:title="@string/create_resume_tour" />
+
+            <item
+                android:id="@+id/nav_video_tutorial"
+                android:icon="@drawable/ic_youtube_white"
+                android:title="@string/features_video_tutorial" />
+
+        </menu>
+    </item>
+
+    <item
+        android:title="Support Us"
+        android:visible="false">
+        <menu>
+
+            <item
+                android:id="@+id/nav_donate"
+                android:icon="@drawable/donate"
+                android:title="Donation - Small Support" />
+
+            <item
+                android:id="@+id/nav_donate_coffee"
+                android:icon="@drawable/donate_coffee"
+                android:title="Buy a Coffee" />
+
+        </menu>
+    </item>
+
+    <item android:title="@string/settings">
+        <menu>
+
+
+
+            <item
+                android:id="@+id/nav_app_settings"
+                android:icon="@drawable/ic_settings"
+                android:title="@string/app_settings"
+                android:visible="true" />
+
+
+<!--            <item android:title="" />-->
+        </menu>
+
+    </item>
+
+    <item android:title="New App"
+        android:visible="false">
+        <menu>
+
+
+
+            <item
+                android:id="@+id/nav_app_pro"
+                android:icon="@drawable/ic_idea"
+                android:title="Get Pro Version"
+                android:visible="true" />
+
+
+            <item android:title="" />
+        </menu>
+
+    </item>
+
+
+</menu>

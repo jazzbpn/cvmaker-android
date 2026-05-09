@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/layout_pdf_bg"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:context=".module.letters.preview.PreviewLetter"
+    tools:showIn="@layout/activity_preview_cover_letter">
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/relativeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/horizontal_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="@dimen/card_margin"
+                android:layout_marginRight="@dimen/card_margin"
+                android:layout_marginBottom="5dp" />
+
+        </RelativeLayout>
+
+        <!--        <com.github.barteksc.pdfviewer.PDFView-->
+        <!--            android:id="@+id/pdfView"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="match_parent"-->
+        <!--            android:layout_below="@id/relativeLayout"-->
+        <!--            android:layout_marginLeft="@dimen/fab_margin"-->
+        <!--            android:layout_marginRight="@dimen/fab_margin"-->
+        <!--            android:layout_marginBottom="40dp"-->
+        <!--            android:background="@color/primary" />-->
+
+        <com.ortiz.touchview.TouchImageView
+            android:id="@+id/pdfView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_below="@id/relativeLayout"
+            android:layout_marginLeft="@dimen/fab_margin"
+            android:layout_marginRight="@dimen/fab_margin"
+            android:layout_marginBottom="40dp"
+            android:background="@color/primary" />
+
+        <com.mobotechnology.cvmaker.app_utils.view_utils.RippleBackground
+            android:id="@+id/rippleBackground"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="75dp"
+            app:rb_color="@color/accent"
+            app:rb_duration="3000"
+            app:rb_radius="6dp"
+            app:rb_rippleAmount="6"
+            app:rb_scale="6">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/resumeSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginEnd="@dimen/fab_margin"
+                android:layout_marginRight="@dimen/fab_margin"
+                android:background="@drawable/fab_plain"
+                app:fabSize="mini"
+                app:srcCompat="@drawable/ic_settings"
+                tools:ignore="VectorDrawableCompat" />
+
+        </com.mobotechnology.cvmaker.app_utils.view_utils.RippleBackground>
+
+    </RelativeLayout>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

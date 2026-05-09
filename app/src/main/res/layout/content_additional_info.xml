@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@color/layout_bg2"
+    android:layout_height="match_parent"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:context=".module.form.other_info.AdditionalInfoActivity"
+    tools:showIn="@layout/activity_additional_info">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_marginBottom="50dp">
+
+            <LinearLayout
+                android:id="@+id/image_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:minHeight="100dp"
+                android:background="@color/primary"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="300dp"
+                    android:layout_height="60dp"
+                    app:srcCompat="@drawable/a_other_info"
+                    app:tint="@color/white" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/linear_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/image_view"
+                android:layout_margin="10dp"
+                android:orientation="vertical">
+
+                <EditText
+                    android:id="@+id/skills"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/skills"
+                    android:inputType="textMultiLine" />
+
+                <EditText
+                    android:id="@+id/languages"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/languages"
+                    android:inputType="textMultiLine" />
+
+                <EditText
+                    android:id="@+id/interest"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/interest"
+                    android:inputType="textMultiLine" />
+
+                <EditText
+                    android:id="@+id/linkedInProfile"
+                    style="@style/editTextStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:hint="@string/linkedInProfile"
+                    android:inputType="textEmailAddress" />
+
+                <EditText
+                    android:id="@+id/facebookProfile"
+                    style="@style/editTextStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:hint="@string/facebookProfile"
+                    android:inputType="textEmailAddress" />
+
+                <EditText
+                    android:id="@+id/twitterProfile"
+                    style="@style/editTextStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:hint="@string/twitterProfileLink"
+                    android:inputType="textEmailAddress" />
+
+                <EditText
+                    android:id="@+id/personalWebsite"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/personalWebsiteLink"
+                    android:inputType="textUri" />
+
+                <EditText
+                    android:id="@+id/others"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:hint="@string/other"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine" />
+
+                <EditText
+                    android:id="@+id/references"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:minHeight="100dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="left|top"
+                    android:hint="@string/references"
+                    android:inputType="textMultiLine" />
+
+                <EditText
+                    android:id="@+id/awards"
+                    style="@style/editTextStyle"
+                    android:layout_width="match_parent"
+                    android:minHeight="150dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="left|top"
+                    android:hint="@string/awards"
+                    android:inputType="textMultiLine" />
+
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

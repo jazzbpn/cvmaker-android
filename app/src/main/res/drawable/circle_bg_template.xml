@@ -1,0 +1,14 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:innerRadius="0dp"
+    android:shape="ring"
+    android:thicknessRatio="2"
+    android:useLevel="false">
+
+    <gradient
+        android:angle="90"
+        android:centerColor="@color/primary_light_transparent"
+        android:endColor="@color/primary_light_transparent"
+        android:startColor="@color/primary_light_transparent"
+        android:type="linear"/>
+
+</shape>

@@ -1,0 +1,7 @@
+<resources>
+
+    <style name="RatingBar" parent="Widget.AppCompat.RatingBar.Small">
+        <item name="colorControlNormal">@color/gnt_ad_green</item>
+        <item name="colorControlActivated">@color/gnt_ad_green_transparent</item>
+    </style>
+</resources>

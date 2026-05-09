@@ -1,0 +1,163 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    tools:context=".module.other.exported_resume.fragment.PdfViewFragment">
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="5dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/accent"
+            app:cardCornerRadius="12dp"
+            app:elevation="@dimen/fab_margin">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                app:srcCompat="@drawable/ic_close"
+                app:tint="@color/white" />
+        </androidx.cardview.widget.CardView>
+
+        <!--        <com.github.barteksc.pdfviewer.PDFView-->
+        <!--            android:id="@+id/pdfView"-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_alignParentStart="true"-->
+        <!--            android:layout_alignParentLeft="true"-->
+        <!--            android:layout_alignParentTop="true"-->
+        <!--            android:layout_alignParentEnd="true"-->
+        <!--            android:layout_alignParentRight="true"-->
+        <!--            android:layout_alignParentBottom="true"-->
+        <!--            android:background="@color/transparent" />-->
+
+        <com.ortiz.touchview.TouchImageView
+            android:id="@+id/pdfView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:background="@color/transparent_black3" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:gravity="center">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/fab_margin"
+                android:tint="@color/white"
+                app:elevation="@dimen/fab_margin"
+                android:visibility="gone"
+                app:fabSize="mini"
+                app:srcCompat="@drawable/ic_email" />
+
+            <!--            <androidx.cardview.widget.CardView-->
+            <!--                android:id="@+id/email"-->
+            <!--                android:layout_width="50dp"-->
+            <!--                android:layout_height="50dp"-->
+            <!--                android:layout_margin="10dp"-->
+            <!--                android:clickable="true"-->
+            <!--                android:focusable="true"-->
+            <!--                android:foreground="?android:attr/selectableItemBackground"-->
+            <!--                app:cardCornerRadius="25dp"-->
+            <!--                app:elevation="@dimen/fab_margin">-->
+
+            <!--                <ImageView-->
+            <!--                    android:layout_width="32dp"-->
+            <!--                    android:layout_height="32dp"-->
+            <!--                    android:layout_gravity="center"-->
+            <!--                    app:srcCompat="@drawable/ic_email"-->
+            <!--                    app:tint="@color/accent" />-->
+            <!--            </androidx.cardview.widget.CardView>-->
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/print"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/fab_margin"
+                android:tint="@color/white"
+                app:elevation="@dimen/fab_margin"
+                android:visibility="gone"
+                app:fabSize="mini"
+                app:srcCompat="@drawable/ic_print" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/share"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/fab_margin"
+                android:tint="@color/white"
+                app:elevation="@dimen/fab_margin"
+                android:visibility="gone"
+                app:fabSize="mini"
+                app:srcCompat="@drawable/ic_share" />
+
+            <!--            <androidx.cardview.widget.CardView-->
+            <!--                android:id="@+id/share"-->
+            <!--                android:layout_width="50dp"-->
+            <!--                android:layout_height="50dp"-->
+            <!--                android:layout_margin="10dp"-->
+            <!--                android:clickable="true"-->
+            <!--                android:focusable="true"-->
+            <!--                android:foreground="?android:attr/selectableItemBackground"-->
+            <!--                app:cardCornerRadius="25dp"-->
+            <!--                app:elevation="@dimen/fab_margin">-->
+
+            <!--                <ImageView-->
+            <!--                    android:layout_width="32dp"-->
+            <!--                    android:layout_height="32dp"-->
+            <!--                    android:layout_gravity="center"-->
+            <!--                    app:srcCompat="@drawable/ic_share"-->
+            <!--                    app:tint="@color/accent" />-->
+            <!--            </androidx.cardview.widget.CardView>-->
+
+            <!--            <androidx.cardview.widget.CardView-->
+            <!--                android:id="@+id/delete"-->
+            <!--                android:layout_width="50dp"-->
+            <!--                android:layout_height="50dp"-->
+            <!--                android:layout_margin="10dp"-->
+            <!--                android:clickable="true"-->
+            <!--                android:focusable="true"-->
+            <!--                android:foreground="?android:attr/selectableItemBackground"-->
+            <!--                app:cardCornerRadius="25dp"-->
+            <!--                app:elevation="@dimen/fab_margin">-->
+
+            <!--                <ImageView-->
+            <!--                    android:layout_width="32dp"-->
+            <!--                    android:layout_height="32dp"-->
+            <!--                    android:layout_gravity="center"-->
+            <!--                    app:srcCompat="@drawable/ic_delete"-->
+            <!--                    app:tint="@color/accent" />-->
+            <!--            </androidx.cardview.widget.CardView>-->
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/delete"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/fab_margin"
+                android:tint="@color/white"
+                app:elevation="@dimen/fab_margin"
+                app:fabSize="mini"
+                android:visibility="gone"
+                app:srcCompat="@drawable/ic_delete" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+</FrameLayout>
