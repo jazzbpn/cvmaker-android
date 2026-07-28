@@ -66,7 +66,7 @@ public class RippleBackground extends RelativeLayout {
         }
 
         final TypedArray typedArray = context.obtainStyledAttributes(attrs, R.styleable.RippleBackground);
-        rippleColor = typedArray.getColor(R.styleable.RippleBackground_rb_color, getResources().getColor(android.R.color.holo_red_light));
+        rippleColor = typedArray.getColor(R.styleable.RippleBackground_rb_color, androidx.core.content.ContextCompat.getColor(context, android.R.color.holo_red_light));
         rippleStrokeWidth = typedArray.getDimension(R.styleable.RippleBackground_rb_strokeWidth, 4);
         rippleRadius = typedArray.getDimension(R.styleable.RippleBackground_rb_radius, 4);
         rippleDurationTime = typedArray.getInt(R.styleable.RippleBackground_rb_duration, DEFAULT_DURATION_TIME);
@@ -130,7 +130,10 @@ public class RippleBackground extends RelativeLayout {
         @Override
         protected void onDraw(Canvas canvas) {
             int radius = (Math.min(getWidth(), getHeight())) / 2;
-            canvas.drawCircle(radius, radius, radius - rippleStrokeWidth, paint);
+            float drawRadius = radius - rippleStrokeWidth;
+            if (drawRadius > 0) {
+                canvas.drawCircle(radius, radius, drawRadius, paint);
+            }
         }
     }
 

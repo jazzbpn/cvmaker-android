@@ -21,6 +21,7 @@ import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.PurchasesResponseListener;
 import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
+import com.android.billingclient.api.QueryProductDetailsResult;
 import com.android.billingclient.api.QueryPurchasesParams;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.module.resume_home.send_resume.utils.SkuConstants;
@@ -83,7 +84,7 @@ public class _IAPHelper {
     public _IAPHelper(Context context, IABHelperListener iABHelperListener) {
         this.iABHelperListener = iABHelperListener;
         this.mBillingClient = BillingClient.newBuilder(context)
-                .enablePendingPurchases()
+                .enablePendingPurchases(com.android.billingclient.api.PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
                 .setListener(new PurchasesUpdatedListener() {
                     @Override
                     public void onPurchasesUpdated(@NonNull BillingResult billingResult, @Nullable List<Purchase> list) {
@@ -270,7 +271,8 @@ public class _IAPHelper {
 
         mBillingClient.queryProductDetailsAsync(params, new ProductDetailsResponseListener() {
             @Override
-            public void onProductDetailsResponse(@NonNull BillingResult billingResult, @NonNull List<ProductDetails> list) {
+            public void onProductDetailsResponse(@NonNull BillingResult billingResult, @NonNull com.android.billingclient.api.QueryProductDetailsResult queryProductDetailsResult) {
+                List<ProductDetails> list = queryProductDetailsResult != null ? queryProductDetailsResult.getProductDetailsList() : new java.util.ArrayList<>();
                 AppUtils.showLog(TAG, "queryProductDetailsAsync" + list.size());
                 if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                     if (list.size() > 0) {
@@ -409,7 +411,8 @@ public class _IAPHelper {
                 .setProductList(productList)
                 .build();
 
-        mBillingClient.queryProductDetailsAsync(params, (billingResult, productDetailsList) -> {
+        mBillingClient.queryProductDetailsAsync(params, (billingResult, queryProductDetailsResult) -> {
+            List<ProductDetails> productDetailsList = queryProductDetailsResult != null ? queryProductDetailsResult.getProductDetailsList() : null;
             if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && productDetailsList != null) {
                 for (ProductDetails productDetails : productDetailsList) {
                     String price = getSubscriptionPrice(productDetails);

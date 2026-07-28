@@ -64,8 +64,8 @@ public class UserSignatureResume {
 
             ByteArrayOutputStream stream = new ByteArrayOutputStream();
             if (bitmap != null) {
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream);
                 try {
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream);
                     Image image = Image.getInstance(stream.toByteArray());
                     image.setAlignment(Image.ALIGN_MIDDLE);
 
@@ -82,6 +82,13 @@ public class UserSignatureResume {
 
                 } catch (IOException e) {
                     e.printStackTrace();
+                } finally {
+                    try {
+                        stream.close();
+                    } catch (IOException ignored) {}
+                    if (!bitmap.isRecycled()) {
+                        bitmap.recycle();
+                    }
                 }
 
             } else {

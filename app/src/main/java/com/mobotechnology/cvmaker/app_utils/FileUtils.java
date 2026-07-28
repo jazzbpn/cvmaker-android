@@ -523,22 +523,36 @@ public class FileUtils {
      * @return bitmap (from given string)
      */
     public static Bitmap stringToBitMap(String encodedString) {
+        if (encodedString == null || encodedString.trim().isEmpty()) {
+            return null;
+        }
         try {
             byte[] encodeByte = Base64.decode(encodedString, Base64.DEFAULT); // TODO OUT OF MEMORY ERROR :may cause save encodedString to too lengthy
             Bitmap bitmap = BitmapFactory.decodeByteArray(encodeByte, 0, encodeByte.length);
             return bitmap;
         } catch (Exception e) {
-            e.getMessage();
+            e.printStackTrace();
             return null;
         }
     }
 
     public static String bitMapToString(Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return "";
+        }
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
-        byte[] b = baos.toByteArray();
-        String temp = Base64.encodeToString(b, Base64.DEFAULT);
-        return temp;
+        try {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
+            byte[] b = baos.toByteArray();
+            return Base64.encodeToString(b, Base64.DEFAULT);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        } finally {
+            try {
+                baos.close();
+            } catch (IOException ignored) {}
+        }
     }
 
     public static String getFileNameFromURI(Context context, Uri contentURI) {

@@ -34,16 +34,31 @@ public class NotificationHelper {
      */
     public void createSuccessNotification(String fileName) {
 
+        mNotificationManager =
+                (NotificationManager) mContext.getSystemService(Context.NOTIFICATION_SERVICE);
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            int importance = NotificationManager.IMPORTANCE_HIGH;
+            NotificationChannel notificationChannel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, "CV Generator Notifications", importance);
+            notificationChannel.enableLights(true);
+            notificationChannel.setLightColor(Color.RED);
+            notificationChannel.enableVibration(true);
+            notificationChannel.setVibrationPattern(new long[]{100, 200, 300, 400, 500, 400, 300, 200, 400});
+            if (mNotificationManager != null) {
+                mNotificationManager.createNotificationChannel(notificationChannel);
+            }
+        }
+
         /**Creates an explicit intent for an Activity in your app**/
         Intent resultIntent = new Intent(mContext, ExportedResumeActivity.class);
         resultIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
         PendingIntent resultPendingIntent = PendingIntent.getActivity(mContext,
                 0 /* Request code */, resultIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
 
-        mBuilder = new NotificationCompat.Builder(mContext);
+        mBuilder = new NotificationCompat.Builder(mContext, NOTIFICATION_CHANNEL_ID);
         mBuilder.setSmallIcon(R.mipmap.ic_launcher);
         mBuilder.setContentTitle("Resume Builder")
                 .setContentText("Creating " + fileName + ".pdf in progress...")
@@ -51,23 +66,9 @@ public class NotificationHelper {
                 .setSound(Settings.System.DEFAULT_NOTIFICATION_URI)
                 .setContentIntent(resultPendingIntent);
 
-        mNotificationManager =
-                (NotificationManager) mContext.getSystemService(Context.NOTIFICATION_SERVICE);
-
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            int importance = NotificationManager.IMPORTANCE_HIGH;
-            NotificationChannel notificationChannel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, "NOTIFICATION_CHANNEL_NAME", importance);
-            notificationChannel.enableLights(true);
-            notificationChannel.setLightColor(Color.RED);
-            notificationChannel.enableVibration(true);
-            notificationChannel.setVibrationPattern(new long[]{100, 200, 300, 400, 500, 400, 300, 200, 400});
-            assert mNotificationManager != null;
-            mBuilder.setChannelId(NOTIFICATION_CHANNEL_ID);
-            mNotificationManager.createNotificationChannel(notificationChannel);
+        if (mNotificationManager != null) {
+            mNotificationManager.notify(0 /* USER_ID of different notification */, mBuilder.build());
         }
-
-        assert mNotificationManager != null;
-        mNotificationManager.notify(0 /* USER_ID of different notification */, mBuilder.build());
 
     }
 
@@ -76,17 +77,21 @@ public class NotificationHelper {
      * called when the background task is complete, this removes or update the notification from the status bar.     * We could also use this to add a new ‘task complete’ notification
      */
     public void completed(String filename) {
-        mBuilder.setContentTitle(filename);
-        mBuilder.setContentText("Your CV/Resume file created successfully.");
-        mNotificationManager.notify(0, mBuilder.build());
+        if (mBuilder != null && mNotificationManager != null) {
+            mBuilder.setContentTitle(filename);
+            mBuilder.setContentText("Your CV/Resume file created successfully.");
+            mNotificationManager.notify(0, mBuilder.build());
+        }
     }
 
     /**
      * called when the background task is failed, this removes or update the notification from the status bar.     * We could also use this to add a new ‘task complete’ notification
      */
     public void failed(String message) {
-        mBuilder.setContentTitle("Sorry, failed to create CV!!");
-        mBuilder.setContentText(message);
-        mNotificationManager.notify(0, mBuilder.build());
+        if (mBuilder != null && mNotificationManager != null) {
+            mBuilder.setContentTitle("Sorry, failed to create CV!!");
+            mBuilder.setContentText(message);
+            mNotificationManager.notify(0, mBuilder.build());
+        }
     }
 }

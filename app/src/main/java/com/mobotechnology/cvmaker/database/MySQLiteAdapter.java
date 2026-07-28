@@ -210,7 +210,7 @@ public class MySQLiteAdapter {
 
 
         long id = database.delete(MySQLiteHelper.TABLE_USERS_DATA,
-                MySQLiteHelper.FULL_NAME + "=" + "'" + fullName + "'", null);
+                MySQLiteHelper.FULL_NAME + " = ?", new String[]{fullName});
         AppUtils.showLog(TAG, "Is deleted: " + id);
 
         return id;

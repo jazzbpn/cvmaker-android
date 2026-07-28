@@ -67,8 +67,8 @@ public class UserSignatureCoverLetter {
 
             ByteArrayOutputStream stream = new ByteArrayOutputStream();
             if (bitmap != null) {
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream);
                 try {
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream);
                     Image image = Image.getInstance(stream.toByteArray());
                     image.setAlignment(Image.ALIGN_BOTTOM);
                     signatureCell.addElement(image);
@@ -78,7 +78,12 @@ public class UserSignatureCoverLetter {
                 } catch (IOException e) {
                     e.printStackTrace();
                 } finally {
-
+                    try {
+                        stream.close();
+                    } catch (IOException ignored) {}
+                    if (!bitmap.isRecycled()) {
+                        bitmap.recycle();
+                    }
                     coverLetterTable.addCell(signatureCell);
                     coverLetterTable.addCell(blankCell);
                     coverLetterCell.addElement(coverLetterTable);

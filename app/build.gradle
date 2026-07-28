@@ -3,7 +3,7 @@ apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.jakewharton.butterknife'
 apply plugin: 'kotlin-android' // https://stackoverflow.com/questions/55772345/unresolved-reference-parcelize-after-updating-to-kotlin-1-3-30
-apply plugin: 'kotlin-android-extensions'
+apply plugin: 'kotlin-parcelize'
 
 android {
     namespace "com.mobotechnology.cvmaker" // Replace with your actual package name
@@ -28,8 +28,8 @@ android {
         applicationId "com.mobotechnology.cvmaker"
         minSdkVersion 23
         targetSdkVersion 35
-        versionName "18.1.31"
-        versionCode 9100672 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
+        versionName "18.1.32"
+        versionCode 9100673 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
 //        resConfigs "bn", "de", "es", "fr", "hi","in", "it", "ja", "ko", "mr","ms", "pt", "ro", "ru", "ta","te","th","tr","tw","vi","zh"
@@ -54,7 +54,7 @@ android {
             keyAlias 'bipinpandey'
             keyPassword '1379aaaa'
             storePassword '1379aaaa'
-            storeFile file('/Users/bipin/work/profyl.org-android/cvmaker.jks')
+            storeFile file('/Users/bipin/work/claude-proj/OTHER-APPS/cvmaker-android/cvmaker.jks')
         }
     }
 
@@ -66,7 +66,7 @@ android {
             versionName android.defaultConfig.versionName + ".pro"
             versionCode android.defaultConfig.versionCode
             manifestPlaceholders = [applicationLabel: "Resume Builder Pro", appIcon: "@mipmap/ic_launcher"]
-            buildConfigField "int", "APP_VERSION_CODE", '241'
+            buildConfigField "int", "APP_VERSION_CODE", '242'
             /** TODO Change App Version Code for different flavored apk ... */
             firebaseCrashlytics {
                 mappingFileUploadEnabled false
@@ -79,7 +79,7 @@ android {
             buildConfigField "boolean", "PLAYSTORE_MODE", 'true'
 //            debuggable false
             minifyEnabled true
-            shrinkResources true /** Resource shrinker cannot be used for multi-apk applications Affected Modules: */
+            shrinkResources false /** Resource shrinker cannot be used for multi-apk applications Affected Modules: */
 //            debuggable true
 //            minifyEnabled false
 //            shrinkResources false
@@ -147,7 +147,7 @@ dependencies {
     implementation 'com.squareup.picasso:picasso:2.5.2'
 
     // TODO Reminder: Starting on August 2, 2022, all new apps must use Billing Library version 4 or newer. By November 1, 2022, all updates to existing apps must use Billing Library version 4 or newer. Learn more.
-    def billing_version = "7.0.0"
+    def billing_version = "8.0.0"
     implementation "com.android.billingclient:billing-ktx:$billing_version"
 
     /** Google Play Services */

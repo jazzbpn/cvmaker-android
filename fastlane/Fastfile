@@ -1,0 +1,73 @@
+# Fastfile for CV Maker Android
+default_platform(:android)
+
+platform :android do
+  desc "Runs fastlane validation checks for release readiness"
+  lane :validate do
+    puts "Running Fastlane Validation Checks..."
+    verify_billing_v8
+    verify_version_config
+    puts "✓ Validation checks completed successfully!"
+  end
+
+  desc "Verify Billing v8 compliance"
+  lane :verify_billing_v8 do
+    puts "Verifying Google Play Billing Library v8 compliance..."
+    gradle_file = File.read("../app/build.gradle")
+    unless gradle_file.include?('def billing_version = "8.0.0"') || gradle_file.include?('com.android.billingclient:billing-ktx:8.0.0') || gradle_file.include?('billing_version = "8.0.0"')
+      UI.user_error!("Billing v8 dependency check failed! Must use Billing Library 8.0.0.")
+    end
+    puts "✓ Billing v8.0.0 dependency verified."
+    
+    unless gradle_file.include?('targetSdkVersion 35')
+      UI.user_error!("Target SDK 35 check failed!")
+    end
+    puts "✓ Target SDK 35 verified."
+  end
+
+  desc "Verify Version Name and Version Code"
+  lane :verify_version_config do
+    puts "Verifying App Versioning..."
+    gradle_file = File.read("../app/build.gradle")
+    version_name = gradle_file.match(/versionName\s+"([^"]+)"/)[1] rescue "Unknown"
+    version_code = gradle_file.match(/versionCode\s+(\d+)/)[1] rescue "Unknown"
+    puts "✓ Version Name: #{version_name}"
+    puts "✓ Version Code: #{version_code}"
+  end
+
+  desc "Build Release APK"
+  lane :build_apk do
+    gradle(
+      task: "assembleProRelease",
+      gradle_path: File.expand_path("../gradlew", __dir__)
+    )
+    puts "✓ Pro Release APK generated successfully."
+  end
+
+  desc "Build Release App Bundle (AAB)"
+  lane :build_bundle do
+    gradle(
+      task: "bundleProRelease",
+      gradle_path: File.expand_path("../gradlew", __dir__)
+    )
+    puts "✓ Pro Release App Bundle (AAB) generated successfully."
+  end
+
+  desc "Run Full Release Pipeline Validation and Build Release Artifacts"
+  lane :full_release_pipeline do
+    validate
+    build_apk
+    build_bundle
+    puts "🚀 Full release pipeline completed!"
+  end
+
+  desc "Build both Release APK and App Bundle (AAB) for production release"
+  lane :build_release do
+    full_release_pipeline
+  end
+
+  desc "Default release pipeline"
+  lane :release do
+    full_release_pipeline
+  end
+end

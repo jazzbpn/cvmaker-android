@@ -23,6 +23,7 @@ public class CaptureSignaturePadView extends View {
     private float _mY;
     private float TouchTolerance = 4;
     private float LineThickness = 4;
+    private boolean mHasSigned = false;
 
     public CaptureSignaturePadView(Context context, AttributeSet attr) {
         super(context, attr);
@@ -41,15 +42,25 @@ public class CaptureSignaturePadView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        _Bitmap = Bitmap.createBitmap(w, (h > 0 ? h : ((View) this.getParent()).getHeight()), Bitmap.Config.ARGB_8888);
-        _Canvas = new Canvas(_Bitmap);
+        if (_Bitmap != null && !_Bitmap.isRecycled()) {
+            _Bitmap.recycle();
+            _Bitmap = null;
+        }
+        int bitmapHeight = h > 0 ? h : (getParent() instanceof View ? ((View) getParent()).getHeight() : 0);
+        if (w > 0 && bitmapHeight > 0) {
+            _Bitmap = Bitmap.createBitmap(w, bitmapHeight, Bitmap.Config.ARGB_8888);
+            _Canvas = new Canvas(_Bitmap);
+            _Canvas.drawColor(Color.WHITE);
+        }
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         canvas.drawColor(Color.WHITE);
-        canvas.drawBitmap(_Bitmap, 0, 0, _BitmapPaint);
+        if (_Bitmap != null && !_Bitmap.isRecycled()) {
+            canvas.drawBitmap(_Bitmap, 0, 0, _BitmapPaint);
+        }
         canvas.drawPath(_Path, _paint);
     }
 
@@ -68,15 +79,22 @@ public class CaptureSignaturePadView extends View {
             _Path.quadTo(_mX, _mY, (x + _mX) / 2, (y + _mY) / 2);
             _mX = x;
             _mY = y;
+            mHasSigned = true;
         }
     }
 
     private void TouchUp() {
         if (!_Path.isEmpty()) {
             _Path.lineTo(_mX, _mY);
-            _Canvas.drawPath(_Path, _paint);
+            if (_Canvas != null) {
+                _Canvas.drawPath(_Path, _paint);
+            }
+            mHasSigned = true;
         } else {
-            _Canvas.drawPoint(_mX, _mY, _paint);
+            if (_Canvas != null) {
+                _Canvas.drawPoint(_mX, _mY, _paint);
+            }
+            mHasSigned = true;
         }
 
         _Path.reset();
@@ -107,25 +125,61 @@ public class CaptureSignaturePadView extends View {
     }
 
     public void clearCanvas() {
-        _Canvas.drawColor(Color.WHITE);
+        if (_Canvas != null) {
+            _Canvas.drawColor(Color.WHITE);
+        }
+        mHasSigned = false;
         invalidate();
     }
 
-    public byte[] getBytes() {
-        Bitmap b = getBitmap();
+    public boolean isSigned() {
+        return mHasSigned;
+    }
 
+    public byte[] getBytes() {
+        if (!mHasSigned) {
+            return null;
+        }
+        Bitmap b = getBitmap();
+        if (b == null) {
+            return null;
+        }
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         b.compress(Bitmap.CompressFormat.PNG, 100, baos);
-        return baos.toByteArray();
+        byte[] bytes = baos.toByteArray();
+        try {
+            baos.close();
+        } catch (Exception ignored) {}
+        if (!b.isRecycled()) {
+            b.recycle();
+        }
+        return bytes;
     }
 
     public Bitmap getBitmap() {
-        View v = (View) this.getParent();
-        Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
+        if (_Bitmap != null && !_Bitmap.isRecycled()) {
+            return _Bitmap.copy(Bitmap.Config.ARGB_8888, false);
+        }
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) return null;
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
-        v.layout(v.getLeft(), v.getTop(), v.getRight(), v.getBottom());
-        v.draw(c);
-
+        draw(c);
         return b;
+    }
+
+    public void recycleBitmap() {
+        if (_Bitmap != null && !_Bitmap.isRecycled()) {
+            _Bitmap.recycle();
+            _Bitmap = null;
+        }
+        _Canvas = null;
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        recycleBitmap();
     }
 }

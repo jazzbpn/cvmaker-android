@@ -96,12 +96,17 @@ public class UserSignatureActivity extends AppCompatActivity {
 
     private void initSignaturePad() {
         captureSignatureView = new CaptureSignaturePadView(this, null);
-        signatureLinearLayout.addView(captureSignatureView, LinearLayout.LayoutParams.FILL_PARENT, LinearLayout.LayoutParams.FILL_PARENT);
+        signatureLinearLayout.addView(captureSignatureView, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT);
 
         String savedSignatureString = AppUtils.getDataFromPreferences(this, AppConstants.SIGNATURE_BITMAP_STRING);
         if (!savedSignatureString.isEmpty()) {
-            savedSignatureImageView.setImageBitmap(FileUtils.stringToBitMap(savedSignatureString));
-            savedSignatureImageView.setVisibility(View.VISIBLE);
+            Bitmap savedBitmap = FileUtils.stringToBitMap(savedSignatureString);
+            if (savedBitmap != null) {
+                savedSignatureImageView.setImageBitmap(savedBitmap);
+                savedSignatureImageView.setVisibility(View.VISIBLE);
+            } else {
+                savedSignatureImageView.setVisibility(View.GONE);
+            }
         } else {
             savedSignatureImageView.setVisibility(View.GONE);
         }
@@ -179,30 +184,54 @@ public class UserSignatureActivity extends AppCompatActivity {
     @OnClick(R.id.clear)
     public void onClearViewClicked() {
 
-        captureSignatureView.clearCanvas();
+        if (captureSignatureView != null) {
+            captureSignatureView.clearCanvas();
+        }
         AppUtils.removeSingleSharedPreference(this, AppConstants.SIGNATURE_BITMAP_STRING);
-        savedSignatureImageView.setVisibility(View.GONE);
+        if (savedSignatureImageView != null) {
+            savedSignatureImageView.setImageBitmap(null);
+            savedSignatureImageView.setVisibility(View.GONE);
+        }
 
     }
 
     @OnClick(R.id.save)
     public void onSaveButtonClicked() {
 
-        byte[] signature = captureSignatureView.getBytes();
-        if (signature != null) { // TODO show some message after the sign is saved
-
+        if (captureSignatureView != null && captureSignatureView.isSigned()) {
             Bitmap signatureBitmap = captureSignatureView.getBitmap();
-//            signatureBitmap = getResizedBitmap(signatureBitmap, 100, 100);
-            String signatureString = FileUtils.bitMapToString(signatureBitmap);
-            AppUtils.saveDataInPreferences(this, AppConstants.SIGNATURE_BITMAP_STRING, signatureString);
-            AppUtils.showToast(this, getResources().getString(R.string.signatureSaved));
+            if (signatureBitmap != null) {
+                String signatureString = FileUtils.bitMapToString(signatureBitmap);
+                AppUtils.saveDataInPreferences(this, AppConstants.SIGNATURE_BITMAP_STRING, signatureString);
 
+                Bitmap displayBitmap = FileUtils.stringToBitMap(signatureString);
+                if (displayBitmap != null) {
+                    savedSignatureImageView.setImageBitmap(displayBitmap);
+                    savedSignatureImageView.setVisibility(View.VISIBLE);
+                }
+
+                if (!signatureBitmap.isRecycled()) {
+                    signatureBitmap.recycle();
+                }
+                AppUtils.showToast(this, getResources().getString(R.string.signatureSaved));
+            } else {
+                AppUtils.showToast(this, getResources().getString(R.string.signatureOnCanvas));
+            }
         } else {
-
             AppUtils.showToast(this, getResources().getString(R.string.signatureOnCanvas));
-
         }
 
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (savedSignatureImageView != null) {
+            savedSignatureImageView.setImageBitmap(null);
+        }
+        if (captureSignatureView != null) {
+            captureSignatureView.recycleBitmap();
+        }
+        super.onDestroy();
     }
 
     public Bitmap getResizedBitmap(Bitmap bm, int newWidth, int newHeight) {

@@ -47,11 +47,13 @@ public class SkuUtils {
 
         try {
             String purchasedTemplateStringArray = AppUtils.getDataFromPreferences(context, AppConstants.PURCHASED_TEMPLATE_JSON_STRING_ARRAY);
-            JSONArray jsonArray = new JSONArray(purchasedTemplateStringArray);
-            if (jsonArray.toString().contains(selectedSkuName)) {
-                return true;
-            } else {
-                return false;
+            if (purchasedTemplateStringArray != null && !purchasedTemplateStringArray.isEmpty()) {
+                JSONArray jsonArray = new JSONArray(purchasedTemplateStringArray);
+                for (int i = 0; i < jsonArray.length(); i++) {
+                    if (selectedSkuName != null && selectedSkuName.equalsIgnoreCase(jsonArray.optString(i))) {
+                        return true;
+                    }
+                }
             }
         } catch (JSONException e) {
             e.printStackTrace();
