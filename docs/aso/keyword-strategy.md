@@ -220,6 +220,10 @@ Halt from Play Console → Production → Release dashboard if crashes or ANRs s
   resume or letter was exported) and requests the Google Play in-app review flow when the user returns to
   SendActivity or MainActivity: never if they already rated, at most once per 30 days, at most three times; the
   legacy dialog stays quiet for 30 days after a prompt. Dependency `com.google.android.play:review:2.0.2`.
+  Runtime-tested on the API 35 emulator with the 18.1.34 debug build: exporting a cover letter set
+  `review_prompt_pending`, returning to the home screen logged `PlayCore … ReviewService : requestInAppReview`, the
+  flag was consumed, `shown_count` became 1, and the app stayed alive. The sheet itself cannot render there (the AVD
+  has no Play Store to bind to); confirm it visually from the beta track on a real phone.
 - **Android 15 status-bar overlap — fixed in 18.1.34 (9101002).** targetSdk 35 enforces edge-to-edge and none of the
   layouts handle insets, so AboutActivity, UserSignatureActivity, LetterListingActivity and LanguageActivity drew the
   toolbar under the status bar and the other screens showed a white status bar with white icons.
