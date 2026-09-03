@@ -167,11 +167,58 @@ CV content can be written in any language.
 5. Added features the old copy never mentioned: interview questions, print, single-page mode, section renaming,
    the Downloads library, the letter types beyond cover letters.
 
-## Graphics
+## Graphics (pushed 2026-09-03)
 
 Live set (8 frames, en-US only; af/id/ms-MY/nl-NL/pt-PT had their own, 17 locales fell back to English) carried
 "100M+ CV created" with five stars, "1 Million+ Users" and "300+ Design" — unverifiable numbers and star art that
-reads as a rating claim. Replaced by eight 1080×1920 frames plus a 1024×500 feature graphic per locale, composed
-from real captures of the current build on the Pixel 5a emulator profile (`scripts/aso/`): template gallery ·
-live preview · editor · PDF export · cover letters · customise · signature · languages. Copy per locale is in
-`scripts/aso/locales.json`; render with `node scripts/aso/render_locales.js scripts/aso/locales.json [locale,...]`.
+reads as a rating claim. Replaced by eight 1080×1920 frames plus a 1024×500 feature graphic **per locale, 39 locales**,
+composed from real captures of build 18.1.33 on the Pixel_5a emulator profile (`scripts/aso/`):
+template collage (four real export pages) · live preview · editor · PDF export · cover letters · customise ·
+signature · languages. Copy per locale is in `scripts/aso/locales.json` (`merge_locales.py` rebuilds it from the
+part files); render with `node scripts/aso/render_locales.js scripts/aso/locales.json [locale,...]`, install with
+`python3 scripts/aso/install_frames.py`, ship with `fastlane graphics`. The 7-inch tablet sets that id and pt-BR
+carried were deleted deliberately (same stale claims; Play falls back to the phone set).
+
+Capture notes (emulator, not the phone): ads off by cutting the emulator's network, status-bar icons hidden, the
+Android-15 edge-to-edge toolbar overlap handled in `crop.py`. The template gallery's remote thumbnails never load,
+so that frame is a collage of real export pages rather than the gallery screen.
+
+## Shipped 2026-09-03
+
+- `fastlane metadata` — 39 locales of text, validated then uploaded, **not sent for review** (`changes_not_sent_for_review`).
+- `fastlane graphics` — 8 frames + feature graphic per locale, sync-replace.
+- Both sit in Play Console → Publishing overview until "Send for review" is clicked there. Review usually lands
+  within hours to a few days; the first rank read that can show an effect is the weekly run on **2026-09-17**
+  (`python3 scripts/aso_rank_check.py --log`), the first meaningful one **2026-10-01**.
+
+## Code levers (release 18.1.33 / 9101001)
+
+- **In-app review** — the app had none. A random "Enjoying the app?" dialog (1 in 2 on the resume preview, 1 in 3 on
+  letter preview) opened the Play page in the browser. `app_utils/ReviewPrompt.java` marks the moment of value (a
+  resume or letter was exported) and requests the Google Play in-app review flow when the user returns to
+  SendActivity or MainActivity: never if they already rated, at most once per 30 days, at most three times; the
+  legacy dialog stays quiet for 30 days after a prompt. Dependency `com.google.android.play:review:2.0.2`.
+- **Not fixed, worth a ticket:** on Android 15 (targetSdk 35 forces edge-to-edge) AboutActivity, UserSignatureActivity,
+  LetterListingActivity and LanguageActivity draw the toolbar under the status bar (title overlaps the clock), and
+  the status bar is painted white with white icons on the other screens. Visible on every Pixel running 15.
+- **Not fixed, worth a ticket:** the template gallery (`TemplateChooserActivity`, `UnlockTemplateActivity`) loads
+  thumbnails from Firebase Storage and showed only numbered grey placeholders on the emulator even with network —
+  if that happens on user devices, the single most important conversion screen is blank.
+
+## Deliberately not done, and why
+
+- **Title change.** `Resume Builder - CV Maker App` already exact-matches both head terms; it is the A/B challenger
+  (`Resume Builder - CV Maker PDF`) rather than a blind swap on a 10M-install listing.
+- **Console-side changes (category, ads declaration, policy deadlines, data safety, A/B estimate, vitals).** The Claude
+  Chrome extension was not connected in this session, so nothing in Play Console was inspected or changed. Category
+  (Business) and the ads declaration (Contains ads) were verified from the public listing and the code and are already
+  correct. Policy status, vitals thresholds and the experiment estimate still need a look.
+- **"AI", "ATS score", "Word export".** None exist in the app; every competitor title carries "AI", and that gap will
+  cost impressions until a feature exists.
+- **Rating claims, install counts, testimonials.** Removed; none re-added.
+
+## Ratings velocity
+
+Before: the store-page dialog fired at random and sent users out of the app; nothing measured how often it was
+accepted. After: the in-app review sheet is requested only after an export. Watch the review count and the rating
+in Console → Ratings and reviews from the week after 18.1.33 reaches 100%.
