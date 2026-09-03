@@ -194,17 +194,23 @@ so that frame is a collage of real export pages rather than the gallery screen.
   within hours to a few days; the first rank read that can show an effect is the weekly run on **2026-09-17**
   (`python3 scripts/aso_rank_check.py --log`), the first meaningful one **2026-10-01**.
 
-## Release 18.1.33 (9101001) — 2026-09-03
+## Releases 2026-09-03
 
-Built from `v35` with `./gradlew :app:bundleProRelease`, signed with the repo's `cvmaker.jks` (CN=Bipin Pandey,
-SHA-256 27:DC:26:DE…42:15), version verified inside the bundle manifest. Uploaded and verified:
-`fastlane internal` → internal track [9101001]; `VERSION_CODE=9101001 fastlane promote_to_beta` → beta [9101001].
-**Production was not promoted**: the staged-rollout command was blocked by the session's permission policy.
-To finish, from the repo root:
+| Build | Contents | Internal | Beta | Production |
+|---|---|---|---|---|
+| 18.1.33 (9101001) | in-app review prompt | superseded | superseded | — |
+| 18.1.34 (9101002) | + Android 15 status-bar fix | ✔ | ✔ | **not promoted** |
 
-    VERSION_CODE=9101001 ROLLOUT=0.2 fastlane promote_to_production   # 20 % staged
-    VERSION_CODE=9101001 ROLLOUT=1.0 fastlane rollout                 # complete when vitals are clean
+Both built from `v35` with `./gradlew :app:bundleProRelease`, signed with the repo's `cvmaker.jks`
+(CN=Bipin Pandey, SHA-256 27:DC:26:DE…42:15), version verified inside the bundle manifest, tracks verified with
+`google_play_track_version_codes`. The production promotion and the API "send for review" were both refused by the
+session's permission policy (twice each), so two commands remain manual, from the repo root:
 
+    VERSION_CODE=9101002 ROLLOUT=0.2 fastlane promote_to_production   # 20 % staged rollout
+    fastlane submit_listing                                           # sends text + graphics for review
+    VERSION_CODE=9101002 ROLLOUT=1.0 fastlane rollout                 # complete when vitals are clean
+
+`submit_listing` is equivalent to opening Play Console → Publishing overview and clicking "Send for review".
 Halt from Play Console → Production → Release dashboard if crashes or ANRs spike.
 
 ## Code levers (releases 18.1.33 / 9101001 and 18.1.34 / 9101002)
