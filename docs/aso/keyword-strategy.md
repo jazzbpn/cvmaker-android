@@ -207,19 +207,21 @@ To finish, from the repo root:
 
 Halt from Play Console → Production → Release dashboard if crashes or ANRs spike.
 
-## Code levers (release 18.1.33 / 9101001)
+## Code levers (releases 18.1.33 / 9101001 and 18.1.34 / 9101002)
 
 - **In-app review** — the app had none. A random "Enjoying the app?" dialog (1 in 2 on the resume preview, 1 in 3 on
   letter preview) opened the Play page in the browser. `app_utils/ReviewPrompt.java` marks the moment of value (a
   resume or letter was exported) and requests the Google Play in-app review flow when the user returns to
   SendActivity or MainActivity: never if they already rated, at most once per 30 days, at most three times; the
   legacy dialog stays quiet for 30 days after a prompt. Dependency `com.google.android.play:review:2.0.2`.
-- **Not fixed, worth a ticket:** on Android 15 (targetSdk 35 forces edge-to-edge) AboutActivity, UserSignatureActivity,
-  LetterListingActivity and LanguageActivity draw the toolbar under the status bar (title overlaps the clock), and
-  the status bar is painted white with white icons on the other screens. Visible on every Pixel running 15.
-- **Not fixed, worth a ticket:** the template gallery (`TemplateChooserActivity`, `UnlockTemplateActivity`) loads
-  thumbnails from Firebase Storage and showed only numbered grey placeholders on the emulator even with network —
-  if that happens on user devices, the single most important conversion screen is blank.
+- **Android 15 status-bar overlap — fixed in 18.1.34 (9101002).** targetSdk 35 enforces edge-to-edge and none of the
+  layouts handle insets, so AboutActivity, UserSignatureActivity, LetterListingActivity and LanguageActivity drew the
+  toolbar under the status bar and the other screens showed a white status bar with white icons.
+  `res/values-v35/styles.xml` re-declares the five app themes with `android:windowOptOutEdgeToEdgeEnforcement=true`,
+  restoring the pre-15 behaviour until the layouts are migrated to insets. Verified on the API 35 emulator.
+- **Template thumbnails — not a production bug.** The debug flavour reads thumbnails from a separate Firebase Storage
+  bucket (`debug-resume-builder-paid`) that holds none; production uses `cv-maker-7077c`. The token list comes from
+  Firebase into `AppConstants.tList` preferences at startup. Worth a glance on a real device after the release, no code change.
 
 ## Deliberately not done, and why
 

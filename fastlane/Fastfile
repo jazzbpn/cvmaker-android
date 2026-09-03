@@ -160,6 +160,19 @@ platform :android do
     )
   end
 
+  desc "Send the staged listing (text + graphics) for review: same uploads, but the edit is committed normally"
+  lane :submit_listing do
+    upload_to_play_store(
+      track: 'production',
+      version_code: listing_version_code,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: true,
+      changes_not_sent_for_review: false
+    )
+  end
+
   desc "Promote the active internal build to open beta"
   lane :promote_to_beta do
     upload_to_play_store(
