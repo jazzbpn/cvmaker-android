@@ -5,12 +5,12 @@
    "2": ["Lewendige voorskou", "Ruil ontwerpe <em>oombliklik</em>", "Jou inhoud pas in enige sjabloon. Vergelyk voor jy aflaai."],
    "3": ["Begeleide redigeerder", "Voer jou besonderhede <em>een keer</em> in", "Kontak, opsomming, ervaring, opleiding, vaardighede, projekte en tale."],
    "4": ["PDF-uitvoer", "'n PDF wat werwers <em>kan lees</em>", "Teksgebaseerde PDF. Deel per e-pos of enige app, of druk direk vanaf jou foon."],
-   "5": ["380+ dekbriewe", "'n Dekbrief vir <em>elke werk</em>", "Voorbeelde per beroep, plus bedankings-, verlof- en bevorderingsbriewe."],
+   "5": ["190+ dekbriewe", "'n Dekbrief vir <em>elke werk</em>", "Voorbeelde per beroep, plus bedankings-, verlof- en bevorderingsbriewe."],
    "6": ["Maak dit joune", "Lettertipes, kleure en <em>afdelingtitels</em>", "Ses lettertipes, grootte-skuiwers, sjabloonkleure en 'n eenbladsy-modus."],
    "7": ["Handtekening", "Teken <em>op die skerm</em>", "Teken jou handtekening een keer en plaas dit op jou CV en briewe."],
    "8": ["27 tale", "Jou CV in <em>Afrikaans</em>", "Afrikaans, Engels, Zoeloe, Portugees en 23 ander tale."]
   },
-  "feature": ["Skep jou <em>CV</em> binne minute", "28 PDF-sjablone, 380+ dekbriewe, handtekening en 27 tale. Gratis om te begin.", "28 sjablone", "PDF-uitvoer", "Dekbriewe"]
+  "feature": ["Skep jou <em>CV</em> binne minute", "28 PDF-sjablone, 190+ dekbriewe, handtekening en 27 tale. Gratis om te begin.", "28 sjablone", "PDF-uitvoer", "Dekbriewe"]
  },
  "fil": {
   "slots": {
@@ -18,12 +18,12 @@
    "2": ["Live preview", "Palitan ang disenyo <em>agad</em>", "Lumilipat ang laman sa kahit anong template. Ikumpara bago i-download."],
    "3": ["Madaling editor", "Ilagay ang detalye <em>isang beses</em>", "Contact, summary, experience, education, skills, projects, at languages."],
    "4": ["PDF export", "PDF na <em>nababasa ng recruiter</em>", "Text-based na PDF. I-share sa email o kahit anong app, o i-print mula sa phone."],
-   "5": ["380+ cover letter", "Cover letter para sa <em>bawat trabaho</em>", "Sample ayon sa trabaho, pati resignation, leave, at promotion letter."],
+   "5": ["190+ cover letter", "Cover letter para sa <em>bawat trabaho</em>", "Sample ayon sa trabaho, pati resignation, leave, at promotion letter."],
    "6": ["Sa gusto mo", "Font, kulay, at <em>pangalan ng section</em>", "Anim na font, size slider, kulay ng template, at single-page mode."],
    "7": ["Pirma", "Pumirma <em>sa screen</em>", "Isang beses lang gumuhit, ilagay sa resume at mga letter."],
    "8": ["Iyong nilalaman", "Section heading sa <em>27 wika</em>", "Laman ng resume sa kahit anong wika, English ang interface ng app."]
   },
-  "feature": ["Gumawa ng <em>resume</em> sa ilang minuto", "28 PDF template, 380+ cover letter, pirma. Libre magsimula.", "28 template", "PDF export", "Cover letter"]
+  "feature": ["Gumawa ng <em>resume</em> sa ilang minuto", "28 PDF template, 190+ cover letter, pirma. Libre magsimula.", "28 template", "PDF export", "Cover letter"]
  },
  "nl-NL": {
   "slots": {
@@ -31,12 +31,12 @@
    "2": ["Live voorbeeld", "Wissel <em>direct</em> van ontwerp", "Je inhoud past in elk sjabloon. Vergelijk voordat je downloadt."],
    "3": ["Stapsgewijs invullen", "Vul je gegevens <em>één keer</em> in", "Contact, profiel, werkervaring, opleiding, vaardigheden, projecten en talen."],
    "4": ["Pdf-export", "Een pdf die recruiters <em>kunnen lezen</em>", "Pdf met echte tekst. Deel via e-mail of een app, of print vanaf je telefoon."],
-   "5": ["380+ brieven", "Een sollicitatiebrief voor <em>elke baan</em>", "Voorbeelden per beroep, plus ontslag-, verlof- en promotiebrieven."],
+   "5": ["190+ brieven", "Een sollicitatiebrief voor <em>elke baan</em>", "Voorbeelden per beroep, plus ontslag-, verlof- en promotiebrieven."],
    "6": ["Helemaal jouw stijl", "Lettertypen, kleuren en <em>rubriektitels</em>", "Zes lettertypen, grootte-schuifjes, sjabloonkleuren en een één-pagina-modus."],
    "7": ["Handtekening", "Onderteken <em>op het scherm</em>", "Teken je handtekening één keer en zet hem op je cv en brieven."],
    "8": ["Jouw inhoud", "Rubriekkoppen in <em>27 talen</em>", "Cv-inhoud in elke taal, de app zelf is Engelstalig."]
   },
-  "feature": ["Maak je <em>cv</em> in een paar minuten", "28 pdf-sjablonen, 380+ sollicitatiebrieven, handtekening. Gratis om te beginnen.", "28 sjablonen", "Pdf-export", "Brieven"]
+  "feature": ["Maak je <em>cv</em> in een paar minuten", "28 pdf-sjablonen, 190+ sollicitatiebrieven, handtekening. Gratis om te beginnen.", "28 sjablonen", "Pdf-export", "Brieven"]
  },
  "no-NO": {
   "slots": {
@@ -44,12 +44,12 @@
    "2": ["Forhåndsvisning", "Bytt design <em>på et blunk</em>", "Innholdet passer i alle maler. Sammenlign før du laster ned."],
    "3": ["Enkel utfylling", "Skriv inn opplysningene <em>én gang</em>", "Kontakt, sammendrag, erfaring, utdanning, ferdigheter, prosjekter og språk."],
    "4": ["PDF-eksport", "En PDF rekruttereren <em>kan lese</em>", "Tekstbasert PDF. Del på e-post eller i en app, eller skriv ut fra telefonen."],
-   "5": ["380+ søknadsbrev", "Et søknadsbrev til <em>hver jobb</em>", "Eksempler etter yrke, pluss oppsigelse, permisjon og forfremmelse."],
+   "5": ["190+ søknadsbrev", "Et søknadsbrev til <em>hver jobb</em>", "Eksempler etter yrke, pluss oppsigelse, permisjon og forfremmelse."],
    "6": ["Gjør den til din", "Skrifter, farger og <em>seksjonstitler</em>", "Seks skrifttyper, størrelsesjustering, malfarger og ensidesmodus."],
    "7": ["Signatur", "Signer <em>på skjermen</em>", "Tegn signaturen én gang og bruk den på CV og brev."],
    "8": ["Ditt innhold", "Overskrifter på <em>27 språk</em>", "CV-innhold på hvilket som helst språk, appen er på engelsk."]
   },
-  "feature": ["Lag <em>CV</em> på få minutter", "28 PDF-maler, 380+ søknadsbrev, signatur. Gratis å starte.", "28 maler", "PDF-eksport", "Søknadsbrev"]
+  "feature": ["Lag <em>CV</em> på få minutter", "28 PDF-maler, 190+ søknadsbrev, signatur. Gratis å starte.", "28 maler", "PDF-eksport", "Søknadsbrev"]
  },
  "sv-SE": {
   "slots": {
@@ -57,12 +57,12 @@
    "2": ["Förhandsgranskning", "Byt design <em>direkt</em>", "Innehållet passar i alla mallar. Jämför innan du laddar ner."],
    "3": ["Enkel ifyllning", "Fyll i uppgifterna <em>en gång</em>", "Kontakt, sammanfattning, erfarenhet, utbildning, färdigheter, projekt och språk."],
    "4": ["PDF-export", "En PDF rekryteraren <em>kan läsa</em>", "Textbaserad PDF. Dela via e-post eller valfri app, eller skriv ut från telefonen."],
-   "5": ["380+ personliga brev", "Ett personligt brev till <em>varje jobb</em>", "Exempel per yrke, plus uppsägning, ledighet och befordran."],
+   "5": ["190+ personliga brev", "Ett personligt brev till <em>varje jobb</em>", "Exempel per yrke, plus uppsägning, ledighet och befordran."],
    "6": ["Gör det till ditt", "Typsnitt, färger och <em>rubriker</em>", "Sex typsnitt, storleksreglage, mallfärger och ensidesläge."],
    "7": ["Signatur", "Signera <em>på skärmen</em>", "Rita signaturen en gång och använd den på CV och brev."],
    "8": ["Ditt innehåll", "Rubriker på <em>27 språk</em>", "CV-innehåll på valfritt språk, appen är på engelska."]
   },
-  "feature": ["Skapa <em>CV</em> på några minuter", "28 PDF-mallar, 380+ personliga brev, signatur. Gratis att börja.", "28 mallar", "PDF-export", "Personligt brev"]
+  "feature": ["Skapa <em>CV</em> på några minuter", "28 PDF-mallar, 190+ personliga brev, signatur. Gratis att börja.", "28 mallar", "PDF-export", "Personligt brev"]
  },
  "ro": {
   "slots": {
@@ -70,11 +70,11 @@
    "2": ["Previzualizare", "Schimbă designul <em>instant</em>", "Conținutul se potrivește în orice model. Compară înainte de descărcare."],
    "3": ["Editor ghidat", "Introdu datele <em>o singură dată</em>", "Contact, profil, experiență, educație, competențe, proiecte și limbi."],
    "4": ["Export PDF", "Un PDF pe care recrutorii <em>îl pot citi</em>", "PDF cu text real. Trimite pe e-mail sau prin orice aplicație, sau printează de pe telefon."],
-   "5": ["380+ scrisori", "Scrisoare de intenție pentru <em>orice job</em>", "Modele pe profesii, plus demisie, concediu și promovare."],
+   "5": ["190+ scrisori", "Scrisoare de intenție pentru <em>orice job</em>", "Modele pe profesii, plus demisie, concediu și promovare."],
    "6": ["Pe gustul tău", "Fonturi, culori și <em>titluri de secțiuni</em>", "Șase fonturi, reglaj de mărime, culoarea modelului și mod o pagină."],
    "7": ["Semnătură", "Semnează <em>pe ecran</em>", "Desenează semnătura o dată și pune-o pe CV și scrisori."],
    "8": ["27 de limbi", "CV-ul tău <em>în română</em>", "Română, engleză, franceză, germană și alte 23 de limbi."]
   },
-  "feature": ["Creează-ți <em>CV-ul</em> în câteva minute", "28 de modele PDF, 380+ scrisori de intenție, semnătură și 27 de limbi. Gratuit la început.", "28 de modele", "Export PDF", "Scrisori"]
+  "feature": ["Creează-ți <em>CV-ul</em> în câteva minute", "28 de modele PDF, 190+ scrisori de intenție, semnătură și 27 de limbi. Gratuit la început.", "28 de modele", "Export PDF", "Scrisori"]
  }
 }

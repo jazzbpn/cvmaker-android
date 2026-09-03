@@ -6,12 +6,12 @@
    "2": ["معاينة مباشرة", "بدّل التصميم <em>فورًا</em>", "محتواك ينتقل إلى أي قالب. قارن قبل التحميل."],
    "3": ["محرر موجّه", "أدخل بياناتك <em>مرة واحدة</em>", "التواصل، الملخص، الخبرات، التعليم، المهارات، المشاريع واللغات."],
    "4": ["تصدير PDF", "ملف PDF يقرأه <em>مسؤول التوظيف</em>", "PDF بنص حقيقي. أرسله بالبريد أو أي تطبيق، أو اطبعه من هاتفك."],
-   "5": ["+380 خطاب تقديم", "خطاب تقديم <em>لكل وظيفة</em>", "نماذج بحسب المهنة، مع خطابات الاستقالة والإجازة والترقية."],
+   "5": ["+190 خطاب تقديم", "خطاب تقديم <em>لكل وظيفة</em>", "نماذج بحسب المهنة، مع خطابات الاستقالة والإجازة والترقية."],
    "6": ["على ذوقك", "الخطوط والألوان و<em>عناوين الأقسام</em>", "ستة خطوط، ضبط الحجم، لون القالب ووضع الصفحة الواحدة."],
    "7": ["التوقيع", "وقّع <em>على الشاشة</em>", "ارسم توقيعك مرة واحدة وضعه في السيرة الذاتية والخطابات."],
    "8": ["27 لغة", "سيرتك الذاتية <em>بالعربية</em>", "قوالب من اليمين إلى اليسار، والعربية والإنجليزية و25 لغة أخرى."]
   },
-  "feature": ["أنشئ <em>سيرتك الذاتية</em> في دقائق", "28 قالب PDF، أكثر من 380 خطاب تقديم، توقيع و27 لغة. ابدأ مجانًا.", "28 قالبًا", "تصدير PDF", "خطاب تقديم"]
+  "feature": ["أنشئ <em>سيرتك الذاتية</em> في دقائق", "28 قالب PDF، أكثر من 190 خطاب تقديم، توقيع و27 لغة. ابدأ مجانًا.", "28 قالبًا", "تصدير PDF", "خطاب تقديم"]
  },
  "ru-RU": {
   "slots": {
@@ -19,12 +19,12 @@
    "2": ["Предпросмотр", "Меняйте дизайн <em>мгновенно</em>", "Содержимое подстраивается под любой шаблон. Сравните перед скачиванием."],
    "3": ["Пошаговый редактор", "Введите данные <em>один раз</em>", "Контакты, о себе, опыт, образование, навыки, проекты и языки."],
    "4": ["Экспорт в PDF", "PDF, который <em>прочтёт рекрутер</em>", "PDF с настоящим текстом. Отправьте по почте или в мессенджере, распечатайте с телефона."],
-   "5": ["380+ писем", "Сопроводительное письмо <em>для любой вакансии</em>", "Образцы по профессиям, плюс заявления об увольнении, отпуске и повышении."],
+   "5": ["190+ писем", "Сопроводительное письмо <em>для любой вакансии</em>", "Образцы по профессиям, плюс заявления об увольнении, отпуске и повышении."],
    "6": ["Под себя", "Шрифты, цвета и <em>названия разделов</em>", "Шесть шрифтов, размер, цвет шаблона и режим одной страницы."],
    "7": ["Подпись", "Подпишите <em>на экране</em>", "Нарисуйте подпись один раз и ставьте её в резюме и письмах."],
    "8": ["27 языков", "Резюме <em>на русском</em>", "Русский, английский, немецкий, французский и ещё 23 языка."]
   },
-  "feature": ["Создайте <em>резюме</em> за минуты", "28 PDF-шаблонов, 380+ сопроводительных писем, подпись и 27 языков. Начать бесплатно.", "28 шаблонов", "Экспорт PDF", "Письма"]
+  "feature": ["Создайте <em>резюме</em> за минуты", "28 PDF-шаблонов, 190+ сопроводительных писем, подпись и 27 языков. Начать бесплатно.", "28 шаблонов", "Экспорт PDF", "Письма"]
  },
  "tr-TR": {
   "slots": {
@@ -32,12 +32,12 @@
    "2": ["Canlı önizleme", "Tasarımı <em>anında</em> değiştir", "İçeriğin her şablona uyar. İndirmeden önce karşılaştır."],
    "3": ["Adım adım editör", "Bilgilerini <em>bir kez</em> gir", "İletişim, özet, deneyim, eğitim, beceriler, projeler ve diller."],
    "4": ["PDF dışa aktarma", "İK'nın <em>okuyabildiği</em> PDF", "Gerçek metinli PDF. E-posta veya herhangi bir uygulamayla gönder, telefondan yazdır."],
-   "5": ["380+ ön yazı", "Her iş için <em>ön yazı</em>", "Mesleğe göre örnekler, ayrıca istifa, izin ve terfi mektupları."],
+   "5": ["190+ ön yazı", "Her iş için <em>ön yazı</em>", "Mesleğe göre örnekler, ayrıca istifa, izin ve terfi mektupları."],
    "6": ["Sana göre", "Yazı tipi, renk ve <em>bölüm başlıkları</em>", "Altı yazı tipi, boyut ayarı, şablon rengi ve tek sayfa modu."],
    "7": ["İmza", "Ekranda <em>imzala</em>", "İmzanı bir kez çiz, CV ve mektuplarına ekle."],
    "8": ["27 dil", "Özgeçmişin <em>Türkçe</em>", "Türkçe, İngilizce, Almanca, Arapça ve 23 dil daha."]
   },
-  "feature": ["Dakikalar içinde <em>CV hazırla</em>", "28 PDF şablonu, 380+ ön yazı, imza ve 27 dil. Ücretsiz başla.", "28 şablon", "PDF", "Ön yazı"]
+  "feature": ["Dakikalar içinde <em>CV hazırla</em>", "28 PDF şablonu, 190+ ön yazı, imza ve 27 dil. Ücretsiz başla.", "28 şablon", "PDF", "Ön yazı"]
  },
  "vi": {
   "slots": {
@@ -45,12 +45,12 @@
    "2": ["Xem trước", "Đổi thiết kế <em>tức thì</em>", "Nội dung tự chuyển sang mẫu mới. So sánh trước khi tải."],
    "3": ["Trình soạn thảo", "Nhập thông tin <em>một lần</em>", "Liên hệ, giới thiệu, kinh nghiệm, học vấn, kỹ năng, dự án và ngoại ngữ."],
    "4": ["Xuất PDF", "PDF nhà tuyển dụng <em>đọc được</em>", "PDF văn bản thật. Gửi qua email hay ứng dụng bất kỳ, hoặc in từ điện thoại."],
-   "5": ["380+ thư xin việc", "Thư xin việc cho <em>mọi vị trí</em>", "Mẫu theo ngành, kèm đơn xin nghỉ việc, nghỉ phép và đề nghị thăng chức."],
+   "5": ["190+ thư xin việc", "Thư xin việc cho <em>mọi vị trí</em>", "Mẫu theo ngành, kèm đơn xin nghỉ việc, nghỉ phép và đề nghị thăng chức."],
    "6": ["Theo ý bạn", "Phông chữ, màu và <em>tiêu đề mục</em>", "Sáu phông chữ, chỉnh cỡ chữ, màu mẫu và chế độ một trang."],
    "7": ["Chữ ký", "Ký <em>ngay trên màn hình</em>", "Vẽ chữ ký một lần và chèn vào CV và thư."],
    "8": ["27 ngôn ngữ", "CV bằng <em>tiếng Việt</em>", "Tiếng Việt, Anh, Nhật, Hàn và 23 ngôn ngữ khác."]
   },
-  "feature": ["Tạo <em>CV xin việc</em> trong vài phút", "28 mẫu PDF, 380+ thư xin việc, chữ ký và 27 ngôn ngữ. Bắt đầu miễn phí.", "28 mẫu", "Xuất PDF", "Thư xin việc"]
+  "feature": ["Tạo <em>CV xin việc</em> trong vài phút", "28 mẫu PDF, 190+ thư xin việc, chữ ký và 27 ngôn ngữ. Bắt đầu miễn phí.", "28 mẫu", "Xuất PDF", "Thư xin việc"]
  },
  "it-IT": {
   "slots": {
@@ -58,12 +58,12 @@
    "2": ["Anteprima", "Cambia design <em>all'istante</em>", "I contenuti si adattano a ogni modello. Confronta prima di scaricare."],
    "3": ["Editor guidato", "Inserisci i dati <em>una sola volta</em>", "Contatti, profilo, esperienze, formazione, competenze, progetti e lingue."],
    "4": ["Esporta PDF", "Un PDF che i recruiter <em>possono leggere</em>", "PDF con testo reale. Invialo via e-mail o con qualsiasi app, o stampalo dal telefono."],
-   "5": ["380+ lettere", "Una lettera di presentazione per <em>ogni lavoro</em>", "Esempi per professione, più lettere di dimissioni, ferie e promozione."],
+   "5": ["190+ lettere", "Una lettera di presentazione per <em>ogni lavoro</em>", "Esempi per professione, più lettere di dimissioni, ferie e promozione."],
    "6": ["A modo tuo", "Caratteri, colori e <em>titoli delle sezioni</em>", "Sei caratteri, dimensioni regolabili, colore del modello e modalità una pagina."],
    "7": ["Firma", "Firma <em>sullo schermo</em>", "Disegna la firma una volta e inseriscila nel curriculum e nelle lettere."],
    "8": ["27 lingue", "Il tuo curriculum <em>in italiano</em>", "Italiano, inglese, francese, tedesco e altre 23 lingue."]
   },
-  "feature": ["Crea il tuo <em>curriculum</em> in pochi minuti", "28 modelli PDF, 380+ lettere di presentazione, firma e 27 lingue. Gratis per iniziare.", "28 modelli", "Esporta PDF", "Lettere"]
+  "feature": ["Crea il tuo <em>curriculum</em> in pochi minuti", "28 modelli PDF, 190+ lettere di presentazione, firma e 27 lingue. Gratis per iniziare.", "28 modelli", "Esporta PDF", "Lettere"]
  },
  "pl-PL": {
   "slots": {
@@ -71,12 +71,12 @@
    "2": ["Podgląd na żywo", "Zmieniaj wygląd <em>od ręki</em>", "Treść pasuje do każdego szablonu. Porównaj przed pobraniem."],
    "3": ["Prosty edytor", "Wpisz dane <em>tylko raz</em>", "Kontakt, podsumowanie, doświadczenie, wykształcenie, umiejętności, projekty, języki."],
    "4": ["Eksport PDF", "PDF, który rekruter <em>przeczyta</em>", "PDF z prawdziwym tekstem. Wyślij e-mailem lub dowolną aplikacją, wydrukuj z telefonu."],
-   "5": ["380+ listów", "List motywacyjny do <em>każdej pracy</em>", "Wzory według zawodu, a także wypowiedzenie, wniosek urlopowy i prośba o awans."],
+   "5": ["190+ listów", "List motywacyjny do <em>każdej pracy</em>", "Wzory według zawodu, a także wypowiedzenie, wniosek urlopowy i prośba o awans."],
    "6": ["Po swojemu", "Czcionki, kolory i <em>nazwy sekcji</em>", "Sześć czcionek, suwaki rozmiaru, kolor szablonu i tryb jednej strony."],
    "7": ["Podpis", "Podpisz <em>na ekranie</em>", "Narysuj podpis raz i wstaw go do CV i pism."],
    "8": ["Twoja treść", "Nagłówki w <em>27 językach</em>", "Treść CV w dowolnym języku, interfejs aplikacji po angielsku."]
   },
-  "feature": ["Stwórz <em>CV</em> w kilka minut", "28 szablonów PDF, 380+ listów motywacyjnych, podpis. Za darmo na start.", "28 szablonów", "Eksport PDF", "Listy"]
+  "feature": ["Stwórz <em>CV</em> w kilka minut", "28 szablonów PDF, 190+ listów motywacyjnych, podpis. Za darmo na start.", "28 szablonów", "Eksport PDF", "Listy"]
  },
  "ja-JP": {
   "slots": {

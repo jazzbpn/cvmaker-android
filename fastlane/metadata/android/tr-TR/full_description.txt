@@ -4,7 +4,7 @@ NEDEN BU CV HAZIRLAMA UYGULAMASI
 • Beş stilde 28 CV şablonu: Temel, Orta, Modern, Yaratıcı ve Profesyonel
 • Fotoğraflı veya fotoğrafsız, tek sayfa veya çok sayfalı özgeçmiş formatları
 • İK uzmanlarının ve aday takip sistemlerinin okuyabildiği gerçek metinli PDF çıktısı
-• 380'den fazla mesleğe göre ön yazı dahil 600'den fazla örnek mektup (örnekler İngilizce)
+• 190'den fazla mesleğe göre ön yazı dahil 300'den fazla örnek mektup (örnekler İngilizce)
 • Çevrimdışı çalışır: özgeçmişinizi her yerde yazın ve düzenleyin
 
 DAKİKALAR İÇİNDE CV HAZIRLAYIN
@@ -21,7 +21,7 @@ HER İŞ İÇİN CV ŞABLONU
 • İmzanızı bir kez çizin, CV ve mektuplarınıza ekleyin
 
 ÖN YAZI VE İŞ MEKTUPLARI
-İyi bir ön yazı CV'nizin okunmasını sağlar. Mesleğe göre 380'den fazla ön yazı örneğine göz atın, metni düzenleyin ve CV'nizle birlikte PDF olarak dışa aktarın. İstifa mektubu, izin dilekçesi, terfi talebi ve teşekkür mektupları da hazır.
+İyi bir ön yazı CV'nizin okunmasını sağlar. Mesleğe göre 190'den fazla ön yazı örneğine göz atın, metni düzenleyin ve CV'nizle birlikte PDF olarak dışa aktarın. İstifa mektubu, izin dilekçesi, terfi talebi ve teşekkür mektupları da hazır.
 
 DIŞA AKTAR, PAYLAŞ, YAZDIR
 CV'nizi PDF olarak indirin, e-posta veya herhangi bir mesajlaşma uygulamasıyla gönderin ya da doğrudan telefonunuzdan yazdırın. Tamamlanan özgeçmişler İndirilenler bölümünde kalır.
