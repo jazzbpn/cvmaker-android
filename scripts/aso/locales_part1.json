@@ -1,0 +1,145 @@
+{
+ "en-US": {
+  "slots": {
+   "1": ["28 resume templates", "Pick a template. <em>Fill it once.</em>", "Basic, Modern, Creative and Professional designs, with or without a photo."],
+   "2": ["Live preview", "Switch designs <em>instantly</em>", "Your content flows into any template. Compare formats before you download."],
+   "3": ["Guided editor", "Enter your details <em>once</em>", "Contact, summary, experience, education, skills, projects and languages."],
+   "4": ["PDF export", "A PDF recruiters <em>can read</em>", "Text-based PDF. Share by email or any app, or print straight from your phone."],
+   "5": ["380+ cover letters", "A cover letter for <em>every job</em>", "Samples by profession, plus resignation, leave and promotion letters."],
+   "6": ["Make it yours", "Fonts, colors and <em>section titles</em>", "Six fonts, size sliders, template colors and a single-page mode."],
+   "7": ["Signature", "Sign it <em>on screen</em>", "Draw your signature once and place it on your resume and letters."],
+   "8": ["27 languages", "Your CV in <em>your language</em>", "English, Spanish, Hindi, Arabic and 23 more, with right-to-left templates."]
+  },
+  "feature": ["Resume Builder & <em>CV Maker</em>", "28 PDF templates, 380+ cover letters, signature and 27 languages. Free to start.", "28 templates", "PDF export", "Cover letters"]
+ },
+ "es-US": {
+  "slots": {
+   "1": ["28 plantillas", "Elige la plantilla. <em>Escribe una vez.</em>", "Diseños básicos, modernos, creativos y profesionales, con foto o sin foto."],
+   "2": ["Vista previa", "Cambia de diseño <em>al instante</em>", "Tu contenido se adapta a cualquier plantilla. Compara antes de descargar."],
+   "3": ["Editor guiado", "Ingresa tus datos <em>una sola vez</em>", "Contacto, resumen, experiencia, educación, habilidades, proyectos e idiomas."],
+   "4": ["Exportar PDF", "Un PDF que los reclutadores <em>pueden leer</em>", "PDF con texto real. Envíalo por correo o cualquier app, o imprímelo desde tu teléfono."],
+   "5": ["380+ cartas", "Carta de presentación para <em>cada empleo</em>", "Modelos por profesión, más cartas de renuncia, permiso y ascenso."],
+   "6": ["A tu manera", "Fuentes, colores y <em>títulos de sección</em>", "Seis fuentes, tamaño ajustable, color de plantilla y modo de una página."],
+   "7": ["Firma", "Firma <em>en pantalla</em>", "Dibuja tu firma una vez y colócala en tu currículum y tus cartas."],
+   "8": ["27 idiomas", "Tu currículum en <em>español o inglés</em>", "Español, inglés, portugués, francés y 23 idiomas más."]
+  },
+  "feature": ["Crea tu <em>currículum</em> en minutos", "28 plantillas PDF, 380+ cartas de presentación, firma y 27 idiomas. Gratis para empezar.", "28 plantillas", "Exportar PDF", "Cartas"]
+ },
+ "es-419": {
+  "slots": {
+   "1": ["28 plantillas", "Elige la plantilla. <em>Escribe una vez.</em>", "Diseños básicos, modernos, creativos y profesionales, con foto o sin foto."],
+   "2": ["Vista previa", "Cambia de diseño <em>al instante</em>", "Tu hoja de vida se adapta a cualquier plantilla. Compara antes de descargar."],
+   "3": ["Editor guiado", "Ingresa tus datos <em>una sola vez</em>", "Contacto, perfil, experiencia, educación, habilidades, proyectos e idiomas."],
+   "4": ["Exportar PDF", "Un PDF que los reclutadores <em>pueden leer</em>", "PDF con texto real. Envíalo por correo o cualquier app, o imprímelo desde tu celular."],
+   "5": ["380+ cartas", "Carta de presentación para <em>cada empleo</em>", "Modelos por profesión, más cartas de renuncia, permiso y ascenso."],
+   "6": ["A tu manera", "Fuentes, colores y <em>títulos de sección</em>", "Seis fuentes, tamaño ajustable, color de plantilla y modo de una página."],
+   "7": ["Firma", "Firma <em>en pantalla</em>", "Dibuja tu firma una vez y colócala en tu hoja de vida y tus cartas."],
+   "8": ["27 idiomas", "Tu hoja de vida en <em>tu idioma</em>", "Español, inglés, portugués, francés y 23 idiomas más."]
+  },
+  "feature": ["Crea tu <em>hoja de vida</em> en minutos", "28 plantillas PDF, 380+ cartas de presentación, firma y 27 idiomas. Gratis para empezar.", "28 plantillas", "Exportar PDF", "Cartas"]
+ },
+ "es-ES": {
+  "slots": {
+   "1": ["28 plantillas", "Elige la plantilla. <em>Rellena una vez.</em>", "Diseños básicos, modernos, creativos y profesionales, con foto o sin foto."],
+   "2": ["Vista previa", "Cambia de diseño <em>al instante</em>", "Tu contenido se adapta a cualquier plantilla. Compara antes de descargar."],
+   "3": ["Editor guiado", "Introduce tus datos <em>una sola vez</em>", "Contacto, perfil, experiencia, formación, aptitudes, proyectos e idiomas."],
+   "4": ["Exportar PDF", "Un PDF que los reclutadores <em>pueden leer</em>", "PDF con texto real. Envíalo por correo o cualquier app, o imprímelo desde el móvil."],
+   "5": ["380+ cartas", "Carta de presentación para <em>cada puesto</em>", "Modelos por profesión, más cartas de renuncia, permiso y ascenso."],
+   "6": ["A tu gusto", "Tipografías, colores y <em>títulos de sección</em>", "Seis tipografías, tamaño ajustable, color de plantilla y modo de una página."],
+   "7": ["Firma", "Firma <em>en pantalla</em>", "Dibuja tu firma una vez y colócala en tu currículum y tus cartas."],
+   "8": ["27 idiomas", "Tu currículum en <em>tu idioma</em>", "Español, inglés, francés, alemán y 23 idiomas más."]
+  },
+  "feature": ["Crea tu <em>currículum vitae</em> en minutos", "28 plantillas PDF, 380+ cartas de presentación, firma y 27 idiomas. Gratis para empezar.", "28 plantillas", "Exportar PDF", "Cartas"]
+ },
+ "pt-BR": {
+  "slots": {
+   "1": ["28 modelos", "Escolha o modelo. <em>Preencha uma vez.</em>", "Modelos básicos, modernos, criativos e profissionais, com ou sem foto."],
+   "2": ["Visualização", "Troque de modelo <em>na hora</em>", "Seu conteúdo se adapta a qualquer modelo. Compare antes de baixar."],
+   "3": ["Editor guiado", "Preencha seus dados <em>uma única vez</em>", "Contato, resumo, experiência, formação, habilidades, projetos e idiomas."],
+   "4": ["Exportar PDF", "Um PDF que o recrutador <em>consegue ler</em>", "PDF com texto real. Envie por e-mail ou qualquer app, ou imprima do celular."],
+   "5": ["380+ cartas", "Carta de apresentação para <em>cada vaga</em>", "Modelos por profissão, mais cartas de demissão, licença e promoção."],
+   "6": ["Do seu jeito", "Fontes, cores e <em>títulos das seções</em>", "Seis fontes, tamanho ajustável, cor do modelo e modo de uma página."],
+   "7": ["Assinatura", "Assine <em>na tela</em>", "Desenhe sua assinatura uma vez e use no currículo e nas cartas."],
+   "8": ["27 idiomas", "Seu currículo em <em>português</em>", "Português, inglês, espanhol, francês e mais 23 idiomas."]
+  },
+  "feature": ["Faça seu <em>currículo</em> em minutos", "28 modelos em PDF, 380+ cartas de apresentação, assinatura e 27 idiomas. Grátis para começar.", "28 modelos", "Exportar PDF", "Cartas"]
+ },
+ "pt-PT": {
+  "slots": {
+   "1": ["28 modelos", "Escolha o modelo. <em>Preencha uma vez.</em>", "Modelos básicos, modernos, criativos e profissionais, com ou sem fotografia."],
+   "2": ["Pré-visualização", "Troque de modelo <em>de imediato</em>", "O seu conteúdo adapta-se a qualquer modelo. Compare antes de descarregar."],
+   "3": ["Editor guiado", "Preencha os seus dados <em>uma única vez</em>", "Contactos, perfil, experiência, formação, competências, projetos e idiomas."],
+   "4": ["Exportar PDF", "Um PDF que o recrutador <em>consegue ler</em>", "PDF com texto real. Envie por e-mail ou qualquer aplicação, ou imprima do telemóvel."],
+   "5": ["380+ cartas", "Carta de apresentação para <em>cada vaga</em>", "Modelos por profissão, mais cartas de demissão, licença e promoção."],
+   "6": ["À sua medida", "Tipos de letra, cores e <em>títulos das secções</em>", "Seis tipos de letra, tamanho ajustável, cor do modelo e modo de uma página."],
+   "7": ["Assinatura", "Assine <em>no ecrã</em>", "Desenhe a sua assinatura uma vez e use-a no currículo e nas cartas."],
+   "8": ["27 idiomas", "O seu currículo em <em>português</em>", "Português, inglês, espanhol, francês e mais 23 idiomas."]
+  },
+  "feature": ["Crie o seu <em>currículo</em> em minutos", "28 modelos em PDF, 380+ cartas de apresentação, assinatura e 27 idiomas. Gratuito para começar.", "28 modelos", "Exportar PDF", "Cartas"]
+ },
+ "hi-IN": {
+  "slots": {
+   "1": ["28 resume template", "Template चुनें। <em>एक बार भरें।</em>", "Basic, Modern, Creative और Professional design, photo के साथ या बिना।"],
+   "2": ["Live preview", "Design <em>तुरंत</em> बदलें", "आपका content किसी भी template में आ जाता है। Download से पहले compare करें।"],
+   "3": ["आसान editor", "अपनी जानकारी <em>सिर्फ एक बार</em> भरें", "Contact, summary, experience, education, skills, projects और languages।"],
+   "4": ["PDF export", "ऐसा PDF जो HR <em>पढ़ सके</em>", "Text वाला PDF। Email या किसी भी app से share करें, या phone से print करें।"],
+   "5": ["380+ cover letter", "हर job के लिए <em>cover letter</em>", "Profession के हिसाब से sample, साथ में resignation, leave और promotion letter।"],
+   "6": ["अपने हिसाब से", "Font, color और <em>section title</em>", "6 font, size slider, template color और single page mode।"],
+   "7": ["Signature", "Screen पर <em>sign करें</em>", "एक बार signature बनाएं और resume व letter में लगाएं।"],
+   "8": ["27 भाषाएं", "आपका resume <em>हिंदी में भी</em>", "Hindi, English, Bengali, Tamil, Telugu, Urdu और 21 भाषाएं।"]
+  },
+  "feature": ["मिनटों में <em>Resume बनाएं</em>", "28 PDF template, 380+ cover letter, signature और 27 भाषाएं। शुरू करना free।", "28 template", "PDF export", "Cover letter"]
+ },
+ "id": {
+  "slots": {
+   "1": ["28 template CV", "Pilih template. <em>Isi sekali saja.</em>", "Desain Basic, Modern, Creative, dan Professional, dengan atau tanpa foto."],
+   "2": ["Pratinjau langsung", "Ganti desain <em>seketika</em>", "Isi CV Anda menyesuaikan template apa pun. Bandingkan sebelum mengunduh."],
+   "3": ["Editor terpandu", "Isi data diri <em>satu kali</em>", "Kontak, ringkasan, pengalaman, pendidikan, keahlian, proyek, dan bahasa."],
+   "4": ["Ekspor PDF", "PDF yang bisa <em>dibaca HRD</em>", "PDF berbasis teks. Kirim lewat email atau aplikasi apa pun, atau cetak dari HP."],
+   "5": ["380+ surat lamaran", "Surat lamaran untuk <em>setiap pekerjaan</em>", "Contoh per profesi, plus surat pengunduran diri, cuti, dan promosi."],
+   "6": ["Sesuai selera", "Huruf, warna, dan <em>judul bagian</em>", "Enam gaya huruf, pengatur ukuran, warna template, dan mode satu halaman."],
+   "7": ["Tanda tangan", "Tanda tangan <em>di layar</em>", "Gambar sekali, pasang di CV dan surat Anda."],
+   "8": ["27 bahasa", "CV dalam <em>bahasa Indonesia</em>", "Indonesia, Inggris, Jawa, Melayu, dan 23 bahasa lainnya."]
+  },
+  "feature": ["Buat <em>CV lamaran kerja</em> dalam hitungan menit", "28 template PDF, 380+ surat lamaran, tanda tangan, dan 27 bahasa. Gratis untuk mulai.", "28 template", "Ekspor PDF", "Surat lamaran"]
+ },
+ "fr-FR": {
+  "slots": {
+   "1": ["28 modèles de CV", "Choisissez un modèle. <em>Remplissez une fois.</em>", "Designs basiques, modernes, créatifs et professionnels, avec ou sans photo."],
+   "2": ["Aperçu en direct", "Changez de design <em>instantanément</em>", "Votre contenu s'adapte à tous les modèles. Comparez avant de télécharger."],
+   "3": ["Éditeur guidé", "Saisissez vos infos <em>une seule fois</em>", "Coordonnées, profil, expériences, formation, compétences, projets et langues."],
+   "4": ["Export PDF", "Un PDF que les recruteurs <em>peuvent lire</em>", "PDF en texte réel. Envoyez-le par e-mail ou toute appli, ou imprimez depuis votre téléphone."],
+   "5": ["380+ lettres", "Une lettre de motivation pour <em>chaque poste</em>", "Exemples par métier, plus lettres de démission, de congé et de promotion."],
+   "6": ["À votre image", "Polices, couleurs et <em>titres de rubriques</em>", "Six polices, tailles réglables, couleur du modèle et mode une page."],
+   "7": ["Signature", "Signez <em>à l'écran</em>", "Dessinez votre signature une fois et placez-la sur votre CV et vos lettres."],
+   "8": ["27 langues", "Votre CV en <em>français</em>", "Français, anglais, espagnol, allemand et 23 autres langues."]
+  },
+  "feature": ["Créez votre <em>CV</em> en quelques minutes", "28 modèles PDF, 380+ lettres de motivation, signature et 27 langues. Gratuit pour commencer.", "28 modèles", "Export PDF", "Lettres"]
+ },
+ "fr-CA": {
+  "slots": {
+   "1": ["28 modèles de CV", "Choisissez un modèle. <em>Remplissez une fois.</em>", "Designs basiques, modernes, créatifs et professionnels, avec ou sans photo."],
+   "2": ["Aperçu en direct", "Changez de design <em>instantanément</em>", "Votre contenu s'adapte à tous les modèles. Comparez avant de télécharger."],
+   "3": ["Éditeur guidé", "Entrez vos infos <em>une seule fois</em>", "Coordonnées, profil, expériences, formation, compétences, projets et langues."],
+   "4": ["Export PDF", "Un PDF que les recruteurs <em>peuvent lire</em>", "PDF en texte réel. Envoyez-le par courriel ou toute appli, ou imprimez depuis votre téléphone."],
+   "5": ["380+ lettres", "Une lettre de présentation pour <em>chaque emploi</em>", "Exemples par métier, plus lettres de démission, de congé et de promotion."],
+   "6": ["À votre image", "Polices, couleurs et <em>titres de sections</em>", "Six polices, tailles réglables, couleur du modèle et mode une page."],
+   "7": ["Signature", "Signez <em>à l'écran</em>", "Dessinez votre signature une fois et placez-la sur votre CV et vos lettres."],
+   "8": ["27 langues", "Votre CV en <em>français</em>", "Français, anglais, espagnol, allemand et 23 autres langues."]
+  },
+  "feature": ["Faites votre <em>CV</em> en quelques minutes", "28 modèles PDF, 380+ lettres de présentation, signature et 27 langues. Gratuit pour commencer.", "28 modèles", "Export PDF", "Lettres"]
+ },
+ "de-DE": {
+  "slots": {
+   "1": ["28 Vorlagen", "Vorlage wählen. <em>Einmal ausfüllen.</em>", "Basic, Modern, Creative und Professional, mit oder ohne Foto."],
+   "2": ["Live-Vorschau", "Design <em>sofort</em> wechseln", "Dein Inhalt passt in jede Vorlage. Vergleiche, bevor du herunterlädst."],
+   "3": ["Geführter Editor", "Daten <em>nur einmal</em> eingeben", "Kontakt, Profil, Berufserfahrung, Ausbildung, Kenntnisse, Projekte, Sprachen."],
+   "4": ["PDF-Export", "Ein PDF, das Recruiter <em>lesen können</em>", "PDF mit echtem Text. Per E-Mail oder App senden oder direkt vom Handy drucken."],
+   "5": ["380+ Anschreiben", "Ein Anschreiben für <em>jede Bewerbung</em>", "Muster nach Beruf, dazu Kündigung, Urlaubsantrag und Beförderung."],
+   "6": ["Ganz nach dir", "Schrift, Farbe und <em>Rubrik-Titel</em>", "Sechs Schriftarten, Größenregler, Vorlagenfarbe und Einseiten-Modus."],
+   "7": ["Unterschrift", "Auf dem Display <em>unterschreiben</em>", "Einmal zeichnen, in Lebenslauf und Anschreiben einsetzen."],
+   "8": ["27 Sprachen", "Dein Lebenslauf <em>auf Deutsch</em>", "Deutsch, Englisch, Französisch, Spanisch und 23 weitere Sprachen."]
+  },
+  "feature": ["<em>Lebenslauf</em> in Minuten erstellen", "28 PDF-Vorlagen, 380+ Anschreiben, Unterschrift und 27 Sprachen. Kostenlos starten.", "28 Vorlagen", "PDF-Export", "Anschreiben"]
+ }
+}
