@@ -1,0 +1,25 @@
+keyword                             US    GB    IN    ZA    AU    CA
+--------------------------------------------------------------------
+resume builder                       -    11     5     1     -     -
+cv maker                             -     -     -     8     -     -
+resume maker                         -     -     -     3     -     -
+cv builder                           -     -     -     4     -     -
+resume app                           -     -     -     -     -     -
+resume builder app                   -     -     5     2     -     -
+cv maker app                         -     -     -     -     -     -
+resume maker app                     -     -     -     -     -     -
+cv builder app                       -     -     -     -     -     -
+make resume                          -     -     -     -     -     -
+create resume                        -     -     -     -     -     -
+resume creator                       -     -     -     -     -     -
+cv creator                           -     -     -     -     -     -
+curriculum vitae                     -     -     -     -     -     -
+free resume builder                  -     -     -     -     -     -
+free cv maker                        -     -     -     6     -     -
+resume template                      -     -     -     -     -     -
+cover letter                         -     -     -     -     -     -
+biodata maker                        -     -     -     -     -     -
+resume pdf                           -     -     -     -     -     -
+
+ranked in 9/120 keyword×locale cells; best = 1
+appended 120 rows -> docs/aso/rank_history.jsonl

@@ -1,0 +1,200 @@
+{
+ "icv.resume.curriculumvitae": {
+  "pkg": "icv.resume.curriculumvitae",
+  "title": "Resume - Intelligent CV maker",
+  "tlen": 29,
+  "short": "Resume, CV Maker in PDF format. Make resume in 2 min for job CV builder template",
+  "slen": 80,
+  "installs": "50M+",
+  "rating": "4.5",
+  "cat": "BUSINESS",
+  "ads": "ads"
+ },
+ "com.resume.builder.resumecom": {
+  "pkg": "com.resume.builder.resumecom",
+  "title": "Resume Builder: PDF Resume App",
+  "tlen": 30,
+  "short": "A professional resume builder designed to make your job search easier",
+  "slen": 69,
+  "installs": "500K+",
+  "rating": "4.5",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "com.predictapps.resumepremium.cvpro.cvmaker": {
+  "pkg": "com.predictapps.resumepremium.cvpro.cvmaker",
+  "title": "Resume Builder: CV Maker Pro",
+  "tlen": 28,
+  "short": "Premium templates for your CV & cover letter. Download high-quality PDFs fast.",
+  "slen": 78,
+  "installs": "50+",
+  "rating": "4.3",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "app.uncaughtexception.snapresume2": {
+  "pkg": "app.uncaughtexception.snapresume2",
+  "title": "Resume Builder Pro with AI",
+  "tlen": 26,
+  "short": "Create a perfect resume with AI. Stand out with one of 100+ design templates.",
+  "slen": 77,
+  "installs": "500K+",
+  "rating": "4.6",
+  "cat": "PRODUCTIVITY",
+  "ads": "no ads"
+ },
+ "sampson.cvbuilder": {
+  "pkg": "sampson.cvbuilder",
+  "title": "Resume Builder - CV Engineer",
+  "tlen": 28,
+  "short": "Get job interviews with our AI resume maker | A library of CV templates & advice",
+  "slen": 80,
+  "installs": "5M+",
+  "rating": "4.6",
+  "cat": "BUSINESS",
+  "ads": "ads"
+ },
+ "com.kickresume": {
+  "pkg": "com.kickresume",
+  "title": "Kickresume: AI Resume Builder",
+  "tlen": 29,
+  "short": "Join 8M+ job seekers who got their dream job with Kickresume’s AI resume builder",
+  "slen": 80,
+  "installs": "100K+",
+  "rating": "4.3",
+  "cat": "TOOLS",
+  "ads": "no ads"
+ },
+ "com.resume.builder.cv.maker.create.resume": {
+  "pkg": "com.resume.builder.cv.maker.create.resume",
+  "title": "Resume Builder - CV Maker App",
+  "tlen": 29,
+  "short": "CV Maker App to Craft Your PDF Resume with the Resume Builder & Resume Maker App",
+  "slen": 80,
+  "installs": "1M+",
+  "rating": "4.3",
+  "cat": "BUSINESS",
+  "ads": "ads"
+ },
+ "com.bold.mpr": {
+  "pkg": "com.bold.mpr",
+  "title": "MyPerfectResume Builder",
+  "tlen": 23,
+  "short": "Join Millions of Jobseekers Who Trust My Perfect Resume",
+  "slen": 55,
+  "installs": "100K+",
+  "rating": "4.0",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "com.tapuniverse.resumebuilder": {
+  "pkg": "com.tapuniverse.resumebuilder",
+  "title": "Resume Builder - CV Maker",
+  "tlen": 25,
+  "short": "Create curriculum vitae, a professional cover letter creator and resume designer",
+  "slen": 80,
+  "installs": "100K+",
+  "rating": "4.6",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "com.resume.maker.digital": {
+  "pkg": "com.resume.maker.digital",
+  "title": "Ai Resume - Smart CV maker",
+  "tlen": 26,
+  "short": "Create stunning, professional resumes in minutes with premium templates",
+  "slen": 71,
+  "installs": "100K+",
+  "rating": "4.6",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "com.duckresume.cvmaker": {
+  "pkg": "com.duckresume.cvmaker",
+  "title": "Resume Builder - CV Maker App",
+  "tlen": 29,
+  "short": "Professional resume maker with customizable ATS templates & easy PDF download",
+  "slen": 77,
+  "installs": "500K+",
+  "rating": "4.6",
+  "cat": "BUSINESS",
+  "ads": "ads"
+ },
+ "com.webuildcv.ai.resume.builder.cv.maker": {
+  "pkg": "com.webuildcv.ai.resume.builder.cv.maker",
+  "title": "Resume Builder, CV Maker & AI",
+  "tlen": 29,
+  "short": "CV Template & Resume Creator",
+  "slen": 28,
+  "installs": "500K+",
+  "rating": "4.8",
+  "cat": "BUSINESS",
+  "ads": "ads"
+ },
+ "com.resumory": {
+  "pkg": "com.resumory",
+  "title": "CV Maker : Resume builder App",
+  "tlen": 29,
+  "short": "Resumory - Build your perfect CV - ATS Compatible",
+  "slen": 49,
+  "installs": "5K+",
+  "rating": "3.4",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "europasscvmake.app.dev": {
+  "pkg": "europasscvmake.app.dev",
+  "title": "CV Maker PDF - Resume Builder",
+  "tlen": 29,
+  "short": "CV maker app with ATS-friendly Resume templates, Quick CV Export to PDF",
+  "slen": 71,
+  "installs": "5K+",
+  "rating": "4.8",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "resji.resume.website.maker.link.builder": {
+  "pkg": "resji.resume.website.maker.link.builder",
+  "title": "Resume Builder app - CV Maker",
+  "tlen": 29,
+  "short": "Resume Builder app (CV Maker) to build ATS resume & cover letters. 50+ templates",
+  "slen": 80,
+  "installs": "50K+",
+  "rating": "4.6",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ },
+ "com.resumebuilder.makercv": {
+  "pkg": "com.resumebuilder.makercv",
+  "title": "Resume Builder - Job CV Maker",
+  "tlen": 29,
+  "short": "Create career application documents with professional templates to get hired.",
+  "slen": 77,
+  "installs": "10K+",
+  "rating": "4.3",
+  "cat": "PRODUCTIVITY",
+  "ads": "no ads"
+ },
+ "com.predictapps.resumebuilder.cvresumemaker": {
+  "pkg": "com.predictapps.resumebuilder.cvresumemaker",
+  "title": "Fast CV Maker: Resume Builder",
+  "tlen": 29,
+  "short": "Fast Resume builder: Professional ATS templates, cover letters & interview prep.",
+  "slen": 80,
+  "installs": "1M+",
+  "rating": "4.3",
+  "cat": "BUSINESS",
+  "ads": "ads"
+ },
+ "com.pixsterstudio.resumebuilder": {
+  "pkg": "com.pixsterstudio.resumebuilder",
+  "title": "ResumeIT: AI Resume Builder CV",
+  "tlen": 30,
+  "short": "AI Resume Builder & CV Maker PDF. Build professional resumes & AI cover letters",
+  "slen": 79,
+  "installs": "100K+",
+  "rating": "4.6",
+  "cat": "BUSINESS",
+  "ads": "no ads"
+ }
+}
