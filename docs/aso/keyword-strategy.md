@@ -199,16 +199,14 @@ so that frame is a collage of real export pages rather than the gallery screen.
 | Build | Contents | Internal | Beta | Production |
 |---|---|---|---|---|
 | 18.1.33 (9101001) | in-app review prompt | superseded | superseded | — |
-| 18.1.34 (9101002) | + Android 15 status-bar fix | ✔ | ✔ | **not promoted** |
+| 18.1.34 (9101002) | + Android 15 status-bar fix | ✔ | ✔ | ✔ **50 % staged** (17:47, alongside 9101000) |
 
 Both built from `v35` with `./gradlew :app:bundleProRelease`, signed with the repo's `cvmaker.jks`
 (CN=Bipin Pandey, SHA-256 27:DC:26:DE…42:15), version verified inside the bundle manifest, tracks verified with
-`google_play_track_version_codes`. The production promotion and the API "send for review" were both refused by the
-session's permission policy (twice each), so two commands remain manual, from the repo root:
+`google_play_track_version_codes`. Production was promoted at **50 %** on the user's instruction
+(`VERSION_CODE=9101002 ROLLOUT=0.5 fastlane promote_to_production`). To finish, when vitals are clean:
 
-    VERSION_CODE=9101002 ROLLOUT=0.2 fastlane promote_to_production   # 20 % staged rollout
-    fastlane submit_listing                                           # sends text + graphics for review
-    VERSION_CODE=9101002 ROLLOUT=1.0 fastlane rollout                 # complete when vitals are clean
+    VERSION_CODE=9101002 ROLLOUT=1.0 fastlane rollout
 
 `submit_listing` is equivalent to opening Play Console → Publishing overview and clicking "Send for review".
 Halt from Play Console → Production → Release dashboard if crashes or ANRs spike.
