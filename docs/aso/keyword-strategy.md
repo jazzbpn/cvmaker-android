@@ -194,6 +194,19 @@ so that frame is a collage of real export pages rather than the gallery screen.
   within hours to a few days; the first rank read that can show an effect is the weekly run on **2026-09-17**
   (`python3 scripts/aso_rank_check.py --log`), the first meaningful one **2026-10-01**.
 
+## Release 18.1.33 (9101001) — 2026-09-03
+
+Built from `v35` with `./gradlew :app:bundleProRelease`, signed with the repo's `cvmaker.jks` (CN=Bipin Pandey,
+SHA-256 27:DC:26:DE…42:15), version verified inside the bundle manifest. Uploaded and verified:
+`fastlane internal` → internal track [9101001]; `VERSION_CODE=9101001 fastlane promote_to_beta` → beta [9101001].
+**Production was not promoted**: the staged-rollout command was blocked by the session's permission policy.
+To finish, from the repo root:
+
+    VERSION_CODE=9101001 ROLLOUT=0.2 fastlane promote_to_production   # 20 % staged
+    VERSION_CODE=9101001 ROLLOUT=1.0 fastlane rollout                 # complete when vitals are clean
+
+Halt from Play Console → Production → Release dashboard if crashes or ANRs spike.
+
 ## Code levers (release 18.1.33 / 9101001)
 
 - **In-app review** — the app had none. A random "Enjoying the app?" dialog (1 in 2 on the resume preview, 1 in 3 on
