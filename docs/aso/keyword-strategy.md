@@ -190,7 +190,8 @@ so that frame is a collage of real export pages rather than the gallery screen.
 - **One Play edit at a time.** The first graphics push died with "This Edit has been deleted" because a
   `google_play_track_version_codes` query opened a second edit while the upload edit was open. Edits are atomic,
   nothing partial went live; never run two supply commands concurrently.
-- Both sit in Play Console → Publishing overview until "Send for review" is clicked there. Review usually lands
+- **Sent for review 17:49** via `fastlane submit_listing` (normal edit commit; the staged text and graphics were already
+  in place, so nothing re-uploaded). Confirm the "In review" state in Play Console → Publishing overview. Review usually lands
   within hours to a few days; the first rank read that can show an effect is the weekly run on **2026-09-17**
   (`python3 scripts/aso_rank_check.py --log`), the first meaningful one **2026-10-01**.
 
