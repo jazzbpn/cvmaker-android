@@ -124,3 +124,6 @@ fastlane/readme.md
 .Trashes
 ehthumbs.db
 Thumbs.db
+# Google Play service-account key (never commit)
+fastlane/google-play-key.json
+play-store-api-key.json

@@ -54,7 +54,7 @@ android {
             keyAlias 'bipinpandey'
             keyPassword '1379aaaa'
             storePassword '1379aaaa'
-            storeFile file('/Users/bipin/work/claude-proj/OTHER-APPS/cvmaker-android/cvmaker.jks')
+            storeFile rootProject.file('cvmaker.jks')
         }
     }
 

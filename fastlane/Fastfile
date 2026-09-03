@@ -1,6 +1,9 @@
 # Fastfile for CV Maker Android
 default_platform(:android)
 
+# Anchored to this file so it resolves whatever the working directory is.
+AAB_PATH = File.expand_path('../app/build/outputs/bundle/proRelease/app-pro-release.aab', __dir__)
+
 platform :android do
   desc "Runs fastlane validation checks for release readiness"
   lane :validate do
@@ -75,7 +78,7 @@ platform :android do
   lane :internal do
     upload_to_play_store(
       track: 'internal',
-      aab: 'app/build/outputs/bundle/proRelease/app-pro-release.aab',
+      aab: AAB_PATH,
       skip_upload_apk: true,
       skip_upload_metadata: true,
       skip_upload_images: true,
@@ -87,9 +90,113 @@ platform :android do
   lane :deploy do
     upload_to_play_store(
       track: 'production',
-      aab: 'app/build/outputs/bundle/proRelease/app-pro-release.aab',
+      aab: AAB_PATH,
       skip_upload_apk: true,
       skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  # ---------------------------------------------------------------------------
+  # Store-listing lanes (ASO). Text and graphics ship ONLY through these lanes,
+  # never as a side effect of a build upload. Managed publishing: changes land
+  # in Publishing overview and go live only after "Send for review" there.
+  # ---------------------------------------------------------------------------
+
+
+  # Production currently carries more than one release (staged + completed), and supply
+  # anchors every listing edit to one release. Resolve the newest production code unless
+  # VERSION_CODE is given explicitly.
+  def listing_version_code
+    explicit = ENV['VERSION_CODE']&.to_i
+    return explicit if explicit && explicit > 0
+    codes = google_play_track_version_codes(track: 'production')
+    UI.user_error!("No production release found to anchor the listing edit") if codes.empty?
+    codes.max
+  end
+
+  desc "Preview the store listing diff without writing anything to Play"
+  lane :metadata_preview do
+    upload_to_play_store(
+      track: 'production',
+      version_code: listing_version_code,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      validate_only: true
+    )
+  end
+
+  desc "Push the store listing text (title, descriptions) with no binary"
+  lane :metadata do
+    upload_to_play_store(
+      track: 'production',
+      version_code: listing_version_code,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      # Never let a text push touch the live graphics.
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      changes_not_sent_for_review: true
+    )
+  end
+
+  desc "Push store graphics only (screenshots + feature graphic), replacing the live set per locale"
+  lane :graphics do
+    upload_to_play_store(
+      track: 'production',
+      version_code: listing_version_code,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      # Replace the whole set so stale screenshots are removed. Confirm 8 per locale first.
+      sync_image_upload: true,
+      changes_not_sent_for_review: true
+    )
+  end
+
+  desc "Promote the active internal build to open beta"
+  lane :promote_to_beta do
+    upload_to_play_store(
+      track: 'internal',
+      track_promote_to: 'beta',
+      version_code: ENV['VERSION_CODE']&.to_i,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Promote the active internal build to production as a staged rollout (ROLLOUT=0.2 by default)"
+  lane :promote_to_production do
+    upload_to_play_store(
+      track: 'internal',
+      track_promote_to: 'production',
+      rollout: ENV.fetch('ROLLOUT', '0.2'),
+      version_code: ENV['VERSION_CODE']&.to_i,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Change the staged rollout fraction of the in-progress production release (ROLLOUT=1.0 completes it)"
+  lane :rollout do
+    upload_to_play_store(
+      track: 'production',
+      rollout: ENV.fetch('ROLLOUT'),
+      version_code: ENV['VERSION_CODE']&.to_i,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
       skip_upload_images: true,
       skip_upload_screenshots: true
     )
