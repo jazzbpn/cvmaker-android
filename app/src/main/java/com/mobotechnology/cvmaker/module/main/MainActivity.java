@@ -51,6 +51,7 @@ import com.mobotechnology.cvmaker.BuildConfig;
 import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_analytics.FirebaseUserAnalytics;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
+import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
 import com.mobotechnology.cvmaker.app_utils.DefaultDataUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtilsQ;
@@ -1083,6 +1084,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         setDataToHeaderView();
         adapter.notifyDataSetChanged(); // to change counter number if needed
         AdsUtils.removeBannerAds(this, coordinatorLayout);
+        ReviewPrompt.maybeShow(this); // user just came back from exporting a resume or letter
     }
 
     private void setDataToHeaderView() {

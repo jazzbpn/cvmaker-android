@@ -34,6 +34,7 @@ import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_analytics.FirebaseUserAnalytics;
 import com.mobotechnology.cvmaker.app_services.LetterGeneratorService;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
+import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
 import com.mobotechnology.cvmaker.app_utils.FileUtils;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
 import com.mobotechnology.cvmaker.app_utils.view_utils.AppProminantDialogs;
@@ -463,6 +464,7 @@ public class PreviewLetter extends BaseActivity implements
             /** No idea nut used some where. Without temporary saving, the file is not saving in PreviewLetter*/
             FileUtils.saveFilesToExternalStorageTemporary(this, enteredFileName, AppConstants.FILE_LETTER_CODE);
             FileUtils.saveFilesToExternalStorage(this, enteredFileName, AppConstants.FILE_LETTER_CODE);
+            ReviewPrompt.markExported(this);
 
 
         } else {

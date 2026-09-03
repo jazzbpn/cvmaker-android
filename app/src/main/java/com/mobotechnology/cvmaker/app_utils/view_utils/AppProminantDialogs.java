@@ -11,6 +11,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
+import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
 import com.mobotechnology.cvmaker.module.letters.cover_letter.CoverLetterActivity;
 import com.mobotechnology.cvmaker.module.premium.SubscribeActivity;
@@ -27,6 +28,7 @@ public class AppProminantDialogs {
      * Material ENJOYING App Dialog
      */
     public static void showEnjoyingAppDialog(final Context context) {
+        if (ReviewPrompt.recentlyPrompted(context)) return; // the Play in-app review already asked this month
 
         if (AppUtils.isNetworkConnected(context)) {
 

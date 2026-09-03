@@ -60,6 +60,7 @@ import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_analytics.FirebaseUserAnalytics;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtils;
+import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
 import com.mobotechnology.cvmaker.app_utils.SkuUtils;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
 import com.mobotechnology.cvmaker.app_utils.hack_utils.DetectHackerAppNameAsyncTask;
@@ -1255,6 +1256,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
                 default:
                     break;
             }
+            ReviewPrompt.markExported(this); // the moment of value: ask for a review when the user comes back
 
         } else {
 
@@ -1374,6 +1376,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
         checkIfRewardedAppInstalled();
         AdsUtils.removeBannerAds(this, coordinatorLayout);
         super.onResume();
+        ReviewPrompt.maybeShow(this); // user came back from share/print/email after exporting
     }
 
     @Override

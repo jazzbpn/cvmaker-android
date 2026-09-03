@@ -28,8 +28,8 @@ android {
         applicationId "com.mobotechnology.cvmaker"
         minSdkVersion 23
         targetSdkVersion 35
-        versionName "18.1.32"
-        versionCode 9101000 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
+        versionName "18.1.33"
+        versionCode 9101001 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
 //        resConfigs "bn", "de", "es", "fr", "hi","in", "it", "ja", "ko", "mr","ms", "pt", "ro", "ru", "ta","te","th","tr","tw","vi","zh"
@@ -140,6 +140,8 @@ dependencies {
     // UMP: User Consent Policy
 //    implementation 'com.google.android.ump:user-messaging-platform:2.1.0'
     implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+    // Google Play in-app review (asked once after a successful export, see ReviewPrompt)
+    implementation 'com.google.android.play:review:2.0.2'
 
     /** Square Libraries */
     implementation 'com.jakewharton:butterknife:10.2.2'
