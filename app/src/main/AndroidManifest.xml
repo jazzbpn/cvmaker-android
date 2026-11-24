@@ -20,6 +20,7 @@
     <application
         android:name=".singleton.AppSingleton"
         android:allowBackup="true"
+        android:enableOnBackInvokedCallback="false"
         android:hardwareAccelerated="true"
         android:icon="${appIcon}"
         android:label="${applicationLabel}"
@@ -28,6 +29,12 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
+        <!-- SDK 36: Android 16 ignores orientation locks on tablets (sw600dp+). Our screens are
+             portrait-only layouts, so keep the lock until they are made adaptive (opt-out ends at SDK 37). -->
+        <property
+            android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+            android:value="true" />
 
         <meta-data
             android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"

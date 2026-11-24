@@ -350,16 +350,16 @@ public class FileUtils {
 
         if (Build.VERSION.SDK_INT > 28) {
 
+            // MediaStore insert + copy run off the main thread (this was an ANR in Play vitals)
             File cacheFileSrc = new File(context.getFilesDir() + "/" + cacheFileName + ".pdf");
-            try {
-                Uri uri = FileUtilsQ.savePDFFile(context, cacheFileSrc, fileName);
+            final Context app = context.getApplicationContext();
+            Io.run(context, () -> FileUtilsQ.savePDFFile(app, cacheFileSrc, fileName), uri -> {
                 if (uri != null) {
                     onResumeSaved.onFileSavedToExternalStorageSuccess(true);
+                } else {
+                    onResumeSaved.onFileSavedToExternalStorageFailed(new IOException(""));
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-                onResumeSaved.onFileSavedToExternalStorageFailed(e);
-            }
+            });
 
 
         } else if (AppUtils.checkIfAlreadyHaveStoragePermission(context)) {

@@ -15,6 +15,8 @@ public class HomeShowCaseUtils {
 
 
     public static void showProfileShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         if (!ShowCaseUtils.isShowCaseAlreadyShown(activity, ShowCaseConstants.HOME_SHOWCASE_DONE)) {
 
@@ -55,6 +57,8 @@ public class HomeShowCaseUtils {
 
 
     public static void showTemplatesShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         final ShowcaseViewBuilder showcaseViewBuilder;
 //        showcaseViewBuilder = ShowcaseViewBuilder.init(activity)
@@ -96,6 +100,8 @@ public class HomeShowCaseUtils {
     }
 
     public static void showCoverLetterShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         final ShowcaseViewBuilder showcaseViewBuilder;
 //        showcaseViewBuilder = ShowcaseViewBuilder.init(activity)
@@ -137,6 +143,8 @@ public class HomeShowCaseUtils {
     }
 
     public static void showPersonalInfoShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         final ShowcaseViewBuilder showcaseViewBuilder;
 //        showcaseViewBuilder = ShowcaseViewBuilder.init(activity)
@@ -178,6 +186,8 @@ public class HomeShowCaseUtils {
     }
 
     public static void showSignatureShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         final ShowcaseViewBuilder showcaseViewBuilder;
 //        showcaseViewBuilder = ShowcaseViewBuilder.init(activity)
@@ -223,6 +233,8 @@ public class HomeShowCaseUtils {
 
     // TODO show showing this showcase for now
     public static void showStylesAndMarginShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         final ShowcaseViewBuilder showcaseViewBuilder;
 //        showcaseViewBuilder = ShowcaseViewBuilder.init(activity)
@@ -266,6 +278,8 @@ public class HomeShowCaseUtils {
 
 
     public static void showFabShowcaseView(final SectionActivity activity, View targetView) {
+        if (targetView == null || activity.isFinishing() || activity.isDestroyed()) return;
+
 
         final ShowcaseViewBuilder showcaseViewBuilder;
 //        showcaseViewBuilder = ShowcaseViewBuilder.init(activity)

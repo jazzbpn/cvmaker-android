@@ -86,7 +86,7 @@ public class FileUtilsQ {
 
         } catch (IOException e) {
             // Don't leave an orphan entry in the MediaStore
-            resolver.delete(uri, null, null);
+            if (uri != null && isUriExist == null) resolver.delete(uri, null, null);
             return null;
         } finally {
             if (stream != null) {
@@ -102,22 +102,8 @@ public class FileUtilsQ {
         String[] projection;
         projection = new String[]{MediaStore.Downloads._ID};
 
-        // TODO This will break if we have no matching item in the MediaStore.
-        Cursor cursor = context.getContentResolver().query(extUri, projection,
-                MediaStore.Downloads.DISPLAY_NAME + " LIKE ?", new String[]{displayName}, null);
-        if (cursor != null) {
-            cursor.moveToFirst();
-
-            if (cursor.getCount() > 0) {
-                int columnIndex = cursor.getColumnIndex(projection[0]);
-                long fileId = cursor.getLong(columnIndex);
-
-                cursor.close();
-                return Uri.parse(extUri.toString() + "/" + fileId);
-            }
-        }
-
-        return null;
+        Long id = getIdFromDisplayName(context, displayName);
+        return id == null ? null : Uri.parse(extUri.toString() + "/" + id);
 
     }
 
@@ -155,17 +141,15 @@ public class FileUtilsQ {
             String[] selectionArgsPdf = new String[]{mimeType};
 
             String sortOrder = android.provider.MediaStore.Downloads.DATE_TAKEN + " DESC";
-            Cursor cursor = cr.query(extUri, projection, selectionMimeType, selectionArgsPdf, sortOrder);
-
-            assert cursor != null;
-            for (cursor.moveToFirst(); !cursor.isAfterLast(); cursor.moveToNext()) {
-                int columnIndex = cursor.getColumnIndex(projection[0]);
-                long fileId = cursor.getLong(columnIndex);
-                Uri fileUri = Uri.parse(extUri.toString() + "/" + fileId);
-                String displayName = cursor.getString(cursor.getColumnIndex(projection[1]));
-                uriList.add(new FileModel(displayName, fileUri));
+            try (Cursor cursor = cr.query(extUri, projection, selectionMimeType, selectionArgsPdf, sortOrder)) {
+                if (cursor == null) return uriList;
+                int idColumn = cursor.getColumnIndexOrThrow(projection[0]);
+                int nameColumn = cursor.getColumnIndexOrThrow(projection[1]);
+                while (cursor.moveToNext()) {
+                    Uri fileUri = Uri.parse(extUri.toString() + "/" + cursor.getLong(idColumn));
+                    uriList.add(new FileModel(cursor.getString(nameColumn), fileUri));
+                }
             }
-            cursor.close();
         } catch (Exception ex) {
             ex.printStackTrace();
         }
@@ -176,18 +160,13 @@ public class FileUtilsQ {
         String[] projection;
         projection = new String[]{MediaStore.Downloads._ID};
 
-        // TODO This will break if we have no matching item in the MediaStore.
-        Cursor cursor = context.getContentResolver().query(extUri, projection,
-                MediaStore.Downloads.DISPLAY_NAME + " LIKE ?", new String[]{displayName}, null);
-        assert cursor != null;
-        cursor.moveToFirst();
-
-        if (cursor.getCount() > 0) {
-            int columnIndex = cursor.getColumnIndex(projection[0]);
-            long fileId = cursor.getLong(columnIndex);
-
-            cursor.close();
-            return fileId;
+        try (Cursor cursor = context.getContentResolver().query(extUri, projection,
+                MediaStore.Downloads.DISPLAY_NAME + " LIKE ?", new String[]{displayName}, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                return cursor.getLong(cursor.getColumnIndexOrThrow(projection[0]));
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
         return null;
     }
@@ -215,25 +194,21 @@ public class FileUtilsQ {
 
     public static File createFileFromContentUri(Context context, Uri uri) {
 
-        File mFile = null;
-
-        try {
-            InputStream in = context.getContentResolver().openInputStream(uri);
-            int bufferSize = Math.min(in.available(), 1024 * 4);
-            final byte[] buffers = new byte[bufferSize];
-            mFile = new File(context.getCacheDir().getPath() + "/a.pdf");
-            FileOutputStream os = new FileOutputStream(mFile);
-
-            int read = 0;
-            while ((read = in.read(buffers)) != -1) {
-                os.write(buffers, 0, read);
+        // Fixed buffer: in.available() is often 0 for content streams, and a 0-byte buffer made this loop forever.
+        File mFile = new File(context.getCacheDir().getPath() + "/a.pdf");
+        try (InputStream in = context.getContentResolver().openInputStream(uri);
+             FileOutputStream os = new FileOutputStream(mFile)) {
+            if (in == null) return null;
+            final byte[] buffer = new byte[8 * 1024];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                os.write(buffer, 0, read);
             }
-            in.close();
-            os.close();
         } catch (Exception ex) {
             ex.printStackTrace();
+            mFile.delete();
+            return null;
         }
-
         return mFile;
     }
 

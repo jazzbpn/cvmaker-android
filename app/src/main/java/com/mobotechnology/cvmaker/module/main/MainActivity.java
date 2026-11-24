@@ -55,6 +55,7 @@ import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
 import com.mobotechnology.cvmaker.app_utils.DefaultDataUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtilsQ;
+import com.mobotechnology.cvmaker.app_utils.Io;
 import com.mobotechnology.cvmaker.app_utils.SkuUtils;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
 import com.mobotechnology.cvmaker.app_utils.constants.AppLinks;
@@ -628,19 +629,20 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
 
         setUpDrawerPremiumIcon();
         headerLayoutTask();
-        settingUpCounterToExportedResume();
-
+        // exported-PDF counter is loaded in onResume, off the main thread
     }
 
+    /** Counts exported PDFs off the main thread (a MediaStore query here was the app's top ANR). */
     private void settingUpCounterToExportedResume() {
-        int counter;
-        if (Build.VERSION.SDK_INT > 28) {
-            counter = FileUtilsQ.getExternalPDFFileList(this).size();
-        } else {
-            counter = Integer.parseInt(FileUtils.getExportedFileListSize());
-        }
-        TextView view = (TextView) navigationView.getMenu().findItem(R.id.nav_exported_resume).getActionView();
-        view.setText(counter + "");
+        final android.content.Context app = getApplicationContext();
+        Io.run(this, () -> Build.VERSION.SDK_INT > 28
+                ? FileUtilsQ.getExternalPDFFileList(app).size()
+                : Integer.parseInt(FileUtils.getExportedFileListSize()), counter -> {
+            int count = counter == null ? 0 : counter;
+            TextView view = (TextView) navigationView.getMenu().findItem(R.id.nav_exported_resume).getActionView();
+            if (view != null) view.setText(String.valueOf(count));
+            if (adapter != null) adapter.setDownloadsCount(count);
+        });
     }
 
     private void setUpDrawerPremiumIcon() {
@@ -1082,7 +1084,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     protected void onResume() {
         super.onResume();
         setDataToHeaderView();
-        adapter.notifyDataSetChanged(); // to change counter number if needed
+        settingUpCounterToExportedResume(); // refreshes the drawer and grid counters in the background
         AdsUtils.removeBannerAds(this, coordinatorLayout);
         ReviewPrompt.maybeShow(this); // user just came back from exporting a resume or letter
     }

@@ -1,7 +1,6 @@
 package com.mobotechnology.cvmaker.module.main.adapter;
 
 import android.content.Context;
-import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,8 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
-import com.mobotechnology.cvmaker.app_utils.FileUtils;
-import com.mobotechnology.cvmaker.app_utils.FileUtilsQ;
 import com.mobotechnology.cvmaker.app_utils.view_utils.RippleBackground;
 import com.mobotechnology.cvmaker.module.main.constants.MainConstants;
 import com.mobotechnology.cvmaker.module.main.constants.MainPrefsConstants;
@@ -38,6 +35,13 @@ public class MainGridAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     private Context context;
     private ArrayList<Object> objectList;
     private RecyclerListItemClick exportRecyclerListItemClick;
+    private int downloadsCount;
+
+    public void setDownloadsCount(int count) {
+        if (count == downloadsCount) return;
+        downloadsCount = count;
+        notifyDataSetChanged();
+    }
 
     public MainGridAdapter(Context context, ArrayList<Object> objectList) {
         this.context = context;
@@ -83,19 +87,12 @@ public class MainGridAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                         ((MainGridAdapter.ViewHolder) holder).title.setText(model.getTitle());
                         ((MainGridAdapter.ViewHolder) holder).title.setBackgroundColor(model.getBackground());
                         if (model.getTitle().equals(context.getResources().getString(R.string.downloads))) {
-                            try {
-                                int counter;
-                                if (Build.VERSION.SDK_INT > 28) {
-                                    counter = FileUtilsQ.getExternalPDFFileList(context).size();
-                                } else {
-                                    counter = Integer.parseInt(FileUtils.getExportedFileListSize());
-                                }
-                                if (counter > 0) {
-                                    ((ViewHolder) holder).counter.setText(counter + "");
-                                    ((ViewHolder) holder).counter.setVisibility(View.VISIBLE);
-                                }
-                            } catch (Exception ex) {
-                                ex.printStackTrace();
+                            // count comes from MainActivity, loaded off the main thread
+                            if (downloadsCount > 0) {
+                                ((ViewHolder) holder).counter.setText(String.valueOf(downloadsCount));
+                                ((ViewHolder) holder).counter.setVisibility(View.VISIBLE);
+                            } else {
+                                ((ViewHolder) holder).counter.setVisibility(View.GONE);
                             }
 
 

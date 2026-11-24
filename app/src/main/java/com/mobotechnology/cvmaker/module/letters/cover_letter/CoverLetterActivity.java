@@ -168,9 +168,7 @@ public class CoverLetterActivity extends AppCompatActivity implements PDFGenerat
         if (!str_footer.isEmpty() && !str_footer.trim().equals(getString(R.string.footer_message).trim())) {
             footer.setText(str_footer);
         } else {
-            AboutModel aboutModel = UserUtils.getAboutModelFromDatabase();
-            String fullName = aboutModel.getName() + " " + aboutModel.getLastName();
-            footer.setText(fullName);
+            footer.setText(UserUtils.getUserFullName());
         }
 
     }

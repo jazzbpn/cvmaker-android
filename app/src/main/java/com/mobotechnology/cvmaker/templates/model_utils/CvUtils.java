@@ -259,73 +259,77 @@ public class CvUtils {
 
 
     public static PDFImageModel pdfToBitmap(Context context, File pdfFile) {
+        return renderPdf(context, pdfFile, 3);
+    }
 
-        /** Check if page split or not acc to prefs. By default, the page setting will be split case. */
-        ArrayList<Bitmap> bitmaps = new ArrayList<>();
+    /** Upper bound for the combined preview bitmap (RGB_565, 2 bytes per pixel). */
+    private static final long MAX_PREVIEW_BYTES = 24L * 1024 * 1024;
+    private static final int PAGE_GAP_PX = 4;
 
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+    /**
+     * Renders every page of {@code pdfFile} into one tall preview bitmap at 1/{@code divisor} of the
+     * screen density. Pages are drawn straight at the final size (the old code rendered each page at
+     * full density first, about 50 MB per page, and crashed with OutOfMemoryError), and the total is
+     * capped at MAX_PREVIEW_BYTES. Returns null for a missing, empty or unreadable PDF.
+     */
+    public static PDFImageModel renderPdf(Context context, File pdfFile, int divisor) {
+        if (pdfFile == null || !pdfFile.exists() || pdfFile.length() == 0) return null;
+        ParcelFileDescriptor fd = null;
+        PdfRenderer renderer = null;
+        try {
+            fd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY);
+            renderer = new PdfRenderer(fd);
+            final int pageCount = renderer.getPageCount();
+            if (pageCount == 0) return null;
+
+            int maxWidthPt = 0;
+            long totalHeightPt = 0;
+            int[] heightsPt = new int[pageCount];
+            int[] widthsPt = new int[pageCount];
+            for (int i = 0; i < pageCount; i++) {
+                PdfRenderer.Page page = renderer.openPage(i);
+                widthsPt[i] = page.getWidth();
+                heightsPt[i] = page.getHeight();
+                page.close();
+                maxWidthPt = Math.max(maxWidthPt, widthsPt[i]);
+                totalHeightPt += heightsPt[i];
+            }
+
+            float scale = context.getResources().getDisplayMetrics().densityDpi / 72f / divisor;
+            long bytes = (long) (maxWidthPt * scale) * (long) (totalHeightPt * scale + PAGE_GAP_PX * pageCount) * 2;
+            if (bytes > MAX_PREVIEW_BYTES) scale *= (float) Math.sqrt((double) MAX_PREVIEW_BYTES / bytes);
+
+            int outWidth = Math.max(1, Math.round(maxWidthPt * scale));
+            int outHeight = 0;
+            for (int h : heightsPt) outHeight += Math.max(1, Math.round(h * scale)) + PAGE_GAP_PX;
+            Bitmap out = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.RGB_565);
+            Canvas canvas = new Canvas(out);
+            canvas.drawColor(Color.WHITE);
+
+            int top = 0;
+            for (int i = 0; i < pageCount; i++) {
+                int w = Math.max(1, Math.round(widthsPt[i] * scale));
+                int h = Math.max(1, Math.round(heightsPt[i] * scale));
+                Bitmap pageBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); // render() needs ARGB_8888
+                pageBitmap.eraseColor(Color.WHITE);
+                PdfRenderer.Page page = renderer.openPage(i);
+                page.render(pageBitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                page.close();
+                canvas.drawBitmap(pageBitmap, 0f, top, null);
+                pageBitmap.recycle();
+                top += h + PAGE_GAP_PX;
+            }
+            return new PDFImageModel(out, pageCount);
+        } catch (Exception | OutOfMemoryError ex) {
+            ex.printStackTrace();
+            return null;
+        } finally {
             try {
-                PdfRenderer renderer = new PdfRenderer(ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY));
-
-                Bitmap bitmap;
-                final int pageCount = renderer.getPageCount();
-                for (int i = 0; i < pageCount; i++) {
-                    PdfRenderer.Page page = renderer.openPage(i);
-
-                    int width = context.getResources().getDisplayMetrics().densityDpi / 72 * page.getWidth();
-                    int height = context.getResources().getDisplayMetrics().densityDpi / 72 * page.getHeight();
-                    bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-
-                    // Paint bitmap before rendering
-                    Canvas canvas = new Canvas(bitmap);
-                    canvas.drawColor(Color.WHITE);
-                    canvas.drawBitmap(bitmap, 0, 0, null);
-
-                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-                    bitmaps.add(bitmap);
-
-                    // close the page
-                    page.close();
-
-                }
-
-                // close the renderer
-                renderer.close();
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                return null;
+                if (renderer != null) renderer.close();
+                if (fd != null) fd.close();
+            } catch (Exception ignored) {
             }
         }
-
-        return new PDFImageModel(combineImages(context, bitmaps), bitmaps.size());
-
-    }
-
-    public static Bitmap combineImages(Context context, ArrayList<Bitmap> bitmaps) { // can add a 3rd parameter 'String loc' if you want to save the new image - left some code to do that at the bottom
-        int width, height = 0;
-        width = bitmaps.get(0).getWidth();
-        for (int i = 0; i < bitmaps.size(); i++) {
-            height += bitmaps.get(i).getHeight();
-        }
-        Bitmap newBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565);
-        Canvas canvas = new Canvas(newBitmap);
-
-        float top = 0f;
-        for (int i = 0; i < bitmaps.size(); i++) {
-            canvas.drawBitmap(bitmaps.get(i), 0f, top, null);
-            top += bitmaps.get(i).getHeight() + 10;
-        }
-        Bitmap bitmap = Bitmap.createScaledBitmap(newBitmap, newBitmap.getWidth() / 3, newBitmap.getHeight() / 3, true);
-//        int some = bitmap.getByteCount();
-        return compressImage(bitmap);
-    }
-
-    private static Bitmap compressImage(Bitmap bitmap) {
-
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 72, byteArrayOutputStream);//Compression quality, here 100 means no compression, the storage of compressed data to baos
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(byteArrayOutputStream.toByteArray());//The storage of compressed data in the baos to ByteArrayInputStream
-        return BitmapFactory.decodeStream(byteArrayInputStream, null, null);//The ByteArrayInputStream data generation;
     }
 
 

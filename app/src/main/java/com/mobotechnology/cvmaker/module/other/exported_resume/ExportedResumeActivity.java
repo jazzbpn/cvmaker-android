@@ -31,6 +31,7 @@ import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.app_utils.FileModel;
 import com.mobotechnology.cvmaker.app_utils.FileUtilsQ;
+import com.mobotechnology.cvmaker.app_utils.Io;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
 import com.mobotechnology.cvmaker.app_utils.show_case.constants.ShowCaseConstants;
 import com.mobotechnology.cvmaker.app_utils.show_case.utils.ShowCaseUtils;
@@ -105,15 +106,7 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
 
         pull_to_refresh.setOnRefreshListener(() -> {
 
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-
-                    initDataArrayListList();
-                    adapter.notifyDataSetChanged();
-                    pull_to_refresh.setRefreshing(false);
-                }
-            }, 1000);
+            reloadFiles();
         });
 
     }
@@ -125,74 +118,51 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
     }
 
     private void setDataToRecyclerView() {
-        initDataArrayListList();
         recyclerViewJob();
+        reloadFiles();
     }
 
-
-    private void initDataArrayListList() {
-
-        CvListModel cvListModel;
-        cvListModelArrayList.clear();
-
-        try {
-
-            if (Build.VERSION.SDK_INT > 28) {
-                ArrayList<FileModel> modelList = FileUtilsQ.getExternalPDFFileList(this);
-
-                for (int i = 0; i < modelList.size(); i++) {
-                    cvListModel = new CvListModel();
-                    cvListModel.setFileName(modelList.get(i).displayName);
-                    cvListModel.setFileUri(modelList.get(i).fileUri.toString());
-                    cvListModelArrayList.add(cvListModel);
-
-                }
-            } else {
-                String folderPath = Environment.getExternalStorageDirectory() + "/"
-                        + AppConstants.RESUME_BUILDER_FOLDER;
-
-                Log.d("Files", "Path: " + folderPath);
-                File f = new File(folderPath);
-                if (!f.exists())
-                    f.mkdirs();
-                File[] sortByDate = f.listFiles();
-
-                if (sortByDate != null && sortByDate.length > 1) {
-                    Arrays.sort(sortByDate, (o1, o2) -> {
-                        long lastModifiedO1 = o1.lastModified();
-                        long lastModifiedO2 = o2.lastModified();
-
-                        return lastModifiedO2 < lastModifiedO1 ? -1 : 0;
-                    });
-                }
-
-                Log.d("Files", "Size: " + sortByDate.length);
-                for (File aFile : sortByDate) {
-                    cvListModel = new CvListModel();
-                    String name = aFile.getName();
-                    cvListModel.setFileName(name);
-                    cvListModel.setFileUri(folderPath + "/" + name);
-                    cvListModelArrayList.add(cvListModel);
-
-                }
-
-
-            }
-
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-
+    /** Lists exported PDFs off the main thread (MediaStore queries on the main thread caused ANRs). */
+    private void reloadFiles() {
+        final android.content.Context app = getApplicationContext();
+        Io.run(this, () -> queryFiles(app), files -> {
+            cvListModelArrayList.clear();
+            if (files != null) cvListModelArrayList.addAll(files);
+            adapter.notifyDataSetChanged();
+            pull_to_refresh.setRefreshing(false);
             if (AppUtils.checkIfAlreadyHaveStoragePermission(this) || Build.VERSION.SDK_INT > 28) {
                 showTextViewMessage();
             } else {
-
                 AppUtils.requestForStoragePermission(this);
-
             }
+        });
+    }
 
+    private static ArrayList<CvListModel> queryFiles(android.content.Context context) {
+        ArrayList<CvListModel> list = new ArrayList<>();
+        if (Build.VERSION.SDK_INT > 28) {
+            for (FileModel model : FileUtilsQ.getExternalPDFFileList(context)) {
+                CvListModel cvListModel = new CvListModel();
+                cvListModel.setFileName(model.displayName);
+                cvListModel.setFileUri(model.fileUri.toString());
+                list.add(cvListModel);
+            }
+        } else {
+            String folderPath = Environment.getExternalStorageDirectory() + "/" + AppConstants.RESUME_BUILDER_FOLDER;
+            File f = new File(folderPath);
+            if (!f.exists())
+                f.mkdirs();
+            File[] files = f.listFiles();
+            if (files == null) return list;
+            Arrays.sort(files, (o1, o2) -> Long.compare(o2.lastModified(), o1.lastModified())); // newest first
+            for (File aFile : files) {
+                CvListModel cvListModel = new CvListModel();
+                cvListModel.setFileName(aFile.getName());
+                cvListModel.setFileUri(folderPath + "/" + aFile.getName());
+                list.add(cvListModel);
+            }
         }
-
+        return list;
     }
 
     private void showTextViewMessage() {
@@ -213,6 +183,7 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
     private void recyclerViewJob() {
 
         AppUtils.showLog(TAG, "recyclerViewJob");
+        if (adapter != null) return; // set up once; reloadFiles() refreshes the data
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 1));
         recyclerView.addItemDecoration(new SpacesItemDecoration(1, 25, false));
@@ -288,12 +259,21 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
     }
 
     private void printFeature(int position) {
-        String val = cvListModelArrayList.get(position).getFileUri();
-
-        if (Build.VERSION.SDK_INT > 28) {
-            val = FileUtilsQ.createFileFromContentUri(this, Uri.parse(val)).getPath();
+        final String uri = cvListModelArrayList.get(position).getFileUri();
+        if (Build.VERSION.SDK_INT <= 28) {
+            AppUtils.printFeature(this, uri, "File name");
+            return;
         }
-        AppUtils.printFeature(this, val, "File name");
+        // copy out of MediaStore in the background; the file can be gone (deleted outside the app)
+        final android.content.Context app = getApplicationContext();
+        Io.run(this, () -> FileUtilsQ.createFileFromContentUri(app, Uri.parse(uri)), file -> {
+            if (file == null || !file.exists()) {
+                AppUtils.showToast(this, getString(R.string.stringfailedToSaveResume));
+                reloadFiles();
+                return;
+            }
+            AppUtils.printFeature(this, file.getPath(), "File name");
+        });
     }
 
     private void renameFeature(int position) {
@@ -376,14 +356,15 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
     private void renameFileTask(String inputName, String fromFileName, int position, String fileUri) {
 
         if (Build.VERSION.SDK_INT > 28) {
-            FileModel val = FileUtilsQ.renameFile(this, inputName, fromFileName);
-            if (val != null) {
-                cvListModelArrayList.set(position, new CvListModel(val.displayName, val.fileUri.toString()));
-                adapter.notifyDataSetChanged();
-            } else {
-                AppUtils.showAlertDialog(ExportedResumeActivity.this, getResources().getString(R.string.fileAlreadyExist),
-                        getResources().getString(R.string.fileAlreadyExistMsz));
-            }
+            final android.content.Context app = getApplicationContext();
+            Io.run(this, () -> FileUtilsQ.renameFile(app, inputName, fromFileName), val -> {
+                if (val != null) {
+                    reloadFiles();
+                } else {
+                    AppUtils.showAlertDialog(ExportedResumeActivity.this, getResources().getString(R.string.fileAlreadyExist),
+                            getResources().getString(R.string.fileAlreadyExistMsz));
+                }
+            });
             return;
         }
 
@@ -452,13 +433,10 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
             public void onClick(DialogInterface dialog, int which) {
 
                 if (Build.VERSION.SDK_INT > 28) {
-                    boolean val = FileUtilsQ.deleteFileUsingDisplayName(ExportedResumeActivity.this, cvListModelArrayList.get(position).getFileName());
-                    if (val) {
-                        cvListModelArrayList.remove(position);
-                        adapter.notifyDataSetChanged();
-                    } else {
-                        // @todo some popup error msz
-                    }
+                    final String name = cvListModelArrayList.get(position).getFileName();
+                    final android.content.Context app = getApplicationContext();
+                    Io.run(ExportedResumeActivity.this, () -> FileUtilsQ.deleteFileUsingDisplayName(app, name), deleted -> reloadFiles());
+                    return;
                 } else {
                     try {
                         String fileUri = cvListModelArrayList.get(position).getFileUri();

@@ -1,5 +1,6 @@
 package com.mobotechnology.cvmaker.singleton;
 
+import com.mobotechnology.cvmaker.app_utils.SystemBars;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
@@ -113,6 +114,7 @@ public class AppSingleton extends Application implements
     public void onCreate() {
         super.onCreate();
         mInstance = this;
+        SystemBars.install(this); // Android 15+/SDK 36: keep screens clear of system bars and keyboard
 
         // TODO LEAK-CANARY Impl
 //        if (BuildConfig.DEBUG) {

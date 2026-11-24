@@ -34,6 +34,7 @@ import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_analytics.FirebaseUserAnalytics;
 import com.mobotechnology.cvmaker.app_services.LetterGeneratorService;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
+import com.mobotechnology.cvmaker.app_utils.Io;
 import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
 import com.mobotechnology.cvmaker.app_utils.FileUtils;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
@@ -223,7 +224,17 @@ public class PreviewLetter extends BaseActivity implements
             /** PDF will always be generated  and saved in  */
             File cacheFileSrc = new File(getFilesDir() + "/" + AppConstants.FILE_LETTER_CODE + ".pdf");
 
-            PDFImageModel model = CvUtils.pdfToBitmap(this, cacheFileSrc);
+            final android.content.Context app = getApplicationContext();
+            Io.run(this, () -> CvUtils.pdfToBitmap(app, cacheFileSrc), this::showPreview);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    /** Shows the rendered letter; rendering runs off the main thread in setPdfInPDFView(). */
+    private void showPreview(PDFImageModel model) {
+        if (model == null || !model.isNotNull()) return;
+        try {
             pdfView.setImageBitmap(model.getBitmap());
             switch (model.getPages()) {
                 case 2:

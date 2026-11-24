@@ -23,6 +23,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtilsQ;
+import com.mobotechnology.cvmaker.app_utils.Io;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
 import com.mobotechnology.cvmaker.module.other.exported_resume.listener.OnDeletePDFButtonClicked;
 import com.mobotechnology.cvmaker.templates.model_utils.CvUtils;
@@ -121,21 +122,18 @@ public class PdfViewFragment extends DialogFragment
         }
 //        pdfView.fromUri(getFileUri()).onError(this).onPageError(this).spacing(5).load();
 
-        try {
-            String uri = getArguments().getString(AppConstants.EXPORTED_FILE_URI);
-            File file = null;
-            if (Build.VERSION.SDK_INT > 28) {
-                file = FileUtilsQ.createFileFromContentUri(getActivity(), Uri.parse(uri));
-            } else {
-                file = new File(uri);
-            }
-
-            AppUtils.showToast2(getActivity(), getActivity().getResources().getString(R.string.loading));
-            PDFImageModel model = CvUtils.pdfToBitmap(getActivity(), file);
+        final String uri = getArguments() == null ? null : getArguments().getString(AppConstants.EXPORTED_FILE_URI);
+        if (uri == null || getActivity() == null) return;
+        AppUtils.showToast2(getActivity(), getString(R.string.loading));
+        // copy + render off the main thread (this used to block the UI and run out of memory)
+        final android.content.Context app = requireContext().getApplicationContext();
+        Io.run(requireActivity(), () -> {
+            File file = Build.VERSION.SDK_INT > 28 ? FileUtilsQ.createFileFromContentUri(app, Uri.parse(uri)) : new File(uri);
+            return CvUtils.pdfToBitmap(app, file);
+        }, model -> {
+            if (!isAdded() || pdfView == null || model == null || !model.isNotNull()) return;
             pdfView.setImageBitmap(model.getBitmap());
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
+        });
 
     }
 
@@ -167,12 +165,21 @@ public class PdfViewFragment extends DialogFragment
     @OnClick(R.id.print)
     public void onPrintViewClick(View view) {
 
-        String val = getArguments().getString(AppConstants.EXPORTED_FILE_URI);
-
-        if (Build.VERSION.SDK_INT > 28) {
-            val = FileUtilsQ.createFileFromContentUri(getActivity(), Uri.parse(val)).getPath();
+        final String val = getArguments() == null ? null : getArguments().getString(AppConstants.EXPORTED_FILE_URI);
+        if (val == null || getActivity() == null) return;
+        if (Build.VERSION.SDK_INT <= 28) {
+            AppUtils.printFeature(getActivity(), val, "File name");
+            return;
         }
-        AppUtils.printFeature(getActivity(), val, "File name");
+        final android.content.Context app = requireContext().getApplicationContext();
+        Io.run(requireActivity(), () -> FileUtilsQ.createFileFromContentUri(app, Uri.parse(val)), file -> {
+            if (!isAdded()) return;
+            if (file == null || !file.exists()) {
+                AppUtils.showToast(getActivity(), getString(R.string.stringfailedToSaveResume));
+                return;
+            }
+            AppUtils.printFeature(getActivity(), file.getPath(), "File name");
+        });
 
     }
 
