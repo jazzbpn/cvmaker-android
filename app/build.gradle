@@ -26,7 +26,7 @@ android {
 
     defaultConfig {
         applicationId "com.mobotechnology.cvmaker"
-        minSdkVersion 23
+        minSdkVersion 24
         targetSdkVersion 36
         versionName "18.1.35"
         versionCode 9101003 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
