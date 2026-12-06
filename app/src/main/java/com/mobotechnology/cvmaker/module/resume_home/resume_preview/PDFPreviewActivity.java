@@ -377,11 +377,8 @@ public class PDFPreviewActivity extends BaseActivity
 
     private void performRatingAndAdsTask() {
 //        workoutToGetRating();
-        if (ShowCaseUtils.isShowCaseAlreadyShown(this, ShowCaseConstants.PREVIEW_SHOWCASE_DONE)) {
-
-            AppSingleton.getInstance().showBannedAd(this, coordinatorLayout);
-
-        }
+        // No bottom ad here: the colour bar and edit/send buttons sit at the bottom edge, and an ad
+        // right under them is an AdMob "accidental clicks" layout.
     }
 
     private void workoutToGetRating() {
@@ -446,9 +443,7 @@ public class PDFPreviewActivity extends BaseActivity
     private void showInterestitialAds() {
 
         if (ShowCaseUtils.isShowCaseAlreadyShown(this, ShowCaseConstants.PREVIEW_SHOWCASE_DONE)) {
-                 if (AppUtils.getRandomValueWithBound(2) == 1) {
-                     AppSingleton.getInstance().showInterstitialAds(this);
-                }
+                 AppSingleton.getInstance().showInterstitialAds(this);
         }
 
     }

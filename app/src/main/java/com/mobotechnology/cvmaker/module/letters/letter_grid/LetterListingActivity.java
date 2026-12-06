@@ -93,9 +93,7 @@ public class LetterListingActivity extends AppCompatActivity implements Recycler
     }
 
     private void showInterstitialAds() {
-        if (AppUtils.getRandomValueWithBound(2) == 1) {
-            AppSingleton.getInstance().showInterstitialAds(this);
-        }
+        AppSingleton.getInstance().showInterstitialAds(this);
     }
 
     private String getLetterType() {

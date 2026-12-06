@@ -661,11 +661,7 @@ public class SectionActivity extends BaseActivity implements
 
         if (ShowCaseUtils.isShowCaseAlreadyShown(this, ShowCaseConstants.HOME_SHOWCASE_DONE)) {
 
-            if (AppUtils.getRandomValueWithBound(2) == 1) {
-
-                AppSingleton.getInstance().showInterstitialAds(this);
-
-            }
+            AppSingleton.getInstance().showInterstitialAds(this);
 
         }
 

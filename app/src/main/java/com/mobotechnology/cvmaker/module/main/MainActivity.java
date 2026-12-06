@@ -22,8 +22,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.widget.AppCompatButton;
-import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
@@ -32,14 +30,6 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.ads.nativetemplates.NativeTemplateStyle;
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdLoader;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.nativead.NativeAd;
-import com.google.android.gms.ads.nativead.NativeAdOptions;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.ump.ConsentForm;
 import com.google.android.ump.FormError;
@@ -221,7 +211,6 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
 
                     if (consentManager.canRequestAds()) {
                         showBannerAds();
-                        loadNativeAd();
                     } else {
                         Log.i(TAG, "Consent not available to request ads");
                         showAlertDialog();
@@ -446,23 +435,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     private void showInterrestitialAds() {
         if (ShowCaseUtils.isShowCaseAlreadyShown(this, ShowCaseConstants.HOME_SHOWCASE_DONE)) {
 
-            if (AppUtils.isCountryPoor(this)) {
-
-                if (AppUtils.getRandomValueWithBound(4) == 1) {
-
-                    AppSingleton.getInstance().showInterstitialAds(this);
-
-                }
-
-            } else {
-
-                if (AppUtils.getRandomValueWithBound(4) == 1) {
-
-                    AppSingleton.getInstance().showInterstitialAds(this);
-
-                }
-
-            }
+            AppSingleton.getInstance().showInterstitialAds(this); // paced by time inside
 
         }
     }
@@ -1054,27 +1027,22 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
             drawerLayout.closeDrawer(GravityCompat.START);
         } else {
 
-            if (SkuUtils.checkIfAlreadySubscribed(this) || mNativeAd == null) {
-                loadNativeAd();
-                if (doubleBackToExitPressedOnce) {
-                    super.onBackPressed();
-                    moveTaskToBack(true);
-                    return;
-                }
-
-                this.doubleBackToExitPressedOnce = true;
-                AppUtils.showToast(this, getResources().getString(R.string.back_exit_message));
-
-                new Handler().postDelayed(new Runnable() {
-
-                    @Override
-                    public void run() {
-                        doubleBackToExitPressedOnce = false;
-                    }
-                }, 1500);
-            } else {
-                nativeAdsAlert();
+            if (doubleBackToExitPressedOnce) {
+                super.onBackPressed();
+                moveTaskToBack(true);
+                return;
             }
+
+            this.doubleBackToExitPressedOnce = true;
+            AppUtils.showToast(this, getResources().getString(R.string.back_exit_message));
+
+            new Handler().postDelayed(new Runnable() {
+
+                @Override
+                public void run() {
+                    doubleBackToExitPressedOnce = false;
+                }
+            }, 1500);
 
         }
     }
@@ -1289,120 +1257,5 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
 ////        SplitCompat.installActivity(this);
 //        SplitCompat.install(this);
 //    }
-
-
-    private void nativeAdsAlert() {
-
-        final AlertDialog.Builder exitBuilderDialog = new AlertDialog.Builder(this);
-
-        View dialogView = getLayoutInflater().inflate(R.layout.native_exit_layout, null);
-
-        AppCompatButton yesBtm = dialogView.findViewById(R.id.id_exit_pos_btm);
-        Button noBtm = dialogView.findViewById(R.id.id_exit_neg_btm);
-        AppCompatImageButton imageButton = dialogView.findViewById(R.id.id_exit_title);
-        TextView txtMessage = dialogView.findViewById(R.id.id_exit_message);
-        TemplateView template = dialogView.findViewById(R.id.my_template);
-
-        template.setVisibility(View.GONE);
-
-        if (mNativeAd != null) {
-            NativeTemplateStyle styles = new
-                    NativeTemplateStyle.Builder().build();
-
-
-            template.setStyles(styles);
-            template.setVisibility(View.VISIBLE);
-            template.setNativeAd(mNativeAd);
-        }
-
-
-        exitBuilderDialog.setView(dialogView);
-        final AlertDialog alertDialog = exitBuilderDialog.create();
-        alertDialog.setCanceledOnTouchOutside(false);
-        alertDialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
-            @Override
-            public void onDismiss(DialogInterface dialogInterface) {
-                loadNativeAd();
-            }
-        });
-
-        alertDialog.show();
-
-        imageButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                alertDialog.dismiss();
-            }
-        });
-        yesBtm.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent intentExit = new Intent(Intent.ACTION_MAIN);
-                intentExit.addCategory(Intent.CATEGORY_HOME);
-                intentExit.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intentExit);
-
-                finish();
-                System.exit(0);
-            }
-        });
-
-        noBtm.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (mNativeAd != null) {
-                    mNativeAd.destroy();
-                }
-                loadNativeAd();
-                alertDialog.cancel();
-            }
-        });
-
-    }
-
-    NativeAd mNativeAd;
-
-    String native_ads_id = "ca-app-pub-1830506164977974/3180650079";
-
-
-    private void loadNativeAd() {
-        if (BuildConfig.DEBUG)
-            native_ads_id = "ca-app-pub-3940256099942544/2247696110";
-        AdLoader adLoader = new AdLoader.Builder(MainActivity.this, native_ads_id)
-                .forNativeAd(new NativeAd.OnNativeAdLoadedListener() {
-                    @Override
-                    public void onNativeAdLoaded(NativeAd nativeAd) {
-                        AppUtils.showLog(TAG, "Ad: Native Ad Loaded");
-
-
-                        if (isDestroyed()) {
-                            nativeAd.destroy();
-                            mNativeAd = null;
-                            AppUtils.showLog(TAG, "Ad: Native Ad Destroyed");
-                            return;
-                        }
-
-                        mNativeAd = nativeAd;
-
-                    }
-                })
-
-                .withAdListener(new AdListener() {
-                    @Override
-                    public void onAdFailedToLoad(LoadAdError adError) {
-                        // Handle the failure by logging, altering the UI, and so on.
-                        AppUtils.showLog(TAG, "Ad: Native Ad Failed To Load");
-                        mNativeAd = null;
-                    }
-                })
-                .withNativeAdOptions(new NativeAdOptions.Builder()
-                        .build())
-                .build();
-
-        adLoader.loadAd(new AdRequest.Builder().build());
-
-    }
-
 
 }

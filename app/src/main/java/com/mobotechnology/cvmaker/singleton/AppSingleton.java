@@ -5,6 +5,9 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
@@ -244,64 +247,84 @@ public class AppSingleton extends Application implements
     // TODO Implement adaptive banner
     // TODO Inline adaptive banners ads in possible classes
 
+    /*
+     * Full-screen ad pacing. Interstitials used to be gated by a random 1-in-2..1-in-4 roll at each
+     * call site, so most loaded ads were never shown (AdMob show rate ~16%). Now every call site is a
+     * candidate and the only gate is time: at most one full-screen ad (interstitial, rewarded or
+     * app-open) per INTERSTITIAL_GAP_MS, and app-open ads at most once per APP_OPEN_GAP_MS.
+     */
+    private static final long INTERSTITIAL_GAP_MS = 90_000;
+    private static final long APP_OPEN_GAP_MS = 10 * 60_000;
+    private static final int INTERSTITIAL_MAX_RETRIES = 5;
+    private long lastFullScreenAdAt = 0;
+    private boolean isFullScreenAdShowing = false;
+    private boolean isLoadingInterstitial = false;
+    private int interstitialRetries = 0;
+    private final Handler adsHandler = new Handler(Looper.getMainLooper());
+
+    /** Called right before any full-screen ad is shown, so no other full-screen ad opens on top of it. */
+    public void markFullScreenAdStarted() {
+        isFullScreenAdShowing = true;
+    }
+
+    /** Called when any full-screen ad (interstitial, rewarded, app-open) closes or fails to show. */
+    public void markFullScreenAdShown() {
+        isFullScreenAdShowing = false;
+        lastFullScreenAdAt = SystemClock.elapsedRealtime();
+    }
+
+    private boolean isFullScreenAdDue(long gapMs) {
+        return !isFullScreenAdShowing
+                && (lastFullScreenAdAt == 0 || SystemClock.elapsedRealtime() - lastFullScreenAdAt >= gapMs);
+    }
+
+    private boolean isAdFreeUser() {
+        return !BuildConfig.PLAYSTORE_MODE || SkuUtils.checkIfAlreadySubscribed(this);
+    }
+
     private void loadInterstitialAd() {
-        AdRequest adRequest = new AdRequest.Builder().build();
-        InterstitialAd.load(this, interstitialAdId, adRequest,
+        if (mInterstitialAd != null || isLoadingInterstitial || isAdFreeUser()) return;
+        isLoadingInterstitial = true;
+        InterstitialAd.load(this, interstitialAdId, new AdRequest.Builder().build(),
                 new InterstitialAdLoadCallback() {
                     @Override
                     public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
-                        // The mInterstitialAd reference will be null until
-                        // an ad is loaded.
+                        isLoadingInterstitial = false;
+                        interstitialRetries = 0;
                         mInterstitialAd = interstitialAd;
-                        Log.i(TAG, "onAdLoaded");
+                        Log.i(TAG, "Interstitial loaded");
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                        // Handle the error
-                        Log.i(TAG, loadAdError.toString());
+                        isLoadingInterstitial = false;
                         mInterstitialAd = null;
+                        Log.i(TAG, "Interstitial failed: " + loadAdError);
+                        // Retry with backoff (30 s, 60 s, 2 min, 4 min, 8 min) instead of giving up
+                        // for the rest of the process.
+                        if (interstitialRetries < INTERSTITIAL_MAX_RETRIES) {
+                            long delay = 30_000L << interstitialRetries;
+                            interstitialRetries++;
+                            adsHandler.postDelayed(AppSingleton.this::loadInterstitialAd, delay);
+                        }
                     }
                 });
     }
 
-    private void interstitialAdsCallback() {
-        mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-            @Override
-            public void onAdClicked() {
-                // Called when a click is recorded for an ad.
-                Log.i(TAG, "Ad was clicked.");
-            }
-
+    private void interstitialAdsCallback(InterstitialAd ad) {
+        ad.setFullScreenContentCallback(new FullScreenContentCallback() {
             @Override
             public void onAdDismissedFullScreenContent() {
-                // Called when ad is dismissed.
-                // Set the ad reference to null so you don't show the ad a second time.
-                Log.i(TAG, "Ad dismissed fullscreen content.");
-                mInterstitialAd = null;
+                Log.i(TAG, "Interstitial dismissed");
+                markFullScreenAdShown();
                 loadInterstitialAd();
-
             }
 
             @Override
-            public void onAdFailedToShowFullScreenContent(AdError adError) {
-                // Called when ad fails to show.
-                Log.e(TAG, "Ad failed to show fullscreen content.");
-                mInterstitialAd = null;
+            public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                Log.e(TAG, "Interstitial failed to show: " + adError.getMessage());
+                isFullScreenAdShowing = false;
                 loadInterstitialAd();
-
-            }
-
-            @Override
-            public void onAdImpression() {
-                // Called when an impression is recorded for an ad.
-                Log.i(TAG, "Ad recorded an impression.");
-            }
-
-            @Override
-            public void onAdShowedFullScreenContent() {
-                // Called when ad is shown.
-                Log.i(TAG, "Ad showed fullscreen content.");
             }
         });
     }
@@ -321,7 +344,7 @@ public class AppSingleton extends Application implements
         rewarded_video = "ca-app-pub-1830506164977974/4021435949";
         app_open_ads_id = "ca-app-pub-1830506164977974/2165444705";
         if (BuildConfig.DEBUG)
-            app_open_ads_id = "ca-app-pub-3940256099942544/3419835294"; // @read testing only
+            app_open_ads_id = "ca-app-pub-3940256099942544/9257395921"; // @read testing only
         if (BuildConfig.DEBUG)
             interstitialAdId = "ca-app-pub-3940256099942544/1033173712";
     }
@@ -331,56 +354,27 @@ public class AppSingleton extends Application implements
      */
     public void showInterstitialAds(Activity activity) {
         AppUtils.showLog("ADMOB_CHECK", "showInterstitialAds");
+        if (isAdFreeUser() || activity == null || activity.isFinishing()) return;
 
-        if (BuildConfig.PLAYSTORE_MODE) {
+        try {
+            // remote kill switch (Firebase SHOW_ADS); stays off until the settings have been read once
+            boolean isShowAds = Boolean.parseBoolean(AppUtils.getDataFromPreferences(AppSingleton.this, AppConstants.IS_SHOW_ADS));
+            if (!isShowAds || !isFullScreenAdDue(INTERSTITIAL_GAP_MS)) return;
 
-            if (SkuUtils.checkIfAlreadySubscribed(this))
+            InterstitialAd ad = mInterstitialAd;
+            if (ad == null) {
+                Log.i(TAG, "The interstitial ad wasn't ready yet.");
+                loadInterstitialAd();
                 return;
-
-            try {
-
-                boolean isShowAds = Boolean.parseBoolean(AppUtils.getDataFromPreferences(AppSingleton.this, AppConstants.IS_SHOW_ADS));
-
-                if (isShowAds) {
-
-                    if (mInterstitialAd != null) {
-                        mInterstitialAd.show(activity); // TODO issue: load only once
-                        interstitialAdsCallback();
-                    } else {
-                        Log.i("TAG", "The interstitial ad wasn't ready yet.");
-                    }
-
-//                    mInterstitialAd.loadAd(new AdRequest.Builder().build());
-//                    mInterstitialAd.setAdListener(new AdListener() {
-//                        @Override
-//                        public void onAdLoaded() {
-//                            AppUtils.showLog("ADMOB_CHECK", "onAdLoaded");
-//                            mInterstitialAd.show();
-//                        }
-//
-//                        @Override
-//                        public void onAdFailedToLoad(LoadAdError loadAdError) {
-//                            super.onAdFailedToLoad(loadAdError);
-//                            AppUtils.showLog("ADMOB_CHECK", loadAdError.toString() + "");
-//
-//                        }
-//
-////                        @Override
-////                        public void onAdFailedToLoad(int i) {
-////                            super.onAdFailedToLoad(i);
-////                            AppUtils.showLog("ADMOB_CHECK", i + "");
-////                        }
-//                    });
-
-
-                }
-
-            } catch (Exception ex) {
-                ex.printStackTrace();
             }
-
+            mInterstitialAd = null; // an interstitial can only be shown once
+            interstitialAdsCallback(ad); // callback must be set before show()
+            isFullScreenAdShowing = true;
+            ad.show(activity);
+        } catch (Exception ex) {
+            isFullScreenAdShowing = false;
+            ex.printStackTrace();
         }
-
     }
 
     /**
@@ -395,93 +389,109 @@ public class AppSingleton extends Application implements
         }
     }
 
-    NativeAd mNativeAd;
+    /** Bottom native ad is refreshed this often while its screen is in front of the user. */
+    private static final long NATIVE_REFRESH_MS = 60_000;
 
+    /**
+     * Bottom-of-screen native ad. The screen's content is padded by exactly the ad's measured height
+     * (it used to be a fixed 310 px, which let the ad cover the screen's own buttons on some devices,
+     * an "accidental clicks" layout). The ad is refreshed every 60 s while the screen has focus.
+     */
     public void showBannedAd(final Context context, final CoordinatorLayout coordinatorLayout) {
-
+        if (isAdFreeUser() || !(context instanceof Activity)) return;
         try {
-            if (BuildConfig.PLAYSTORE_MODE) {
-
-                if (SkuUtils.checkIfAlreadySubscribed(this))
-                    return;
-
-                String native_ads_id = "ca-app-pub-1830506164977974/3180650079";
-                if (BuildConfig.DEBUG)
-                    native_ads_id = "ca-app-pub-3940256099942544/2247696110";
-
-
-                /** Get root view content */
-                View rootView = ((Activity) context).getWindow().getDecorView().findViewById(android.R.id.content);
-
-                /** Create frame layout using that root view  */
-                FrameLayout rootLayout = (FrameLayout) rootView;
-
-                /** AdView Framelayout */
-                FrameLayout frameLayout = new FrameLayout(context);
-                FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT);
-                params.gravity = Gravity.BOTTOM;
-                frameLayout.setLayoutParams(params);
-
-
-                AdLoader adLoader = new AdLoader.Builder(context, native_ads_id)
-                        .forNativeAd(new NativeAd.OnNativeAdLoadedListener() {
-                            @Override
-                            public void onNativeAdLoaded(NativeAd nativeAd) {
-                                AppUtils.showLog(TAG, "Ad: Native Ad Loaded");
-
-
-//                        if (isDestroyed()) {
-//                            nativeAd.destroy();
-//                            AppUtils.showLog(TAG, "Ad: Native Ad Destroyed");
-//                            return;
-//                        }
-
-                                mNativeAd = nativeAd;
-
-                                View adViewNative = ((Activity) context).getLayoutInflater().inflate(R.layout.native_banner_layout, null);
-                                adViewNative.setId(AdsUtils.FRAME_LAYOUT_ADVIEW_ID);
-                                TemplateView template = adViewNative.findViewById(R.id.my_template);
-                                template.setVisibility(View.GONE);
-                                if (mNativeAd != null) {
-                                    NativeTemplateStyle styles = new
-                                            NativeTemplateStyle.Builder().build();
-
-
-                                    template.setStyles(styles);
-                                    template.setVisibility(View.VISIBLE);
-                                    template.setNativeAd(mNativeAd);
-                                    frameLayout.addView(adViewNative);
-                                    rootLayout.addView(frameLayout);
-
-                                    coordinatorLayout.setPadding(0, 0, 0, 310);
-
-                                }
-
-                            }
-                        })
-
-                        .withAdListener(new AdListener() {
-                            @Override
-                            public void onAdFailedToLoad(LoadAdError adError) {
-                                // Handle the failure by logging, altering the UI, and so on.
-                                AppUtils.showLog(TAG, "Ad: Native Ad Failed To Load");
-                                mNativeAd = null;
-                            }
-                        })
-                        .withNativeAdOptions(new NativeAdOptions.Builder()
-                                .build())
-                        .build();
-
-                adLoader.loadAd(new AdRequest.Builder().build());
-
-
-            }
-
+            loadBottomNativeAd((Activity) context, coordinatorLayout, null);
         } catch (Exception ex) {
             ex.printStackTrace();
         }
+    }
 
+    private void loadBottomNativeAd(final Activity activity, final CoordinatorLayout coordinatorLayout,
+                                    @Nullable final TemplateView existing) {
+        String nativeAdsId = BuildConfig.DEBUG
+                ? "ca-app-pub-3940256099942544/2247696110"
+                : "ca-app-pub-1830506164977974/3180650079";
+
+        AdLoader adLoader = new AdLoader.Builder(activity, nativeAdsId)
+                .forNativeAd(nativeAd -> {
+                    if (activity.isFinishing() || activity.isDestroyed()
+                            || (existing != null && !existing.isAttachedToWindow())) {
+                        nativeAd.destroy();
+                        return;
+                    }
+                    TemplateView template = existing != null ? existing : addBottomNativeView(activity, coordinatorLayout);
+                    Object previous = template.getTag();
+                    template.setNativeAd(nativeAd);
+                    template.setTag(nativeAd);
+                    if (previous instanceof NativeAd) ((NativeAd) previous).destroy();
+                    scheduleNativeRefresh(activity, coordinatorLayout, template);
+                })
+                .withAdListener(new AdListener() {
+                    @Override
+                    public void onAdFailedToLoad(@NonNull LoadAdError adError) {
+                        AppUtils.showLog(TAG, "Ad: Native Ad Failed To Load");
+                        // keep showing the current ad and try again later
+                        if (existing != null) scheduleNativeRefresh(activity, coordinatorLayout, existing);
+                    }
+                })
+                .withNativeAdOptions(new NativeAdOptions.Builder().build())
+                .build();
+        adLoader.loadAd(new AdRequest.Builder().build());
+    }
+
+    private TemplateView addBottomNativeView(Activity activity, final CoordinatorLayout coordinatorLayout) {
+        FrameLayout rootLayout = activity.findViewById(android.R.id.content);
+
+        FrameLayout frameLayout = new FrameLayout(activity);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.gravity = Gravity.BOTTOM;
+        frameLayout.setLayoutParams(params);
+
+        View adViewNative = activity.getLayoutInflater().inflate(R.layout.native_banner_layout, frameLayout, false);
+        adViewNative.setId(AdsUtils.FRAME_LAYOUT_ADVIEW_ID);
+        TemplateView template = adViewNative.findViewById(R.id.my_template);
+        template.setStyles(new NativeTemplateStyle.Builder().build());
+        template.setVisibility(View.VISIBLE);
+        frameLayout.addView(adViewNative);
+        rootLayout.addView(frameLayout);
+
+        // Reserve the ad's height plus an empty gap (0 when hidden), so the ad never sits on top of
+        // or right against the screen's own buttons.
+        final int gapPx = Math.round(24 * activity.getResources().getDisplayMetrics().density);
+        frameLayout.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            int height = v.getHeight() > 0 ? v.getHeight() + gapPx : 0;
+            if (coordinatorLayout != null && coordinatorLayout.getPaddingBottom() != height) {
+                coordinatorLayout.setPadding(0, 0, 0, height);
+            }
+        });
+        template.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View v) {
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View v) {
+                Object ad = v.getTag();
+                if (ad instanceof NativeAd) ((NativeAd) ad).destroy();
+                v.setTag(null);
+            }
+        });
+        return template;
+    }
+
+    private void scheduleNativeRefresh(final Activity activity, final CoordinatorLayout coordinatorLayout,
+                                       final TemplateView template) {
+        template.postDelayed(() -> {
+            if (activity.isFinishing() || activity.isDestroyed() || !template.isAttachedToWindow()) return;
+            if (isAdFreeUser()) return;
+            if (!activity.hasWindowFocus() || !template.isShown()) {
+                // screen in background, or a dialog is open: check again later, don't request ads nobody sees
+                scheduleNativeRefresh(activity, coordinatorLayout, template);
+                return;
+            }
+            loadBottomNativeAd(activity, coordinatorLayout, template);
+        }, NATIVE_REFRESH_MS);
     }
 
     /**
@@ -595,11 +605,7 @@ public class AppSingleton extends Application implements
 //                && ShowCaseUtils.isShowCaseAlreadyShown(this, ShowCaseConstants.SEND_SHOWCASE_DONE)
         ) {
 
-            if (AppUtils.getRandomValueWithBound(3) == 1) {
-
-                AppSingleton.getInstance().showInterstitialAds(activity);
-
-            }
+            AppSingleton.getInstance().showInterstitialAds(activity); // paced by time inside
 
         }
 
@@ -620,7 +626,7 @@ public class AppSingleton extends Application implements
     @OnLifecycleEvent(Lifecycle.Event.ON_START)
     protected void onMoveToForeground() {
         // Show the ad (if available) when the app moves to foreground.
-        Log.i("", "");
+        if (currentActivity == null || isAdFreeUser()) return;
         appOpenAdManager.showAdIfAvailable(currentActivity);
     }
 
@@ -689,7 +695,6 @@ public class AppSingleton extends Application implements
         private AppOpenAd appOpenAd = null;
         private boolean isLoadingAd = false;
         private boolean isShowingAd = false;
-        private boolean isShowingAdOnce = false;
 
         /**
          * Keep track of the time an app open ad is loaded to ensure you don't show an expired ad.
@@ -710,7 +715,7 @@ public class AppSingleton extends Application implements
          */
         public void loadAppOpenAd(Context context) {
             // Do not load ad if there is an unused ad or one is already loading.
-            if (isLoadingAd || isAdAvailable()) {
+            if (isLoadingAd || isAdAvailable() || isAdFreeUser()) {
                 return;
             }
 
@@ -776,7 +781,8 @@ public class AppSingleton extends Application implements
          */
         private void showAdIfAvailable(@NonNull final Activity activity) {
             Log.i(TAG, "showAdIfAvailable");
-            if (!isShowingAdOnce)
+            // at most one app-open ad per APP_OPEN_GAP_MS, and never right after another full-screen ad
+            if (isFullScreenAdDue(APP_OPEN_GAP_MS))
                 showAdIfAvailable(
                         activity,
                         new OnShowAdCompleteListener() {
@@ -822,6 +828,7 @@ public class AppSingleton extends Application implements
                             Log.i(LOG_TAG, "appOpenAd Ad dismissed fullscreen content.");
                             appOpenAd = null;
                             isShowingAd = false;
+                            markFullScreenAdShown();
 
                             onShowAdCompleteListener.onShowAdComplete();
                             loadAppOpenAd(activity);
@@ -834,6 +841,7 @@ public class AppSingleton extends Application implements
                             Log.i(LOG_TAG, appOpenAd +" appOpenAd "+ adError.getMessage());
                             appOpenAd = null;
                             isShowingAd = false;
+                            isFullScreenAdShowing = false;
 
                             onShowAdCompleteListener.onShowAdComplete();
                             loadAppOpenAd(activity);
@@ -847,7 +855,7 @@ public class AppSingleton extends Application implements
                         }
                     });
             isShowingAd = true;
-            isShowingAdOnce = true;
+            isFullScreenAdShowing = true;
             appOpenAd.show(activity);
         }
     }

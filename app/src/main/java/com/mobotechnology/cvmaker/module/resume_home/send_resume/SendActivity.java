@@ -29,25 +29,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.AppCompatButton;
-import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.Toolbar;
-import androidx.cardview.widget.CardView;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.FileProvider;
 
 import com.android.billingclient.api.SkuDetails;
-import com.google.android.ads.nativetemplates.NativeTemplateStyle;
-import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdLoader;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.OnUserEarnedRewardListener;
-import com.google.android.gms.ads.nativead.NativeAd;
-import com.google.android.gms.ads.nativead.NativeAdOptions;
 import com.google.android.gms.ads.rewarded.RewardItem;
 import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
@@ -69,7 +60,6 @@ import com.mobotechnology.cvmaker.app_utils.hack_utils.HackableUtilities;
 import com.mobotechnology.cvmaker.app_utils.view_utils.AdsUtils;
 import com.mobotechnology.cvmaker.database.MySQLiteAdapter;
 import com.mobotechnology.cvmaker.module.main.MainActivity;
-import com.mobotechnology.cvmaker.module.main.model.MessageAdModel;
 import com.mobotechnology.cvmaker.module.other.exported_resume.ExportedResumeActivity;
 import com.mobotechnology.cvmaker.module.premium.StoreActivity;
 import com.mobotechnology.cvmaker.module.premium.SubscribeActivity;
@@ -163,14 +153,9 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
      */
 //    private RewardedVideoAd mRewardedVideoAd;
     private boolean isRewardedAppInstalled = false;
-    private boolean isRewardedAdsClicked = false;
 
-    private boolean isJustRewarded = false;
     private int rewardedCounter = 0;
-    private int rewardedLeftApplicationCounter = 0;
     private int rewardedErrorCounter = 0;
-    private boolean isShowInterstitialAdsForReward = false;
-    private AlertDialog incompleteAlertDialog;
 
     private boolean reloadPurchaseItem = false;
 
@@ -185,6 +170,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
         AppUtils.setSendActivityIncrementor(this);
 
         showBannerAds();
+        checkIfRewardedAppInstalled();
         loadRewardedVideoAd();
 
         /**@Updating Google play billing v3.0.0  **/
@@ -196,9 +182,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
         if (!AppUtils.checkGooglePlayServices(this)) {
             AppUtils.showOpenWebsiteDialog(this, getResources().getString(R.string.inappBillingNotSupported), "https://play.google.com/store/apps/details?id=com.google.android.gms", getResources().getString(R.string.update));
         } else {
-            if (AppUtils.getRandomValueWithBound(3) == 1) {
-                AppSingleton.getInstance().showInterstitialAds(this);
-            }
+            AppSingleton.getInstance().showInterstitialAds(this);
         }
 
         settingUpPDFPreview();
@@ -209,268 +193,184 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
         if (Build.VERSION.SDK_INT <= 18) {
             fab_print.setVisibility(View.GONE);
         }
-        loadNativeAd();
-
     }
 
-    private void showRewardedVideo() {
-        AppUtils.showLog(TAG, "showRewardedVideo");
-
-        if (mRewardedAd != null) {
-            AppUtils.showLog(TAG, "showRewardedVideo mRewardedAd != null");
-            Activity activityContext = this;
-            rewardedAdsCallback();
-
-            if (mRewardedAd != null) {
-                mRewardedAd.show(activityContext, rewardItem -> {
-                    // TODO ADS_2 onRewarded
-                    AppUtils.showLog("REWARDED", "onRewarded");
-                    rewardedCounter++;
-                    isJustRewarded = true;
-                    AppUtils.saveDataInPreferences(SendActivity.this, AppConstants.REWARDED_SUCCESS, "true");
-                    AppUtils.saveDataInPreferences(SendActivity.this, AppConstants.REWARDED_VIDEO_LEFT_APPLICATION, "true");
-                    AppUtils.showLog("REWARDED", rewardedCounter + "");
-
-                    loadRewardedVideoAd();
-
-
-                });
-            }
-        } else {
-            loadRewardedVideoAd();
-            AppUtils.showLog(TAG, "showRewardedVideo: The rewarded ad wasn't ready yet.");
-        }
-    }
-
+    /*
+     * Free unlock = watch-only rewarded video (AdMob rewarded-ads policy).
+     * The user is rewarded only through onUserEarnedReward: never for clicking an ad,
+     * installing an app or for an interstitial. The unlock lives in REWARDED_APP_INSTALLED
+     * and is cleared again when the user goes back to editing (SectionActivity.onStop).
+     */
     private RewardedAd mRewardedAd;
-    //    private RewardedInterstitialAd mRewardedAd;
-    private int retryCounter = 0;
+    private boolean isLoadingRewardedAd = false;
+    private int rewardedLoadFailures = 0;
+    private boolean earnedRewardInThisShow = false;
+    private int rewardShareViewId = 0;
+    private ProgressDialog rewardedLoadingDialog;
+    private final Handler rewardedHandler = new Handler(Looper.getMainLooper());
+    private static final long REWARDED_LOAD_WAIT_MS = 20_000;
 
-    String rewarded_interstitial_id = "";
+    /** Remote counter starts at 0, so the default value 1 means two videos (unchanged from before). */
+    private int requiredRewardedVideos() {
+        return AppUtils.getViAdWatchCounterFromRemote(this) + 1;
+    }
+
+    private boolean isActivityGone() {
+        return isFinishing() || isDestroyed();
+    }
 
     private void loadRewardedVideoAd() {
-        AppUtils.showLog(TAG, "loadRewardedVideoAd");
+        if (mRewardedAd != null || isLoadingRewardedAd || isRewardedAppInstalled) return;
+        if (!AppUtils.isRewardedAdsEnabled(this) || SkuUtils.checkIfAlreadySubscribed(this)) return;
 
-        String rewarded_id = "";
+        String rewardedId;
         if (BuildConfig.DEBUG) {
-            rewarded_id = "ca-app-pub-3940256099942544/5224354917"; // TODO Only for debug purpose
-            rewarded_interstitial_id = "ca-app-pub-3940256099942544/5354046379";
+            rewardedId = "ca-app-pub-3940256099942544/5224354917";
+        } else if (rewardedLoadFailures >= 3) {
+            rewardedId = "ca-app-pub-1830506164977974/4822947227"; // backup unit
         } else {
-            rewarded_id = "ca-app-pub-1830506164977974/7761309639";
-            rewarded_interstitial_id = "ca-app-pub-1830506164977974/4024271533";
-
-            if (retryCounter >= 3) {
-                rewarded_id = "ca-app-pub-1830506164977974/4822947227";
-                rewarded_interstitial_id = "ca-app-pub-1830506164977974/6267547959";
-            }
+            rewardedId = "ca-app-pub-1830506164977974/7761309639";
         }
-//        mRewardedVideoAd.loadAd(rewarded_id, new AdRequest.Builder().build());
-//        RewardedInterstitialAd.load(this, rewarded_interstitial_id,
-        RewardedAd.load(this, rewarded_id,
-//                new AdRequest.Builder().build(), new RewardedInterstitialAdLoadCallback() {
-                new AdRequest.Builder().build(), new RewardedAdLoadCallback() {
-                    @Override
-                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                        // Handle the error.
-                        AppUtils.showLog(TAG, "Ad: " + loadAdError.toString());
-                        retryRewardedVideoAd();
-                        AppUtils.reportFirebaseCrash(new Throwable(loadAdError.toString()));
-                    }
 
-
-                    @Override
-//                    public void onAdLoaded(@NonNull RewardedInterstitialAd rewardedAd) {
-                    public void onAdLoaded(@NonNull RewardedAd rewardedAd) {
-                        mRewardedAd = rewardedAd;
-                        AppUtils.showLog(TAG, "Ad: was loaded.");
-                    }
-                });
-
-
-    }
-
-    private void retryRewardedVideoAd() {
-        retryCounter = retryCounter + 1;
-        mRewardedAd = null;
-        if (retryCounter < 3) {
-            loadRewardedVideoAd();
-        } else {
-            if (retryCounter <= 5) {
-                loadRewardedVideoAd();
-            }
-        }
-    }
-
-
-    private void rewardedAdsCallback() {
-        if (mRewardedAd == null) return;
-
-        mRewardedAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+        isLoadingRewardedAd = true;
+        RewardedAd.load(this, rewardedId, new AdRequest.Builder().build(), new RewardedAdLoadCallback() {
             @Override
-            public void onAdClicked() {
-                AppUtils.showLog("REWARDED", "Ad clicked");
-                rewardedLeftApplicationCounter++;
-                isRewardedAdsClicked = true;
-                saveValueToTotalAppsPrefs();
-                AppUtils.saveDataInPreferences(SendActivity.this, AppConstants.REWARDED_VIDEO_LEFT_APPLICATION, "true");
-            }
-
-            @Override
-            public void onAdDismissedFullScreenContent() {
-                AppUtils.showLog("REWARDED", "Ad: onRewardedVideoAdClosed");
-
-                if (!isRewardedAdsClicked) {
-                    showRewardVideoIncompleteAlertDialog(SendActivity.this, true, 0); // TODO error
-                }
-
-                if (rewardedCounter > 1) {
-                    if (incompleteAlertDialog.isShowing()) incompleteAlertDialog.dismiss();
+            public void onAdLoaded(@NonNull RewardedAd rewardedAd) {
+                isLoadingRewardedAd = false;
+                rewardedLoadFailures = 0;
+                mRewardedAd = rewardedAd;
+                AppUtils.showLog(TAG, "Rewarded: loaded");
+                if (isWaitingForRewardedAd()) {
+                    stopWaitingForRewardedAd();
+                    showRewardedVideo();
                 }
             }
 
             @Override
-            public void onAdFailedToShowFullScreenContent(AdError adError) {
-                AppUtils.showLog(TAG, "Ad failed to show: " + adError.getMessage());
-//                mRewardedAd = null;
-                retryRewardedVideoAd(); // Ensure this has a retry limit
-            }
-
-            @Override
-            public void onAdShowedFullScreenContent() {
-                AppUtils.showLog(TAG, "Ad shown");
-                // Reset flags when ad starts
-
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                isLoadingRewardedAd = false;
+                rewardedLoadFailures++;
+                AppUtils.showLog(TAG, "Rewarded: failed " + loadAdError);
+                if (isWaitingForRewardedAd()) {
+                    stopWaitingForRewardedAd();
+                    onRewardedVideoUnavailable();
+                }
             }
         });
     }
 
-
-    private void saveValueToTotalAppsPrefs() {
-        int totalApps = HackableUtilities.detectTotalAppInstalled(SendActivity.this);
-        AppUtils.showLog(TAG, "TotalApps--" + totalApps);
-        AppUtils.saveDataInPreferences(SendActivity.this, AppConstants.TOTAL_APPS, totalApps + "");
-    }
-
-    private void checkIfRewardedAppInstalled() {
-        // todo check if rewarded user stuffs then
-
-        try {
-            if (!isRewardedAppInstalled) {
-
-                int installedAppCount = HackableUtilities.detectTotalAppInstalled(this);
-
-                String totalApps = AppUtils.getDataFromPreferences(this, AppConstants.TOTAL_APPS);
-                String rewardVideoLeftApplication = AppUtils.getDataFromPreferences(this, AppConstants.REWARDED_VIDEO_LEFT_APPLICATION);
-                String rewardedSuccess = AppUtils.getDataFromPreferences(this, AppConstants.REWARDED_SUCCESS);
-                int viAdWatchCounterFromRemote = AppUtils.getViAdWatchCounterFromRemote(this);
-
-                if (!totalApps.isEmpty() && !rewardVideoLeftApplication.isEmpty() && !rewardedSuccess.isEmpty()) {
-
-                    /**
-                     *
-                     * If current install counter is greater than saved totalAppsCounter
-                     * If is rewarded success
-                     * If is throughRewardedVideoSuccess
-                     *
-                     * **/
-                    if (installedAppCount > Integer.parseInt(totalApps) && Boolean.parseBoolean(rewardVideoLeftApplication) && Boolean.parseBoolean(rewardedSuccess)) {
-
-                        rewardUser();
-
-                    } else if (installedAppCount == Integer.parseInt(totalApps) && Boolean.parseBoolean(rewardVideoLeftApplication)
-//                            && Boolean.parseBoolean(rewardedSuccess)
-                    ) {
-
-                        /**
-                         * This means user follows the exact rules two times
-                         * Enable download :: Only until app instance is remaining live
-                         * */
-//                        if (rewardedCounter > 1 || rewardedLeftApplicationCounter >= 1) {
-//                        if (rewardedCounter > viAdWatchCounterFromRemote || rewardedLeftApplicationCounter >= 1) {
-                            if (rewardedCounter > viAdWatchCounterFromRemote || rewardedLeftApplicationCounter > 1) {
-//                        if (rewardedCounter > viAdWatchCounterFromRemote || rewardedLeftApplicationCounter > 0 || isRewardedAdsClicked) {
-
-                            rewardUser();
-
-                        } else {
-                            /**
-                             * Handling when the dialog always shown for the first time checking isAppLoadedOnce
-                             * rewarded counter 0 means firstTime
-                             * */
-//                            if (rewardedCounter == 1) { // TODO this always appears need to handle this one too
-//                            if (rewardedCounter <= viAdWatchCounterFromRemote) {
-                            if (incompleteAlertDialog != null && !incompleteAlertDialog.isShowing()) // todo handling multi-dialog issue
-                                showRewardVideoIncompleteAlertDialog(this, true, 0); // rewarded error
-//                            }
-                            alreadyRewardedTask();
-
-                        }
-
-
-                    } else {
-                        alreadyRewardedTask();
-
-                    }
-                } else {
-                    alreadyRewardedTask();
-                }
-
-            } else {
-                rewardUser();
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-//            Crashlytics.logException(ex);
+    /** User tapped "watch": show the video now, or wait (up to 20 s) for it to load. */
+    private void showRewardedAds(Context context) {
+        if (mRewardedAd != null) {
+            showRewardedVideo();
+            return;
         }
-
+        rewardedLoadingDialog = new ProgressDialog(this);
+        rewardedLoadingDialog.setMessage(getResources().getString(R.string.loadingPlzWait));
+        rewardedLoadingDialog.setCancelable(true);
+        rewardedLoadingDialog.setOnCancelListener(d -> rewardedHandler.removeCallbacks(rewardedLoadTimeout));
+        rewardedLoadingDialog.show();
+        rewardedHandler.postDelayed(rewardedLoadTimeout, REWARDED_LOAD_WAIT_MS);
+        loadRewardedVideoAd();
     }
 
-    private void alreadyRewardedTask() {
-        // TODO check for previous saved values and rewardUser
-        String value = AppUtils.getDataFromPreferences(this, AppConstants.REWARDED_APP_INSTALLED);
-        if (Boolean.parseBoolean(value)) {
-            isRewardedAppInstalled = true;
+    private final Runnable rewardedLoadTimeout = () -> {
+        if (isWaitingForRewardedAd()) {
+            stopWaitingForRewardedAd();
+            onRewardedVideoUnavailable();
+        }
+    };
+
+    private boolean isWaitingForRewardedAd() {
+        return !isActivityGone() && rewardedLoadingDialog != null && rewardedLoadingDialog.isShowing();
+    }
+
+    private void stopWaitingForRewardedAd() {
+        rewardedHandler.removeCallbacks(rewardedLoadTimeout);
+        if (rewardedLoadingDialog != null && rewardedLoadingDialog.isShowing()) rewardedLoadingDialog.dismiss();
+    }
+
+    /**
+     * No video to show. First time: ask the user to try again. Second time in a row: unlock anyway,
+     * so a user is never stuck because no ad was available (no-fill is not the user's fault).
+     */
+    private void onRewardedVideoUnavailable() {
+        if (isActivityGone()) return;
+        rewardedErrorCounter++;
+        if (rewardedErrorCounter >= 2) {
+            rewardUser();
         } else {
-
-            /** Handling interstitial rewarded cases*/
-            int installedAppCount = HackableUtilities.detectTotalAppInstalled(this);
-            String totalApps = AppUtils.getDataFromPreferences(this, AppConstants.TOTAL_APPS);
-            if (!totalApps.isEmpty()) {
-
-                if (installedAppCount > Integer.parseInt(totalApps) && isShowInterstitialAdsForReward) {
-
-//                     TODO call rewardUser() method
-                    rewardUser();
-
-                } else {
-                    AppUtils.showLog(TAG, "installedAppCount = " + Integer.parseInt(totalApps));
-                    AppUtils.showLog(TAG, "Interstitial NOT Rewarded");
-                }
-            }
-
-
+            AppUtils.showAlertDialog(this, getResources().getString(R.string.poor_internet), getResources().getString(R.string.unableToLoadVideo));
+            loadRewardedVideoAd();
         }
     }
 
+    private void showRewardedVideo() {
+        RewardedAd ad = mRewardedAd;
+        if (ad == null || isActivityGone()) return;
+        mRewardedAd = null; // a rewarded ad can only be shown once
+        earnedRewardInThisShow = false;
+
+        ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+            @Override
+            public void onAdDismissedFullScreenContent() {
+                AppSingleton.getInstance().markFullScreenAdShown();
+                onRewardedVideoClosed();
+            }
+
+            @Override
+            public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                AppUtils.showLog(TAG, "Rewarded: failed to show " + adError.getMessage());
+                AppSingleton.getInstance().markFullScreenAdShown();
+                onRewardedVideoUnavailable();
+            }
+        });
+        AppSingleton.getInstance().markFullScreenAdStarted();
+        ad.show(this, rewardItem -> {
+            earnedRewardInThisShow = true;
+            rewardedCounter++;
+            AppUtils.showLog(TAG, "Rewarded: earned " + rewardedCounter + "/" + requiredRewardedVideos());
+        });
+    }
+
+    private void onRewardedVideoClosed() {
+        if (isActivityGone()) return;
+        rewardedErrorCounter = 0;
+        if (!earnedRewardInThisShow) {
+            loadRewardedVideoAd();
+            showRewardVideoIncompleteAlertDialog(this, true, rewardShareViewId);
+        } else if (rewardedCounter >= requiredRewardedVideos()) {
+            rewardUser();
+        } else {
+            loadRewardedVideoAd();
+            showRewardVideoIncompleteAlertDialog(this, false, rewardShareViewId);
+        }
+    }
+
+    /** Restores an unlock that was earned earlier in this export session. */
+    private void checkIfRewardedAppInstalled() {
+        String value = AppUtils.getDataFromPreferences(this, AppConstants.REWARDED_APP_INSTALLED);
+        isRewardedAppInstalled = Boolean.parseBoolean(value);
+    }
 
     /**
      * Reward user by accessing him to share the template
      */
     private void rewardUser() {
         isRewardedAppInstalled = true;
-        String value = AppUtils.getDataFromPreferences(this, AppConstants.REWARDED_APP_INSTALLED);
-        if (value.isEmpty() || !Boolean.parseBoolean(value)) {
-            AppUtils.showRewardedAlertDialog(this, mNativeAd, "", getResources().getString(R.string.app_rewarded_congrates));
-            AppUtils.saveDataInPreferences(this, AppConstants.REWARDED_APP_INSTALLED, true + "");
-        }
+        AppUtils.saveDataInPreferences(this, AppConstants.REWARDED_APP_INSTALLED, true + "");
+        if (isActivityGone()) return;
 
-        if (isShowInterstitialAdsForReward) {
-            isShowInterstitialAdsForReward = false;
-        }
-
+        final int viewId = rewardShareViewId;
+        new AlertDialog.Builder(this, R.style.CustomAlertDialogTheme)
+                .setTitle(getResources().getString(R.string.app_rewarded_congrates))
+                .setCancelable(false)
+                .setPositiveButton(getResources().getString(R.string.ok), (dialog, which) -> {
+                    dialog.dismiss();
+                    if (viewId != 0) shareFileWithReNameAlert(viewId); // continue the download the user asked for
+                })
+                .show();
     }
-
-
     private void settingUpPDFPreview() {
         selectedViewId = R.id.fab_download; // setting default to download
 //        pdfView.fromUri(ModuleUtils.getFilePathUri(this)).spacing(ResumeConstants.SPACING).load();
@@ -550,9 +450,8 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
     }
 
     private void showBannerAds() {
-
-        AppSingleton.getInstance().showBannedAd(this, coordinatorLayout);
-
+        // No bottom ad on this screen: the edit/print/share/download buttons sit at the bottom edge,
+        // and an ad right under them is an AdMob "accidental clicks" layout.
     }
 
     private void initViews() {
@@ -686,346 +585,60 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
     }
 
 
-    private void taskWhenDialogCancel(final Context context, String message) {
-
-        if (AppUtils.isApInstalin(context)) {
-            message = getResources().getString(R.string.twoSimpleStepsForPremium);
-        }
-
-        String valueNeutral = getResources().getString(R.string.no_thanks);
-        AlertDialog.Builder builder = new AlertDialog.Builder(context, R.style.MyDialogTheme)
-//                .setMessage("\n" + getResources().getString(R.string.twoSimpleStepsForPremium) + "\n")
-
-                .setMessage("\n" + message + "\n").setTitle(getResources().getString(R.string.finalStepToDownload)).setCancelable(true).setNeutralButton(valueNeutral, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                }).setPositiveButton(context.getResources().getString(R.string.ok_sure), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        showRewardedAds(context);
-                        dialog.dismiss();
-                    }
-                });
-
-        AlertDialog dialog = builder.create();
-        dialog.show();
-
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(context.getResources().getColor(R.color.light_white4));
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(context.getResources().getColor(R.color.white));
-
-    }
-
+    /** "Watch N videos to unlock" (or "video not finished") dialog. Watch-only, no install or click steps. */
     public void showRewardVideoIncompleteAlertDialog(final Context context, Boolean isStepsIncomplete, int selectedViewId) {
-        /** Used for dynamic message of rewarded ads */
-        MessageAdModel.MessageAdsObj messageAdMode = new MessageAdModel(this).getMessageAds();
 
         if (!AppUtils.isRewardedAdsEnabled(context) && selectedViewId != 0) {
-
-            AppUtils.showLog("ads_test_rewarded", "Sharing enabled inside ");
             shareFileWithReNameAlert(selectedViewId);
+            return;
+        }
+        if (selectedViewId != 0) rewardShareViewId = selectedViewId;
 
-        } else {
-
-            AppUtils.saveDataInPreferences(this, AppConstants.IS_REWARD_SHOWN, true + "");
-            AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(context, R.style.MyDialogTheme);
-            String valueNeutral = getResources().getString(R.string.premium_features);
-            String learnHow = getResources().getString(R.string.learn) + " " + getResources().getString(R.string.how);
-
-            // TODO MESSAGE_ADS  make this Let's_watch_install and Note string dynamic
-            String title = "";
-            String message = getResources().getString(R.string.twoSimpleStepsForPremium);
-            String note = getResources().getString(R.string.visit_link_msz);
-            String letsWatchInstall = getResources().getString(R.string.letsWatchAndInstall);
-
-            // TODO MESSAGE_ADS make this title and message  dynamic
-            if (isStepsIncomplete) { // todo rewarded or not rewarded case
-                title = getResources().getString(R.string.stepsIncomplete).toUpperCase() + " !!";
-                if (messageAdMode != null) {
-                    MessageAdModel.MessageBox box;
-                    // todo use-case issue when user back press after earning 5 coins
-                    if (isJustRewarded) {
-                        box = messageAdMode.incomplete_rewarded;
-                    } else {
-                        box = messageAdMode.incomplete;
-                    }
-                    title = box.title;
-                    message = box.message;
-                    note = box.note;
-                    letsWatchInstall = messageAdMode.install_button_title;
-                }
-            } else {
-                title = getResources().getString(R.string.premiumForFree);
-                if (messageAdMode != null) {
-                    title = messageAdMode.complete.title;
-                    message = messageAdMode.complete.message;
-                    note = messageAdMode.complete.note;
-                    letsWatchInstall = messageAdMode.install_button_title;
-                }
-            }
-
-            // TODO 1. Learn How navigate to new video link only. Need to check if all past functionalities works
-            if (AppUtils.isApInstalin(this)) {
-                if (messageAdMode != null) {
-                    if (isStepsIncomplete) {
-                        note = messageAdMode.incomplete.note;
-                    } else {
-                        note = messageAdMode.complete.note;
-                    }
-                }
-
-                message = getResources().getString(R.string.twoSimpleStepsForPremium);
-                if (messageAdMode != null) {
-                    if (isStepsIncomplete) {
-                        message = messageAdMode.incomplete.message;
-                    } else {
-                        message = messageAdMode.complete.message;
-                    }
-                }
-            } else {
-                String val = AppUtils.getDataFromPreferences(context, AppConstants.GET_VAD_WATCH_COUNTER);
-                try {
-                    if (!val.isEmpty() && Integer.parseInt(val) > 0) {
-                        int coinsVal = Integer.parseInt(val) + 1 - rewardedCounter;
-                        String coinStr = "";
-                        if (coinsVal > 1) {
-                            coinStr = context.getResources().getString(R.string.coins);
-                        } else {
-                            coinStr = context.getResources().getString(R.string.coin);
-                        }
-                        title = context.getResources().getString(R.string.earn) + " " + coinsVal + " " + coinStr;
-                        message = context.getResources().getString(R.string.to_unlock_the) + " " + coinsVal + " " + coinStr + ".";
-                        note = context.getResources().getString(R.string.notes_by_watching);
-                        letsWatchInstall = context.getResources().getString(R.string.lets_watch_and);
-                    }
-                } catch (Exception ex) {
-                    AppUtils.showLog(TAG, ex.toString());
-                }
-            }
-
-
-            alertDialogBuilder.setTitle(title);
-            alertDialogBuilder.setMessage("\n" + message);
-            alertDialogBuilder.setCancelable(true);
-
-            incompleteAlertDialog = alertDialogBuilder.create();
-            incompleteAlertDialog.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public void onCancel(DialogInterface dialog) {
-
-                    // TODO MESSAGE_ADS make this dialog_cancel_message  dynamic
-                    String dialog_cancel_message = getResources().getString(R.string.stepsIncompleteMessage2); // TODO ADS-change message
-                    if (messageAdMode != null) {
-                        dialog_cancel_message = messageAdMode.dialog_cancel_message;
-                    }
-                    taskWhenDialogCancel(context, dialog_cancel_message);
-
-                }
-            });
-
-            View promptView = LayoutInflater.from(this).inflate(R.layout.prompt, null);
-            CardView btn = promptView.findViewById(R.id.myButtonId);
-            btn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-
-                    isJustRewarded = false;
-                    showRewardedAds(context);
-                    incompleteAlertDialog.dismiss();
-
-                }
-            });
-
-            TextView noteTextView = promptView.findViewById(R.id.textView); // TODO TODO ADS-change message description
-            TextView letsWatchInstallTextView = promptView.findViewById(R.id.letsWatchInstall); // TODO ADS-change message lets watch and earn
-            TextView learnHowTextView = promptView.findViewById(R.id.ic_help);
-            TextView unlock_premium = promptView.findViewById(R.id.unlock_premium);
-            learnHowTextView.setText(learnHow);
-            unlock_premium.setText(valueNeutral);
-            letsWatchInstallTextView.setText(letsWatchInstall);
-            noteTextView.setText(note);
-
-            learnHowTextView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    // @todo read default link from AppUtils.getRewardedAdsVideoTutorialUrl(..)
-                    // TODO MESSAGE_ADS make this video tutorial link dynamic
-                    String link = AppUtils.getRewardedAdsVideoTutorialUrl(context);
-                    if (messageAdMode != null) {
-                        link = messageAdMode.tuto_link;
-                    }
-                    AppUtils.openUrlLink(context, link);
-                }
-            });
-            unlock_premium.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    startActivity(new Intent(SendActivity.this, SubscribeActivity.class));
-                }
-            });
-
-
-            incompleteAlertDialog.setView(promptView);
-            incompleteAlertDialog.show();
-
+        int left = Math.max(1, requiredRewardedVideos() - rewardedCounter);
+        String coinStr = getResources().getString(left > 1 ? R.string.coins : R.string.coin);
+        String title = getResources().getString(R.string.earn) + " " + left + " " + coinStr;
+        String message = getResources().getString(R.string.to_unlock_the) + " " + left + " " + coinStr + ".";
+        if (isStepsIncomplete) {
+            title = getResources().getString(R.string.stepsIncomplete);
+            message = getResources().getString(R.string.stepsIncompleteMessage2);
         }
 
-    }
-
-    NativeAd mNativeAd;
-
-    String native_ads_id = "ca-app-pub-1830506164977974/3180650079";
-
-
-    private void loadNativeAd() {
-        if (BuildConfig.DEBUG) native_ads_id = "ca-app-pub-3940256099942544/2247696110";
-        AdLoader adLoader = new AdLoader.Builder(SendActivity.this, native_ads_id).forNativeAd(new NativeAd.OnNativeAdLoadedListener() {
-                    @Override
-                    public void onNativeAdLoaded(NativeAd nativeAd) {
-                        AppUtils.showLog(TAG, "Ad: Native Ad Loaded");
-
-
-                        if (isDestroyed()) {
-                            nativeAd.destroy();
-                            mNativeAd = null;
-                            AppUtils.showLog(TAG, "Ad: Native Ad Destroyed");
-                            return;
-                        }
-
-                        mNativeAd = nativeAd;
-
-                    }
+        new AlertDialog.Builder(context, R.style.MyDialogTheme)
+                .setTitle(title)
+                .setMessage("\n" + message)
+                .setCancelable(true)
+                .setPositiveButton(getResources().getString(R.string.lets_watch_and), (dialog, which) -> {
+                    dialog.dismiss();
+                    showRewardedAds(context);
                 })
-
-                .withAdListener(new AdListener() {
-                    @Override
-                    public void onAdFailedToLoad(LoadAdError adError) {
-                        // Handle the failure by logging, altering the UI, and so on.
-//                        AppUtils.reportFirebaseCrash(new Throwable(adError.toString()));
-                        AppUtils.showLog(TAG, "Ad: Native Ad Failed To Load");
-                        mNativeAd = null;
-                    }
-                }).withNativeAdOptions(new NativeAdOptions.Builder().build()).build();
-
-        adLoader.loadAd(new AdRequest.Builder().build());
-
+                .setNeutralButton(getResources().getString(R.string.premium_features), (dialog, which) ->
+                        startActivity(new Intent(SendActivity.this, SubscribeActivity.class)))
+                .show();
     }
 
     private void sharingOptionEnablingOptionAlert(final Context context, final Boolean falgForErrorCase, final int selectedViewId) {
 
-        // TODO need to recheck this method in REWARDED-OFF cases
         if (!AppUtils.isRewardedAdsEnabled(context) && selectedViewId != 0) {
 
             AppUtils.showLog("ads_test_rewarded", "Sharing enabled inside ");
             shareFileWithReNameAlert(selectedViewId);
-
-        } else {
-            String value = new SubsUtil().getSavedCurrencyMonthly(context);
-            value = "Buy " + value; // TODO String
-
-            AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this, R.style.CustomAlertDialogTheme);
-            alertDialogBuilder.setMessage("");
-            alertDialogBuilder.setTitle(getResources().getString(R.string.unlockTemplateOption) + ":\n");
-            alertDialogBuilder.setCancelable(true);
-            alertDialogBuilder.setNeutralButton(getResources().getString(R.string.free_unlock), new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-
-                    showRewardVideoIncompleteAlertDialog(context, falgForErrorCase, selectedViewId);
-//                    startActivity(new Intent(SendActivity.this, UnlockTemplateActivity.class));
-                    loadNativeAd(); // this will reload the new native ads
-
-                }
-            });
-            alertDialogBuilder.setPositiveButton(value, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-
-                    startActivity(new Intent(SendActivity.this, SubscribeActivity.class));
-
-                }
-            });
-
-            View dialogView = getLayoutInflater().inflate(R.layout.native_exit_layout, null);
-            TemplateView template = dialogView.findViewById(R.id.my_template);
-            template.setVisibility(View.GONE);
-            AppCompatButton yesBtm = dialogView.findViewById(R.id.id_exit_pos_btm);
-            AppCompatImageButton imageButton = dialogView.findViewById(R.id.id_exit_title);
-            yesBtm.setVisibility(View.GONE);
-            imageButton.setVisibility(View.GONE);
-            if (mNativeAd != null) {
-                NativeTemplateStyle styles = new NativeTemplateStyle.Builder().build();
-                template.setStyles(styles);
-                template.setVisibility(View.VISIBLE);
-                template.setNativeAd(mNativeAd);
-                alertDialogBuilder.setView(dialogView);
-            }
-
-
-            alertDialogBuilder.show();
-
+            return;
         }
 
+        rewardShareViewId = selectedViewId;
+        loadRewardedVideoAd(); // start loading while the user reads the options
+        String value = "Buy " + new SubsUtil().getSavedCurrencyMonthly(context); // TODO String
+
+        // No ad inside this dialog: an ad next to the buttons is an "accidental clicks" layout.
+        new AlertDialog.Builder(this, R.style.CustomAlertDialogTheme)
+                .setTitle(getResources().getString(R.string.unlockTemplateOption) + ":\n")
+                .setCancelable(true)
+                .setNeutralButton(getResources().getString(R.string.free_unlock), (dialog, which) ->
+                        showRewardVideoIncompleteAlertDialog(context, falgForErrorCase, selectedViewId))
+                .setPositiveButton(value, (dialog, which) ->
+                        startActivity(new Intent(SendActivity.this, SubscribeActivity.class)))
+                .show();
     }
-
-    private void showRewardedAds(Context context) {
-        try {
-            AppUtils.showLog(TAG, "showRewardedAds");
-//        if (mRewardedVideoAd.isLoaded()) {
-//            mRewardedVideoAd.show();
-            if (mRewardedAd != null) {
-                showRewardedVideo();
-            } else {
-                AppUtils.showLog(TAG, "mRewardedAd == null");
-
-                /**
-                 * ELSE-CASE
-                 *
-                 * check if not load for one time
-                 * (Counter is already increasing before checking)
-                 * randomly if 1 show interstitial if 0 show alert dialog
-                 * */
-                rewardedErrorCounter = rewardedErrorCounter + 1;
-                if (rewardedErrorCounter > 1) {
-                    int randValue = AppUtils.getRandomValueWithBound(3);
-                    AppUtils.showLog(TAG, "show_ " + randValue);
-                    if (rewardedErrorCounter >= 2) {
-                        rewardUser();
-                        return;
-                    }
-                    if (randValue == 1) {
-                        if (incompleteAlertDialog != null && incompleteAlertDialog.isShowing()) {
-                            incompleteAlertDialog.dismiss();
-                        }
-                        // todo better if we use rewarded interstitial-video ad
-                        //  and check if not loaded show dialog
-                        AppSingleton.getInstance().showInterstitialAds(this);
-//                    AppUtils.showToast(context, getResources().getString(R.string.poor_internet));
-                        AppUtils.showToast(context, "Please watch one more time."); // TODO STRING
-                        AppUtils.showLog(TAG, "show_alert");
-                        loadRewardedVideoAd();
-                    } else {
-                        AppUtils.showLog(TAG, "show_ads");
-                        isShowInterstitialAdsForReward = true;
-                        if (incompleteAlertDialog != null && incompleteAlertDialog.isShowing()) {
-                            incompleteAlertDialog.dismiss();
-                        }
-                        AppSingleton.getInstance().showInterstitialAds(this);// todo better if we use rewarded interstitial ad
-                        loadRewardedVideoAd();
-                    }
-
-                } else {
-                    AppUtils.showLog(TAG, "show_alert");
-                    AppUtils.showAlertDialog(context, getResources().getString(R.string.poor_internet), getResources().getString(R.string.unableToLoadVideo));
-                    loadRewardedVideoAd();
-                }
-            }
-        } catch (Exception ex) {
-            AppUtils.reportFirebaseCrash(ex);
-        }
-    }
-
     private void shareFileTask(int viewId) {
 
         int remoteCounter = AppUtils.getFreeCounterFromRemote(this);
@@ -1382,7 +995,6 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
     @Override
     public void onPause() {
         AppUtils.showLog(TAG, "onPause");
-        saveValueToTotalAppsPrefs();
 //        mRewardedVideoAd.pause(this);
         super.onPause();
     }

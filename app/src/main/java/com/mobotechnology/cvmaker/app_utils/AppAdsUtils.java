@@ -12,11 +12,7 @@ public class AppAdsUtils {
         Boolean isAppRatedOnce = AppUtils.isAppRatedOnce(context);
         Boolean isPoorCountry = AppUtils.isCountryPoor(context);
 
-        if (AppUtils.getRandomValueWithBound(2) == 1) {
-
-            AppSingleton.getInstance().showInterstitialAds(context);
-
-        }
+        AppSingleton.getInstance().showInterstitialAds(context);
 
     }
 

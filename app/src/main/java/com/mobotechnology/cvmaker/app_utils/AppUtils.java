@@ -40,15 +40,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.widget.AppCompatButton;
-import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
-import com.google.android.ads.nativetemplates.NativeTemplateStyle;
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.nativead.NativeAd;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.material.snackbar.Snackbar;
@@ -788,40 +783,6 @@ public class AppUtils {
 
         AppUtils.showLog("CVCV getModelNameFromFullName:: ", "model_" + fullName.substring(fullName.lastIndexOf("_") + 1, fullName.length()));
         return "model_" + fullName.substring(fullName.lastIndexOf("_") + 1, fullName.length());
-
-    }
-
-    public static void showRewardedAlertDialog(final Activity context, NativeAd mNativeAd, String title, String message) {
-
-        AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(context,
-                R.style.CustomAlertDialogTheme);
-        alertDialogBuilder.setTitle(message);
-//        alertDialogBuilder.setMessage(message);
-        alertDialogBuilder.setCancelable(false);
-        alertDialogBuilder.setPositiveButton(context.getResources().getString(R.string.ok), new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-
-                dialog.dismiss();
-
-            }
-        });
-        View dialogView = context.getLayoutInflater().inflate(R.layout.native_exit_layout, null);
-        TemplateView template = dialogView.findViewById(R.id.my_template);
-        template.setVisibility(View.GONE);
-        AppCompatButton yesBtm = dialogView.findViewById(R.id.id_exit_pos_btm);
-        AppCompatImageButton imageButton = dialogView.findViewById(R.id.id_exit_title);
-        yesBtm.setVisibility(View.GONE);
-        imageButton.setVisibility(View.GONE);
-        if (mNativeAd != null) {
-            NativeTemplateStyle styles = new
-                    NativeTemplateStyle.Builder().build();
-            template.setStyles(styles);
-            template.setVisibility(View.VISIBLE);
-            template.setNativeAd(mNativeAd);
-            alertDialogBuilder.setView(dialogView);
-        }
-        alertDialogBuilder.show();
 
     }
 

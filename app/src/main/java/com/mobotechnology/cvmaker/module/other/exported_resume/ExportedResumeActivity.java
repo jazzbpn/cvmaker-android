@@ -112,9 +112,7 @@ public class ExportedResumeActivity extends AppCompatActivity implements ExportR
     }
 
     private void showInterestitialAds() {
-        if (AppUtils.getRandomValueWithBound(2) == 1) {
-            AppSingleton.getInstance().showInterstitialAds(this);
-        }
+        AppSingleton.getInstance().showInterstitialAds(this);
     }
 
     private void setDataToRecyclerView() {

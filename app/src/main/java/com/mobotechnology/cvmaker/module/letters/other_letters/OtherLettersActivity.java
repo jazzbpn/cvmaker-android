@@ -148,19 +148,11 @@ public class OtherLettersActivity extends AppCompatActivity implements PDFGenera
     private void showInterrestitialAds() {
         if (AppUtils.isCountryPoor(this)) {
 
-            if (AppUtils.getRandomValueWithBound(2) == 1) {
-
-                AppSingleton.getInstance().showInterstitialAds(this);
-
-            }
+            AppSingleton.getInstance().showInterstitialAds(this);
 
         } else {
 
-            if (AppUtils.getRandomValueWithBound(3) == 1) {
-
-                AppSingleton.getInstance().showInterstitialAds(this);
-
-            }
+            AppSingleton.getInstance().showInterstitialAds(this);
 
         }
 
