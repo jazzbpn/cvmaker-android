@@ -49,6 +49,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.mobotechnology.cvmaker.BuildConfig;
 import com.mobotechnology.cvmaker.R;
 import com.mobotechnology.cvmaker.app_analytics.FirebaseUserAnalytics;
+import com.mobotechnology.cvmaker.app_utils.AdRules;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.app_utils.FileUtils;
 import com.mobotechnology.cvmaker.app_utils.ReviewPrompt;
@@ -212,7 +213,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
 
     /** Remote counter starts at 0, so the default value 1 means two videos (unchanged from before). */
     private int requiredRewardedVideos() {
-        return AppUtils.getViAdWatchCounterFromRemote(this) + 1;
+        return AdRules.requiredVideos(AppUtils.getViAdWatchCounterFromRemote(this));
     }
 
     private boolean isActivityGone() {
@@ -297,7 +298,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
     private void onRewardedVideoUnavailable() {
         if (isActivityGone()) return;
         rewardedErrorCounter++;
-        if (rewardedErrorCounter >= 2) {
+        if (AdRules.unlockWhenNoVideo(rewardedErrorCounter)) {
             rewardUser();
         } else {
             AppUtils.showAlertDialog(this, getResources().getString(R.string.poor_internet), getResources().getString(R.string.unableToLoadVideo));
@@ -321,7 +322,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
             @Override
             public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
                 AppUtils.showLog(TAG, "Rewarded: failed to show " + adError.getMessage());
-                AppSingleton.getInstance().markFullScreenAdShown();
+                AppSingleton.getInstance().markFullScreenAdFailed();
                 onRewardedVideoUnavailable();
             }
         });
@@ -336,14 +337,12 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
     private void onRewardedVideoClosed() {
         if (isActivityGone()) return;
         rewardedErrorCounter = 0;
-        if (!earnedRewardInThisShow) {
-            loadRewardedVideoAd();
-            showRewardVideoIncompleteAlertDialog(this, true, rewardShareViewId);
-        } else if (rewardedCounter >= requiredRewardedVideos()) {
+        AdRules.AfterVideo next = AdRules.afterVideoClosed(earnedRewardInThisShow, rewardedCounter, requiredRewardedVideos());
+        if (next == AdRules.AfterVideo.UNLOCK) {
             rewardUser();
         } else {
             loadRewardedVideoAd();
-            showRewardVideoIncompleteAlertDialog(this, false, rewardShareViewId);
+            showRewardVideoIncompleteAlertDialog(this, next == AdRules.AfterVideo.WATCH_AGAIN_NOT_FINISHED, rewardShareViewId);
         }
     }
 
@@ -594,7 +593,7 @@ public class SendActivity extends AppCompatActivity implements OnListItemClicked
         }
         if (selectedViewId != 0) rewardShareViewId = selectedViewId;
 
-        int left = Math.max(1, requiredRewardedVideos() - rewardedCounter);
+        int left = AdRules.videosLeft(requiredRewardedVideos(), rewardedCounter);
         String coinStr = getResources().getString(left > 1 ? R.string.coins : R.string.coin);
         String title = getResources().getString(R.string.earn) + " " + left + " " + coinStr;
         String message = getResources().getString(R.string.to_unlock_the) + " " + left + " " + coinStr + ".";

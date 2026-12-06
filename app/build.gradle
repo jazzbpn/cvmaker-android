@@ -29,7 +29,7 @@ android {
         minSdkVersion 24
         targetSdkVersion 36
         versionName "18.1.36"
-        versionCode 9101004 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
+        versionCode 9101005 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
 //        resConfigs "bn", "de", "es", "fr", "hi","in", "it", "ja", "ko", "mr","ms", "pt", "ro", "ru", "ta","te","th","tr","tw","vi","zh"
@@ -128,6 +128,7 @@ repositories {
 
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 

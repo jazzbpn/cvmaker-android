@@ -57,6 +57,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.mobotechnology.cvmaker.BuildConfig;
 import com.mobotechnology.cvmaker.R;
+import com.mobotechnology.cvmaker.app_utils.AdRules;
 import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.app_utils.SkuUtils;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
@@ -253,33 +254,32 @@ public class AppSingleton extends Application implements
      * candidate and the only gate is time: at most one full-screen ad (interstitial, rewarded or
      * app-open) per INTERSTITIAL_GAP_MS, and app-open ads at most once per APP_OPEN_GAP_MS.
      */
-    private static final long INTERSTITIAL_GAP_MS = 90_000;
-    private static final long APP_OPEN_GAP_MS = 10 * 60_000;
-    private static final int INTERSTITIAL_MAX_RETRIES = 5;
-    private long lastFullScreenAdAt = 0;
-    private boolean isFullScreenAdShowing = false;
+    private final AdRules.Pacer fullScreenPacer = new AdRules.Pacer();
     private boolean isLoadingInterstitial = false;
     private int interstitialRetries = 0;
     private final Handler adsHandler = new Handler(Looper.getMainLooper());
 
     /** Called right before any full-screen ad is shown, so no other full-screen ad opens on top of it. */
     public void markFullScreenAdStarted() {
-        isFullScreenAdShowing = true;
+        fullScreenPacer.started();
     }
 
-    /** Called when any full-screen ad (interstitial, rewarded, app-open) closes or fails to show. */
+    /** Called when any full-screen ad (interstitial, rewarded, app-open) closes. */
     public void markFullScreenAdShown() {
-        isFullScreenAdShowing = false;
-        lastFullScreenAdAt = SystemClock.elapsedRealtime();
+        fullScreenPacer.closed(SystemClock.elapsedRealtime());
+    }
+
+    /** Called when a full-screen ad fails to show: frees the slot without starting the gap. */
+    public void markFullScreenAdFailed() {
+        fullScreenPacer.failed();
     }
 
     private boolean isFullScreenAdDue(long gapMs) {
-        return !isFullScreenAdShowing
-                && (lastFullScreenAdAt == 0 || SystemClock.elapsedRealtime() - lastFullScreenAdAt >= gapMs);
+        return fullScreenPacer.isDue(gapMs, SystemClock.elapsedRealtime());
     }
 
     private boolean isAdFreeUser() {
-        return !BuildConfig.PLAYSTORE_MODE || SkuUtils.checkIfAlreadySubscribed(this);
+        return AdRules.isAdFree(BuildConfig.PLAYSTORE_MODE, SkuUtils.checkIfAlreadySubscribed(this));
     }
 
     private void loadInterstitialAd() {
@@ -302,8 +302,8 @@ public class AppSingleton extends Application implements
                         Log.i(TAG, "Interstitial failed: " + loadAdError);
                         // Retry with backoff (30 s, 60 s, 2 min, 4 min, 8 min) instead of giving up
                         // for the rest of the process.
-                        if (interstitialRetries < INTERSTITIAL_MAX_RETRIES) {
-                            long delay = 30_000L << interstitialRetries;
+                        long delay = AdRules.retryDelayMs(interstitialRetries);
+                        if (delay > 0) {
                             interstitialRetries++;
                             adsHandler.postDelayed(AppSingleton.this::loadInterstitialAd, delay);
                         }
@@ -323,7 +323,7 @@ public class AppSingleton extends Application implements
             @Override
             public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
                 Log.e(TAG, "Interstitial failed to show: " + adError.getMessage());
-                isFullScreenAdShowing = false;
+                markFullScreenAdFailed();
                 loadInterstitialAd();
             }
         });
@@ -359,7 +359,7 @@ public class AppSingleton extends Application implements
         try {
             // remote kill switch (Firebase SHOW_ADS); stays off until the settings have been read once
             boolean isShowAds = Boolean.parseBoolean(AppUtils.getDataFromPreferences(AppSingleton.this, AppConstants.IS_SHOW_ADS));
-            if (!isShowAds || !isFullScreenAdDue(INTERSTITIAL_GAP_MS)) return;
+            if (!isShowAds || !isFullScreenAdDue(AdRules.INTERSTITIAL_GAP_MS)) return;
 
             InterstitialAd ad = mInterstitialAd;
             if (ad == null) {
@@ -369,10 +369,10 @@ public class AppSingleton extends Application implements
             }
             mInterstitialAd = null; // an interstitial can only be shown once
             interstitialAdsCallback(ad); // callback must be set before show()
-            isFullScreenAdShowing = true;
+            markFullScreenAdStarted();
             ad.show(activity);
         } catch (Exception ex) {
-            isFullScreenAdShowing = false;
+            markFullScreenAdFailed();
             ex.printStackTrace();
         }
     }
@@ -782,7 +782,7 @@ public class AppSingleton extends Application implements
         private void showAdIfAvailable(@NonNull final Activity activity) {
             Log.i(TAG, "showAdIfAvailable");
             // at most one app-open ad per APP_OPEN_GAP_MS, and never right after another full-screen ad
-            if (isFullScreenAdDue(APP_OPEN_GAP_MS))
+            if (isFullScreenAdDue(AdRules.APP_OPEN_GAP_MS))
                 showAdIfAvailable(
                         activity,
                         new OnShowAdCompleteListener() {
@@ -841,7 +841,7 @@ public class AppSingleton extends Application implements
                             Log.i(LOG_TAG, appOpenAd +" appOpenAd "+ adError.getMessage());
                             appOpenAd = null;
                             isShowingAd = false;
-                            isFullScreenAdShowing = false;
+                            markFullScreenAdFailed();
 
                             onShowAdCompleteListener.onShowAdComplete();
                             loadAppOpenAd(activity);
@@ -855,7 +855,7 @@ public class AppSingleton extends Application implements
                         }
                     });
             isShowingAd = true;
-            isFullScreenAdShowing = true;
+            markFullScreenAdStarted();
             appOpenAd.show(activity);
         }
     }
