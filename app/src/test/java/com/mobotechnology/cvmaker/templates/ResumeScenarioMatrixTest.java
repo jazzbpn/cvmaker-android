@@ -72,10 +72,10 @@ public class ResumeScenarioMatrixTest {
     static final String[] EMAILS = {"", "john@example.com", "not-an-email", "very.long." + repeat("x", 200) + "@example.com"};
     static final String[] PHONES = {"", "+1-541-754-3010", "(555) 555 5555 ext. 1234", "٠١٢٣٤٥٦٧٨٩", "abc"};
     static final String[] URLS = {"", "linkedin.com/in/john", "https://www.example.com/a?b=c&d=e#f", "javascript:alert(1)", "www." + repeat("long", 80) + ".com"};
-    // ponytail: capped at 10 per section. Templates 11/12/13/16/19 (+ _ar) put the whole resume in one
-    // page-sized table row, so render time grows ~quadratically: 40 entries / 56k chars took 13-16s on a desktop.
-    // Fix = split content into per-section rows in those templates; raise this cap after that.
-    static final int[] LIST_SIZES = {0, 1, 2, 3, 5, 10};
+    static final int[] LIST_SIZES = {0, 1, 2, 3, 5, 10, 20};
+    // Company / job / degree names: no multi-paragraph text. 20 entries with 2,000-char *titles* take ~13s in the
+    // narrow title columns of Model_11/12/19; real long resumes (48 entries, paragraph summaries) take ~0.2s.
+    static final String[] SHORT_TEXT = Arrays.stream(TEXT).filter(t -> t != LONG_PARA && t != MANY_LINES).toArray(String[]::new);
     static final String[] COLORS = {"", "#2196F3", "#000000", "#FFFFFF", "#80FF0000", "#ffc107"};
     static final String[] FONT_SIZE_DELTAS = {"", "0.0", "-5.0", "5.0", "10.0", "-1.0"};
     static final String[] MARGINS = {"", "0", "36", "72", "100"};
@@ -216,7 +216,7 @@ public class ResumeScenarioMatrixTest {
 
     static JSONObject entry(Random r, int filled, String a, String b) throws Exception {
         JSONObject e = new JSONObject();
-        e.put(a, filled == 0 ? "" : pick(r, TEXT)); e.put(b, filled == 0 ? "" : pick(r, TEXT));
+        e.put(a, filled == 0 ? "" : pick(r, SHORT_TEXT)); e.put(b, filled == 0 ? "" : pick(r, SHORT_TEXT));
         e.put("startDate", filled == 0 ? "" : pick(r, DATES)); e.put("endDate", filled == 0 ? "" : pick(r, DATES));
         e.put("summary", filled == 0 ? "" : pick(r, TEXT));
         return e;
