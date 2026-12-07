@@ -32,6 +32,7 @@ android {
         versionCode 9101005 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
 //        resConfigs "bn", "de", "es", "fr", "hi","in", "it", "ja", "ko", "mr","ms", "pt", "ro", "ru", "ta","te","th","tr","tw","vi","zh"
     }
 
@@ -126,7 +127,10 @@ android {
         }
     }
     // iText loads fonts as classpath resources ("assets/fonts/..."), like inside the APK
-    sourceSets { test { resources { srcDir 'src/main'; include 'assets/**' } } }
+    sourceSets {
+        test { resources { srcDir 'src/main'; include 'assets/**' }; java.srcDir 'src/sharedTest/java' }
+        androidTest { java.srcDir 'src/sharedTest/java' }
+    }
 
 }
 
@@ -144,6 +148,8 @@ repositories {
 dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.16'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
@@ -197,7 +203,7 @@ dependencies {
     implementation "androidx.multidex:multidex:2.0.1"
 
     /** PDF Dependencies */
-    implementation files('libs/itextpdf-5.5.6.jar')
+    implementation 'com.itextpdf:itextpdf:5.5.13.4'
 //    implementation 'com.itextpdf:itextpdf:5.5.6' // todo @READ imported as jar for this plugin
     // todo @READ when update the plugi, issue shows at 23th template
 

@@ -25,12 +25,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import static com.mobotechnology.cvmaker.templates.ResumeScenarioMatrixTest.TEXT;
-import static com.mobotechnology.cvmaker.templates.ResumeScenarioMatrixTest.applyPrefs;
-import static com.mobotechnology.cvmaker.templates.ResumeScenarioMatrixTest.pick;
-import static com.mobotechnology.cvmaker.templates.ResumeScenarioMatrixTest.renderProblem;
-import static com.mobotechnology.cvmaker.templates.ResumeScenarioMatrixTest.repeat;
-import static com.mobotechnology.cvmaker.templates.ResumeScenarioMatrixTest.userJson;
+import static com.mobotechnology.cvmaker.templates.Scenarios.TEXT;
+import static com.mobotechnology.cvmaker.templates.Scenarios.applyPrefs;
+import static com.mobotechnology.cvmaker.templates.Scenarios.pick;
+import static com.mobotechnology.cvmaker.templates.Scenarios.renderProblem;
+import static com.mobotechnology.cvmaker.templates.Scenarios.repeat;
+import static com.mobotechnology.cvmaker.templates.Scenarios.userJson;
 import static org.junit.Assert.assertTrue;
 
 /** The standalone cover letter (LetterGeneratorService -> MyLetter) across 500 user/settings scenarios. */
@@ -55,7 +55,7 @@ public class LetterScenarioTest {
             AppUtils.saveDataInPreferences(ctx, AppConstants.SELECTED_LANGUAGE, rtl ? "ar" : "");
             String header = pick(r, TEXT), footer = pick(r, TEXT);
             String body = r.nextInt(3) == 0 ? REAL_LETTER : pick(r, TEXT);
-            String color = pick(r, ResumeScenarioMatrixTest.COLORS);
+            String color = pick(r, Scenarios.COLORS);
             String problem = renderProblem(new File(ctx.getFilesDir(), "letter.pdf"),
                     fos -> new MyLetter(ctx, fos, header, body, footer, color));
             if (problem != null && !problem.startsWith("slow "))

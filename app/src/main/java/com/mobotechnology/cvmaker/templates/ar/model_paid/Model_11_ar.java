@@ -392,10 +392,10 @@ public class Model_11_ar {
         /** ADD IMAGE USING URI*/
         String profileUri = userDetailsModel.getAboutModel().getUserProfilePicUri();
         if (!profileUri.isEmpty()) {
-            return CvUtils.getImageFromUri(context, profileUri, 500, 500, 250);
+            return fitPhoto(CvUtils.getImageFromUri(context, profileUri, 500, 500, 250));
         } else {
             /** IF EMPTY URI*/
-            return CvUtils.getDefaultImageIfEmptyUri(context, 500, 500, 250);
+            return fitPhoto(CvUtils.getDefaultImageIfEmptyUri(context, 500, 500, 250));
         }
 
     }
@@ -859,4 +859,10 @@ public class Model_11_ar {
         font_size_profession = Math.max(FontConstants.MIN_FONT_SIZE, font_size_profession);
     }
 
+
+    /** The photo sits in a fixed-height header cell; iText drops an image that does not fit, so size it to the cell. */
+    private static Image fitPhoto(Image image) {
+        image.scaleToFit(115, 115);
+        return image;
+    }
 }

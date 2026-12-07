@@ -528,8 +528,15 @@ public class FileUtils {
         }
         try {
             byte[] encodeByte = Base64.decode(encodedString, Base64.DEFAULT); // TODO OUT OF MEMORY ERROR :may cause save encodedString to too lengthy
-            Bitmap bitmap = BitmapFactory.decodeByteArray(encodeByte, 0, encodeByte.length);
-            return bitmap;
+            // Photos picked in the app are 500px, but synced/old data can be a full camera photo, which hung
+            // resume generation on a real phone: decode at most ~1000px (every use draws it at 500px or less).
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(encodeByte, 0, encodeByte.length, o);
+            o.inSampleSize = 1;
+            while (Math.max(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= 1000) o.inSampleSize *= 2;
+            o.inJustDecodeBounds = false;
+            return BitmapFactory.decodeByteArray(encodeByte, 0, encodeByte.length, o);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
