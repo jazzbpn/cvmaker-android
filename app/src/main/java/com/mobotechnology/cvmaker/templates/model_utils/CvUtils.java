@@ -89,12 +89,11 @@ public class CvUtils {
 //        InputStream is = context.getContentResolver().openInputStream(Uri.parse(profileUri));
 //        Bitmap bitmap = BitmapFactory.decodeStream(is);
         profileUri = AppUtils.getDataFromPreferences(context, AppConstants.PROFILE_PIC_BITMAP);
-        Bitmap bitmap;
-        if (profileUri.isEmpty()) {
+        // Synced/legacy values ("-1", a URL, truncated base64) or OOM decode to null: use the default avatar
+        Bitmap bitmap = FileUtils.stringToBitMap(profileUri);
+        if (bitmap == null) {
             bitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.ic_default_profile);
             bitmap = tintBitmap(bitmap, Color.parseColor("#f2f2f2"));
-        } else {
-            bitmap = FileUtils.stringToBitMap(profileUri);
         }
 //        Bitmap bitmap = FileUtils.getProfileBitmapImage();
 //        bitmap = centerCrop(bitmap, 500, 500);

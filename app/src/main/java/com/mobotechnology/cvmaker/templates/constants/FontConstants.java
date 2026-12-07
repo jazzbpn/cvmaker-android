@@ -10,4 +10,7 @@ public class FontConstants {
 
     public static  float FONT_SIZE_PROFESSION = 14;
 
+    /** Settings sliders all the way left add up to 0 or negative sizes, which iText rejects (blank PDF). */
+    public static final float MIN_FONT_SIZE = 6;
+
 }

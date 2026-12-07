@@ -114,6 +114,19 @@ android {
     }
     dynamicFeatures = []
 
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                maxHeapSize = '2g'
+                systemProperty 'scenarios', System.getProperty('scenarios', '90')
+                systemProperty 'only', System.getProperty('only', '-1')
+            }
+        }
+    }
+    // iText loads fonts as classpath resources ("assets/fonts/..."), like inside the APK
+    sourceSets { test { resources { srcDir 'src/main'; include 'assets/**' } } }
+
 }
 
 /**Facebook*/
@@ -129,6 +142,7 @@ repositories {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 

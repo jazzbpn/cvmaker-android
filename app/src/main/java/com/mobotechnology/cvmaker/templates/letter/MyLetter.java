@@ -146,6 +146,7 @@ public class MyLetter {
 
         }
 
+        font_size_description = Math.max(FontConstants.MIN_FONT_SIZE, font_size_description);
     }
 
 

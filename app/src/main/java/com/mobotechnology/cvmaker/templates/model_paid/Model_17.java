@@ -719,6 +719,11 @@ public class Model_17 {
 
         }
 
+        font_size_name = Math.max(FontConstants.MIN_FONT_SIZE, font_size_name);
+        font_size_description = Math.max(FontConstants.MIN_FONT_SIZE, font_size_description);
+        font_size_title = Math.max(FontConstants.MIN_FONT_SIZE, font_size_title);
+        font_size_sub_title = Math.max(FontConstants.MIN_FONT_SIZE, font_size_sub_title);
+        font_size_profession = Math.max(FontConstants.MIN_FONT_SIZE, font_size_profession);
     }
 
 }

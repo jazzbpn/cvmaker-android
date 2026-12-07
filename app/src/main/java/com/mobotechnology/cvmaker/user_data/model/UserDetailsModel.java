@@ -97,7 +97,7 @@ public class UserDetailsModel implements Serializable {
             }
 
             if (aboutModel.getLastName().isEmpty()) {
-                aboutModel.setName(context.getResources().getString(R.string.yourLastName));
+                aboutModel.setLastName(context.getResources().getString(R.string.yourLastName));
             }
 
             if (aboutModel.getPhone().isEmpty()) {
