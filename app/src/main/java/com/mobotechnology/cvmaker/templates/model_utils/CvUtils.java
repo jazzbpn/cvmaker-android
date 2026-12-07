@@ -179,7 +179,7 @@ public class CvUtils {
          * https://www.google.com/get/noto/
          */
 
-        FontSelector selector = getSelector(defFont);
+        FontSelector selector = getSelector(defFont, value);
         Phrase ph = selector.process(value);
         ph.setMultipliedLeading(1.5f);
         return ph;
@@ -192,41 +192,44 @@ public class CvUtils {
          * https://www.google.com/get/noto/
          */
 
-        FontSelector selector = getSelector(defFont);
+        FontSelector selector = getSelector(defFont, value);
         Phrase ph = selector.process(value);
         ph.setMultipliedLeading(1.3f);
         return ph;
 
     }
 
-    static FontSelector getSelector(Font defFont) {
+    /** Fonts the app ships; used when the chosen font lacks a character (e.g. a Korean name with an English app language). */
+    static final String[] FALLBACK_FONTS = {"/assets/fonts/NotoSans.ttf", "/assets/fonts/lang/arabic.ttf",
+            "/assets/fonts/lang/thai.ttf", "/assets/fonts/lang/korean.ttf", "/assets/fonts/lang/japanese.ttf",
+            "/assets/fonts/lang/hindi.ttf", "/assets/fonts/lang/bengali.ttf", "/assets/fonts/lang/tamil.ttf",
+            "/assets/fonts/lang/telugu.ttf"};
+
+    static FontSelector getSelector(Font defFont, String value) {
         FontSelector selector = new FontSelector();
         selector.addFont(defFont);
 
-        /**
-         * CJK file size is 17 MB so future by downloading
-         * */
-//        selector.addFont(FontFactory.getFont("/assets/lang/cjk.otf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-
-//        selector.addFont(FontFactory.getFont("/assets/lang/Devanagari.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-        selector.addFont(FontFactory.getFont("/assets/lang/Russian.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-//        selector.addFont(FontFactory.getFont("/assets/lang/Tamil.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-//        selector.addFont(FontFactory.getFont("/assets/lang/Bengali.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-//        selector.addFont(FontFactory.getFont("/assets/lang/NotoSerifThai-Regular.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
+        // Without this, FontSelector silently drops characters the chosen font lacks: a blank name in the PDF.
+        // Fallbacks are only loaded when needed (BaseFont caches them; the Korean/Japanese files are ~2 MB).
+        if (!isCoveredBy(defFont, value)) {
+            for (String fallback : FALLBACK_FONTS) {
+                selector.addFont(FontFactory.getFont(fallback, BaseFont.IDENTITY_H, BaseFont.EMBEDDED,
+                        defFont.getSize(), defFont.getStyle(), defFont.getColor()));
+            }
+        }
 
         /** Listing fonts implementation ||  We can make this font color dynamic acc to needs */
         Font symbolFont2 = new Font(Font.FontFamily.ZAPFDINGBATS, defFont.getSize(), defFont.getStyle());
         selector.addFont(symbolFont2);
 
-
-        /**
-         *  ARABIC and URDU characters are not rendering correctly.
-         *  */
-//        selector.addFont(FontFactory.getFont("/assets/lang/Arabic.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-//        selector.addFont(FontFactory.getFont("/assets/lang/Urdu.ttf", BaseFont.IDENTITY_H, defFont.getSize(), defFont.getStyle(), defFont.getColor()));
-
         return selector;
+    }
 
+    static boolean isCoveredBy(Font font, String value) {
+        BaseFont baseFont = font.getBaseFont();
+        if (baseFont == null || value == null) return true;
+        return value.codePoints().allMatch(cp -> Character.isWhitespace(cp) || Character.isISOControl(cp)
+                || Character.getType(cp) == Character.FORMAT || baseFont.charExists(cp));
     }
 
     public static String getCreatedAt(Context context, UserDetailsModel userDetailsModel) {

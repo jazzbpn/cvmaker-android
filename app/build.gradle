@@ -121,6 +121,7 @@ android {
                 maxHeapSize = '2g'
                 systemProperty 'scenarios', System.getProperty('scenarios', '90')
                 systemProperty 'only', System.getProperty('only', '-1')
+                systemProperty 'langPdfDir', System.getProperty('langPdfDir', '')
             }
         }
     }

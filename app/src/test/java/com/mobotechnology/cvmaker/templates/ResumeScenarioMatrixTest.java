@@ -62,7 +62,7 @@ public class ResumeScenarioMatrixTest {
     static final String LONG_WORD = repeat("A", 3000);
     static final String LONG_PARA = repeat("Led a team of 12 engineers to ship a payments platform used by 3M customers. ", 30);
     static final String MANY_LINES = repeat("• Improved conversion by 25% through A/B testing\n", 40);
-    static final String[] TEXT = {
+    public static final String[] TEXT = {
             "", "   ", "John", "Mary-Jane O'Neil", "José Ñúñez Müller-Ståhl", "Иван Петров", "محمد علي",
             "王小明", "김민준", "राहुल शर्मा", "สมชาย ใจดี", "Ngọc Trần", "Emoji 😀👩‍💻🚀",
             "<b>Tom & Jerry</b> \"quoted\" \\ %s %d {0} ${x}", "line1\nline2\r\n\n• bullet\n- dash\ttab",
@@ -76,8 +76,8 @@ public class ResumeScenarioMatrixTest {
     // Company / job / degree names: no multi-paragraph text. 20 entries with 2,000-char *titles* take ~13s in the
     // narrow title columns of Model_11/12/19; real long resumes (48 entries, paragraph summaries) take ~0.2s.
     static final String[] SHORT_TEXT = Arrays.stream(TEXT).filter(t -> t != LONG_PARA && t != MANY_LINES).toArray(String[]::new);
-    static final String[] COLORS = {"", "#2196F3", "#000000", "#FFFFFF", "#80FF0000", "#ffc107"};
-    static final String[] FONT_SIZE_DELTAS = {"", "0.0", "-5.0", "5.0", "10.0", "-1.0"};
+    public static final String[] COLORS = {"", "#2196F3", "#000000", "#FFFFFF", "#80FF0000", "#ffc107"};
+    static final String[] FONT_SIZE_DELTAS = {"", "0.0", "-5.0", "-6.0", "5.0", "6.0", "-1.0"}; // sliders: all -5..+5, each -6..+6
     static final String[] MARGINS = {"", "0", "36", "72", "100"};
     static final String[] FONTS; // what the app saves: "/assets/fonts/X.ttf"
 
@@ -123,36 +123,12 @@ public class ResumeScenarioMatrixTest {
             UserDetailsModel model = UserJsonObject.getUserDetailDetainModelJson(json);
 
             File out = new File(ctx.getFilesDir(), "s" + i + ".pdf");
-            ByteArrayOutputStream err = new ByteArrayOutputStream();
-            PrintStream realErr = System.err;
-            System.setErr(new PrintStream(err, true, "UTF-8"));
-            String problem = null;
-            Throwable[] thrown = new Throwable[1];
-            Thread render = new Thread(() -> {
-                try (FileOutputStream fos = new FileOutputStream(out)) {
-                    cls.getConstructor(UserDetailsModel.class, FileOutputStream.class, Context.class, String.class)
-                            .newInstance(model, fos, ctx, color);
-                } catch (Throwable t) {
-                    thrown[0] = t.getCause() != null ? t.getCause() : t;
-                }
-            });
-            long start = System.currentTimeMillis();
-            render.start();
-            render.join(TIMEOUT_MS);
-            if (render.isAlive()) {
-                stop(render); // iText layout ignores interrupts
-                problem = "hung > " + TIMEOUT_MS / 1000 + "s (never finishes)";
-            } else if (thrown[0] != null) {
-                problem = "threw " + thrown[0];
+            String problem = renderProblem(out, fos -> cls.getConstructor(UserDetailsModel.class, FileOutputStream.class,
+                    Context.class, String.class).newInstance(model, fos, ctx, color));
+            if (problem != null && problem.startsWith("slow ")) {
+                System.out.println(template + " #" + i + " " + problem + " " + shape(json));
+                problem = null;
             }
-            System.setErr(realErr);
-            long ms = System.currentTimeMillis() - start;
-            if (ms > 5000 && problem == null) System.out.println(template + " #" + i + " slow: " + ms + "ms " + shape(json));
-            String stderr = err.toString("UTF-8");
-            String logged = firstStackLine(stderr);
-            if (problem == null) problem = logged;
-            else if (logged != null) problem += " | first error: " + logged;
-            if (problem == null) problem = unreadable(out);
             if (problem != null) failures.add("#" + i + " [" + desc + ", color=" + color + ", " + shape(json) + "] " + problem);
             out.delete();
         }
@@ -160,8 +136,46 @@ public class ResumeScenarioMatrixTest {
                 failures.isEmpty());
     }
 
+    public interface Render { void into(FileOutputStream fos) throws Exception; }
+
+    /**
+     * Runs one render with a time limit and checks the result. Templates swallow their own errors (log + toast +
+     * Crashlytics), so stderr is captured too. Returns null if fine, "slow Nms" if fine but slow, else the problem.
+     */
+    public static String renderProblem(File out, Render render) throws Exception {
+        ByteArrayOutputStream err = new ByteArrayOutputStream();
+        PrintStream realErr = System.err;
+        System.setErr(new PrintStream(err, true, "UTF-8"));
+        String problem = null;
+        Throwable[] thrown = new Throwable[1];
+        Thread thread = new Thread(() -> {
+            try (FileOutputStream fos = new FileOutputStream(out)) {
+                render.into(fos);
+            } catch (Throwable t) {
+                thrown[0] = t.getCause() != null ? t.getCause() : t;
+            }
+        });
+        long start = System.currentTimeMillis();
+        thread.start();
+        thread.join(TIMEOUT_MS);
+        if (thread.isAlive()) {
+            stop(thread); // iText layout ignores interrupts
+            problem = "hung > " + TIMEOUT_MS / 1000 + "s (never finishes)";
+        } else if (thrown[0] != null) {
+            problem = "threw " + thrown[0];
+        }
+        System.setErr(realErr);
+        long ms = System.currentTimeMillis() - start;
+        String logged = firstStackLine(err.toString("UTF-8"));
+        if (problem == null) problem = logged;
+        else if (logged != null) problem += " | first error: " + logged;
+        if (problem == null) problem = unreadable(out);
+        out.delete();
+        return problem == null && ms > 5000 ? "slow " + ms + "ms" : problem;
+    }
+
     /** Settings a user can change, randomised per scenario. Returns a short description. */
-    static String applyPrefs(Context ctx, Random r, int i) {
+    public static String applyPrefs(Context ctx, Random r, int i) {
         ctx.getSharedPreferences("APP_PREFS", Context.MODE_PRIVATE).edit().clear().commit();
         String font = pick(r, FONTS), size = pick(r, FONT_SIZE_DELTAS), margin = pick(r, MARGINS);
         boolean signature = r.nextInt(3) == 0;
@@ -175,12 +189,19 @@ public class ResumeScenarioMatrixTest {
         AppUtils.saveDataInPreferences(ctx, SettingConstants.SEEK_BAR_PAGE_MARGIN, margin);
         AppUtils.saveDataInPreferences(ctx, AppConstants.SIGNATURE_RESUME_ENABLED, String.valueOf(signature));
         AppUtils.saveDataInPreferences(ctx, AppConstants.PROFILE_PIC_BITMAP, pic);
-        return "font=" + font + " size=" + size + " margin=" + margin + " sign=" + signature
+        boolean letter = r.nextInt(4) == 0; // "include cover letter" in the resume
+        AppUtils.saveDataInPreferences(ctx, AppConstants.COVER_LETTER_SECTION_ENABLED, String.valueOf(letter));
+        AppUtils.saveDataInPreferences(ctx, AppConstants.COVER_LETTER_HEADER, pick(r, TEXT));
+        AppUtils.saveDataInPreferences(ctx, AppConstants.COVER_LETTER_BODY, pick(r, TEXT));
+        AppUtils.saveDataInPreferences(ctx, AppConstants.COVER_LETTER_FOOTER, pick(r, TEXT));
+        AppUtils.saveDataInPreferences(ctx, AppConstants.SIGNATURE_LETTER_ENABLED, String.valueOf(r.nextBoolean()));
+        AppUtils.saveDataInPreferences(ctx, SettingConstants.SEEK_BAR_PAGE_MARGIN_LETTER, pick(r, MARGINS));
+        return "letter=" + letter + " font=" + font + " size=" + size + " margin=" + margin + " sign=" + signature
                 + " pic=" + (pic.isEmpty() ? "none" : pic.length() < 30 ? "corrupt" : "ok");
     }
 
     /** The JSON the app stores in SQLite (see UserJsonObject.saveUserDetailModelToDatabaseMakingJsonObject). */
-    static String userJson(Random r, int i) throws Exception {
+    public static String userJson(Random r, int i) throws Exception {
         JSONObject j = new JSONObject();
         j.put("template_name", "template_1");
         if (i == 0) { // brand-new user: everything empty, one empty row per section
@@ -270,11 +291,11 @@ public class ResumeScenarioMatrixTest {
         }
     }
 
-    static String pick(Random r, String[] a) {
+    public static String pick(Random r, String[] a) {
         return a[r.nextInt(a.length)];
     }
 
-    static String repeat(String s, int n) {
+    public static String repeat(String s, int n) {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < n; i++) b.append(s);
         return b.toString();

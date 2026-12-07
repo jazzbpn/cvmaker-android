@@ -160,24 +160,24 @@ public class UserJsonObject {
             JSONObject jsonObject = new JSONObject(userDetailJsonString);
 
             /** Template Name */
-            String template_name = jsonObject.get("template_name").toString();
+            String template_name = jsonObject.optString("template_name");
 
             /** About Model */
             if (model_name.equals(AppConstants.ABOUT_MODEL)) {
                 AboutModel aboutModel = new AboutModel();
-                aboutModel.setName(jsonObject.get("name").toString());
-                aboutModel.setLastName(jsonObject.get("lastName").toString());
-                aboutModel.setProfession(jsonObject.get("profession").toString());
-                aboutModel.setPhone(jsonObject.get("phone").toString());
-                aboutModel.setEmail(jsonObject.get("email").toString());
-                aboutModel.setCountry(jsonObject.get("country").toString());
-                aboutModel.setCity(jsonObject.get("city").toString());
-                aboutModel.setStreetAddress(jsonObject.get("streetAddress").toString());
-                aboutModel.setDay(jsonObject.get("day").toString());
-                aboutModel.setMonth(jsonObject.get("month").toString());
-                aboutModel.setYear(jsonObject.get("year").toString());
-                aboutModel.setAboutYourself(jsonObject.get("aboutYourself").toString());
-                aboutModel.setUserProfilePicUri(jsonObject.get("userProfilePicUri").toString());
+                aboutModel.setName(jsonObject.optString("name"));
+                aboutModel.setLastName(jsonObject.optString("lastName"));
+                aboutModel.setProfession(jsonObject.optString("profession"));
+                aboutModel.setPhone(jsonObject.optString("phone"));
+                aboutModel.setEmail(jsonObject.optString("email"));
+                aboutModel.setCountry(jsonObject.optString("country"));
+                aboutModel.setCity(jsonObject.optString("city"));
+                aboutModel.setStreetAddress(jsonObject.optString("streetAddress"));
+                aboutModel.setDay(jsonObject.optString("day"));
+                aboutModel.setMonth(jsonObject.optString("month"));
+                aboutModel.setYear(jsonObject.optString("year"));
+                aboutModel.setAboutYourself(jsonObject.optString("aboutYourself"));
+                aboutModel.setUserProfilePicUri(jsonObject.optString("userProfilePicUri"));
                 userDetailsModel.setAboutModel(aboutModel);
 
             }
@@ -186,16 +186,16 @@ public class UserJsonObject {
             /** Other Model */
             if (model_name.equals(AppConstants.ADDITIONAL_INFO_MODEL)) {
                 OtherModel otherModel = new OtherModel();
-                otherModel.setSkills(jsonObject.get("skills").toString());
-                otherModel.setLanguage(jsonObject.get("language").toString());
-                otherModel.setReferences(jsonObject.get("certification").toString());
-                otherModel.setInterest(jsonObject.get("interest").toString());
-                otherModel.setOther(jsonObject.get("other").toString());
-                otherModel.setLinkedInProfile(jsonObject.get("linkedInProfile").toString());
-                otherModel.setFacebookProfile(jsonObject.get("facebookProfile").toString());
-                otherModel.setTwitterProfile(jsonObject.get("twitterProfile").toString());
-                otherModel.setAwards(jsonObject.get("awards").toString());
-                otherModel.setPersonalWebsite(jsonObject.get("personalWebsite").toString());
+                otherModel.setSkills(jsonObject.optString("skills"));
+                otherModel.setLanguage(jsonObject.optString("language"));
+                otherModel.setReferences(jsonObject.optString("certification"));
+                otherModel.setInterest(jsonObject.optString("interest"));
+                otherModel.setOther(jsonObject.optString("other"));
+                otherModel.setLinkedInProfile(jsonObject.optString("linkedInProfile"));
+                otherModel.setFacebookProfile(jsonObject.optString("facebookProfile"));
+                otherModel.setTwitterProfile(jsonObject.optString("twitterProfile"));
+                otherModel.setAwards(jsonObject.optString("awards"));
+                otherModel.setPersonalWebsite(jsonObject.optString("personalWebsite"));
                 userDetailsModel.setOtherModel(otherModel);
             }
 
@@ -210,11 +210,11 @@ public class UserJsonObject {
                         JSONObject educationJsonObject = educationJsonArray.getJSONObject(i);
                         if (educationJsonObject.length() != 0) {
                             EducationModel educationModel = new EducationModel(
-                                    educationJsonObject.get("collegeName").toString(),
-                                    educationJsonObject.get("degreeName").toString()
-                                    , educationJsonObject.get("startDate").toString(),
-                                    educationJsonObject.get("endDate").toString(),
-                                    educationJsonObject.get("summary").toString());
+                                    educationJsonObject.optString("collegeName"),
+                                    educationJsonObject.optString("degreeName")
+                                    , educationJsonObject.optString("startDate"),
+                                    educationJsonObject.optString("endDate"),
+                                    educationJsonObject.optString("summary"));
                             educationModelArrayList.add(educationModel);
                         }
                     }
@@ -233,11 +233,11 @@ public class UserJsonObject {
                         JSONObject experienceJsonObject = experienceJsonArray.getJSONObject(i);
                         if (experienceJsonObject.length() != 0) {
                             WorkExperienceModel workExperienceModel = new WorkExperienceModel(
-                                    experienceJsonObject.get("companyName").toString(),
-                                    experienceJsonObject.get("jobTitle").toString(),
-                                    experienceJsonObject.get("startDate").toString(),
-                                    experienceJsonObject.get("endDate").toString(),
-                                    experienceJsonObject.get("summary").toString());
+                                    experienceJsonObject.optString("companyName"),
+                                    experienceJsonObject.optString("jobTitle"),
+                                    experienceJsonObject.optString("startDate"),
+                                    experienceJsonObject.optString("endDate"),
+                                    experienceJsonObject.optString("summary"));
                             experienceModelArrayList.add(workExperienceModel);
                         }
                     }
@@ -257,11 +257,11 @@ public class UserJsonObject {
                         JSONObject projectsJsonObject = projectsJsonArray.getJSONObject(i);
                         if (projectsJsonObject.length() != 0) {
                             ProjectModel projectModel = new ProjectModel(
-                                    projectsJsonObject.get("companyName").toString(),
-                                    projectsJsonObject.get("projectTitle").toString(),
-                                    projectsJsonObject.get("startDate").toString(),
-                                    projectsJsonObject.get("endDate").toString(),
-                                    projectsJsonObject.get("summary").toString());
+                                    projectsJsonObject.optString("companyName"),
+                                    projectsJsonObject.optString("projectTitle"),
+                                    projectsJsonObject.optString("startDate"),
+                                    projectsJsonObject.optString("endDate"),
+                                    projectsJsonObject.optString("summary"));
                             projectModelArrayList.add(projectModel);
                         }
                     }
@@ -289,84 +289,84 @@ public class UserJsonObject {
             JSONObject jsonObject = new JSONObject(userDetailJsonString);
 
             /** Template Name */
-            String template_name = jsonObject.get("template_name").toString();
+            String template_name = jsonObject.optString("template_name");
 
             /** About Model */
             AboutModel aboutModel = new AboutModel();
-            aboutModel.setName(jsonObject.get("name").toString());
-            aboutModel.setLastName(jsonObject.get("lastName").toString());
-            aboutModel.setProfession(jsonObject.get("profession").toString());
-            aboutModel.setPhone(jsonObject.get("phone").toString());
-            aboutModel.setEmail(jsonObject.get("email").toString());
-            aboutModel.setCountry(jsonObject.get("country").toString());
-            aboutModel.setCity(jsonObject.get("city").toString());
-            aboutModel.setStreetAddress(jsonObject.get("streetAddress").toString());
-            aboutModel.setDay(jsonObject.get("day").toString());
-            aboutModel.setMonth(jsonObject.get("month").toString());
-            aboutModel.setYear(jsonObject.get("year").toString());
-            aboutModel.setAboutYourself(jsonObject.get("aboutYourself").toString());
-            aboutModel.setUserProfilePicUri(jsonObject.get("userProfilePicUri").toString());
+            aboutModel.setName(jsonObject.optString("name"));
+            aboutModel.setLastName(jsonObject.optString("lastName"));
+            aboutModel.setProfession(jsonObject.optString("profession"));
+            aboutModel.setPhone(jsonObject.optString("phone"));
+            aboutModel.setEmail(jsonObject.optString("email"));
+            aboutModel.setCountry(jsonObject.optString("country"));
+            aboutModel.setCity(jsonObject.optString("city"));
+            aboutModel.setStreetAddress(jsonObject.optString("streetAddress"));
+            aboutModel.setDay(jsonObject.optString("day"));
+            aboutModel.setMonth(jsonObject.optString("month"));
+            aboutModel.setYear(jsonObject.optString("year"));
+            aboutModel.setAboutYourself(jsonObject.optString("aboutYourself"));
+            aboutModel.setUserProfilePicUri(jsonObject.optString("userProfilePicUri"));
 
             /** Other Model */
             OtherModel otherModel = new OtherModel();
-            otherModel.setSkills(jsonObject.get("skills").toString());
-            otherModel.setLanguage(jsonObject.get("language").toString());
-            otherModel.setReferences(jsonObject.get("certification").toString());
-            otherModel.setInterest(jsonObject.get("interest").toString());
-            otherModel.setOther(jsonObject.get("other").toString());
-            otherModel.setLinkedInProfile(jsonObject.get("linkedInProfile").toString());
-            otherModel.setFacebookProfile(jsonObject.get("facebookProfile").toString());
-            otherModel.setTwitterProfile(jsonObject.get("twitterProfile").toString());
-            otherModel.setAwards(jsonObject.get("awards").toString());
-            otherModel.setPersonalWebsite(jsonObject.get("personalWebsite").toString());
+            otherModel.setSkills(jsonObject.optString("skills"));
+            otherModel.setLanguage(jsonObject.optString("language"));
+            otherModel.setReferences(jsonObject.optString("certification"));
+            otherModel.setInterest(jsonObject.optString("interest"));
+            otherModel.setOther(jsonObject.optString("other"));
+            otherModel.setLinkedInProfile(jsonObject.optString("linkedInProfile"));
+            otherModel.setFacebookProfile(jsonObject.optString("facebookProfile"));
+            otherModel.setTwitterProfile(jsonObject.optString("twitterProfile"));
+            otherModel.setAwards(jsonObject.optString("awards"));
+            otherModel.setPersonalWebsite(jsonObject.optString("personalWebsite"));
 
             /** Education Model */
             ArrayList<EducationModel> educationModelArrayList = new ArrayList<>();
-            JSONArray educationJsonArray = jsonObject.getJSONArray("education");
+            JSONArray educationJsonArray = jsonObject.has("education") ? jsonObject.getJSONArray("education") : new JSONArray(); // missing in data from older versions
             for(int i = 0 ; i < educationJsonArray.length(); i++ ){
 
                 JSONObject educationJsonObject = educationJsonArray.getJSONObject(i);
                 if(educationJsonObject.length() != 0){
                     EducationModel educationModel = new EducationModel(
-                            educationJsonObject.get("collegeName").toString() ,
-                            educationJsonObject.get("degreeName").toString()
-                            , educationJsonObject.get("startDate").toString() ,
-                            educationJsonObject.get("endDate").toString() ,
-                            educationJsonObject.get("summary").toString());
+                            educationJsonObject.optString("collegeName") ,
+                            educationJsonObject.optString("degreeName")
+                            , educationJsonObject.optString("startDate") ,
+                            educationJsonObject.optString("endDate") ,
+                            educationJsonObject.optString("summary"));
                     educationModelArrayList.add(educationModel);
                 }
             }
 
             /** Work Experience Model */
             ArrayList<WorkExperienceModel> experienceModelArrayList = new ArrayList<>();
-            JSONArray experienceJsonArray = jsonObject.getJSONArray("work_experience");
+            JSONArray experienceJsonArray = jsonObject.has("work_experience") ? jsonObject.getJSONArray("work_experience") : new JSONArray(); // missing in data from older versions
             for(int i = 0 ; i < experienceJsonArray.length(); i++ ){
 
                 JSONObject experienceJsonObject = experienceJsonArray.getJSONObject(i);
                 if(experienceJsonObject.length() != 0) {
                     WorkExperienceModel workExperienceModel = new WorkExperienceModel(
-                            experienceJsonObject.get("companyName").toString() ,
-                            experienceJsonObject.get("jobTitle").toString(),
-                            experienceJsonObject.get("startDate").toString() ,
-                            experienceJsonObject.get("endDate").toString() ,
-                            experienceJsonObject.get("summary").toString());
+                            experienceJsonObject.optString("companyName") ,
+                            experienceJsonObject.optString("jobTitle"),
+                            experienceJsonObject.optString("startDate") ,
+                            experienceJsonObject.optString("endDate") ,
+                            experienceJsonObject.optString("summary"));
                     experienceModelArrayList.add(workExperienceModel);
                 }
             }
 
             /** Project Model */
             ArrayList<ProjectModel> projectModelArrayList = new ArrayList<>();
-            JSONArray projectsJsonArray = jsonObject.getJSONArray("projects");
+            JSONArray projectsJsonArray = jsonObject.has("projects") ? jsonObject.getJSONArray("projects") : new JSONArray(); // missing in data from older versions
             for(int i = 0 ; i < projectsJsonArray.length(); i++ ){
 
                 JSONObject projectsJsonObject = projectsJsonArray.getJSONObject(i);
                 if(projectsJsonObject.length() != 0){
                     ProjectModel projectModel = new ProjectModel(
-                            projectsJsonObject.get("companyName").toString() ,
-                            projectsJsonObject.get("projectTitle").toString(),
-                            projectsJsonObject.get("startDate").toString() ,
-                            projectsJsonObject.get("endDate").toString() ,
-                            projectsJsonObject.get("summary").toString());
+                            projectsJsonObject.optString("companyName") ,
+                            projectsJsonObject.optString("projectTitle"),
+                            projectsJsonObject.optString("startDate") ,
+                            projectsJsonObject.optString("endDate") ,
+                            projectsJsonObject.optString("summary"));
                     projectModelArrayList.add(projectModel);
                 }
             }

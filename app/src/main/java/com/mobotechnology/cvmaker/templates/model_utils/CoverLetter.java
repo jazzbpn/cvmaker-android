@@ -14,11 +14,6 @@ import com.mobotechnology.cvmaker.app_utils.AppUtils;
 import com.mobotechnology.cvmaker.app_utils.LanguageUtils;
 import com.mobotechnology.cvmaker.app_utils.SkuUtils;
 import com.mobotechnology.cvmaker.app_utils.constants.AppConstants;
-import com.mobotechnology.cvmaker.database.MySQLiteAdapter;
-import com.mobotechnology.cvmaker.module.form.about.model.AboutModel;
-import com.mobotechnology.cvmaker.module.settings.settings_fonts.utils.SettingConstants;
-import com.mobotechnology.cvmaker.singleton.UserJsonObject;
-import com.mobotechnology.cvmaker.templates.constants.FontConstants;
 
 /**
  * Created by bpn on 12/29/17.
@@ -26,7 +21,6 @@ import com.mobotechnology.cvmaker.templates.constants.FontConstants;
 
 public class CoverLetter {
 
-    private static float font_size_description = FontConstants.FONT_SIZE_DESCRIPTION;
 
     public static void taskForCoverLetter(Context context, Document doc, Font descriptionContentFont, float tableheight) throws DocumentException {
 
@@ -60,7 +54,9 @@ public class CoverLetter {
                 /** Reference
                  * https://stackoverflow.com/questions/23117200/itext-create-document-with-unequal-page-sizes
                  * **/
-                coverLetterCell.setMinimumHeight(tableheight);
+                // fill the page, but no taller than its printable area: with a page margin set, a full-height row
+                // never fits and iText throws "Infinite table loop" (caught below; the letter was already written)
+                coverLetterCell.setMinimumHeight(tableheight - doc.topMargin() - doc.bottomMargin());
 
                 coverLetterCell.addElement(header);
                 coverLetterCell.addElement(new Paragraph("\n"));
@@ -81,42 +77,6 @@ public class CoverLetter {
             ex.printStackTrace();
         }
 
-
-    }
-
-    private static String getAboutModelStringFromDatabase() {
-
-
-        AboutModel aboutModel = UserJsonObject.getUserDetailDetainModelJson(
-                MySQLiteAdapter.getUserDataFromTable(), AppConstants.ABOUT_MODEL).getAboutModel();
-        String aboutMe = aboutModel.getName() + " " + aboutModel.getLastName() + "\n" +
-                aboutModel.getStreetAddress() + ", " + aboutModel.getCity() + ", " + aboutModel.getCountry() + "\n" +
-                aboutModel.getPhone() + "\n" +
-                aboutModel.getEmail();
-
-        return aboutMe;
-
-    }
-
-    private static void settingUpFontSizeAccToPrefs(Context context) {
-
-        String fontSize = AppUtils.getDataFromPreferences(context, SettingConstants.SEEK_BAR_FONT_SIZE);
-        if (!fontSize.isEmpty()) {
-
-            double fontSizeDoubleValue = Double.parseDouble(fontSize);
-            float fontSizeFloat = (float) fontSizeDoubleValue;
-            font_size_description = font_size_description + fontSizeFloat;
-
-        }
-
-        String fontSizeDesc = AppUtils.getDataFromPreferences(context, SettingConstants.SEEK_BAR_FONT_SIZE_DESC);
-        if (!fontSizeDesc.isEmpty()) {
-
-            double fontSizeDoubleValue = Double.parseDouble(fontSizeDesc);
-            float fontSizeFloat = (float) fontSizeDoubleValue;
-            font_size_description = font_size_description + fontSizeFloat;
-
-        }
 
     }
 }
