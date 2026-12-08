@@ -399,6 +399,11 @@ public class ResumeGeneratorService extends AsyncTask<String, Integer, Boolean> 
             AppUtils.showToastFromBackgroundThread(e, context);
             AppUtils.reportFirebaseCrash(e);
             return false;
+        } catch (OutOfMemoryError e) {
+            // A very long resume on a low-memory phone: tell the user instead of crashing the app
+            AppUtils.reportFirebaseCrash(e);
+            AppUtils.showToastFromBackgroundThread(new Exception("Not enough memory to make this resume. Close other apps or shorten long sections, then try again."), context);
+            return false;
         }
 
     }

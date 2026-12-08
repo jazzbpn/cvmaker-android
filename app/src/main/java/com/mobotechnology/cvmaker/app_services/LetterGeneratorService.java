@@ -79,6 +79,11 @@ public class LetterGeneratorService extends AsyncTask<String, Integer, Boolean> 
             AppUtils.showToastFromBackgroundThread(e, context);
             AppUtils.reportFirebaseCrash(e);
             return false;
+        } catch (OutOfMemoryError e) {
+            // Low-memory phone: tell the user instead of crashing the app
+            AppUtils.reportFirebaseCrash(e);
+            AppUtils.showToastFromBackgroundThread(new Exception("Not enough memory to make this letter. Close other apps and try again."), context);
+            return false;
         }
 
     }

@@ -298,6 +298,7 @@ public class AboutActivity extends AboutBaseActivity {
 
         UCrop uCrop = UCrop.of(uri, Uri.fromFile(new File(getCacheDir(), destinationFileName)));
         uCrop = advancedConfig(uCrop);
+        uCrop = uCrop.withMaxResultSize(1000, 1000); // a full camera photo (50 MP = 200 MB decoded) crashed with OutOfMemoryError
 
         uCrop.start(this);
 
@@ -404,15 +405,11 @@ public class AboutActivity extends AboutBaseActivity {
 
         try {
 
-            Bitmap bitmap = null;
-
-            if (Build.VERSION.SDK_INT >= 23) {
-                bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), profilePicUri);
-            } else {
-
-                assert profilePicUri != null;
-                InputStream inputStream = getContentResolver().openInputStream(profilePicUri);
-                bitmap = BitmapFactory.decodeStream(inputStream);
+            // Decode at most ~1000px: the photo is used at 500px, and a full-size photo runs out of memory
+            Bitmap bitmap = FileUtils.decodeSampled(getContentResolver(), profilePicUri, 1000);
+            if (bitmap == null) {
+                Toast.makeText(this, R.string.toast_cannot_retrieve_cropped_image, Toast.LENGTH_SHORT).show();
+                return;
             }
             bitmap = cropBitmap(bitmap);
             setBitmapToProfilePic(bitmap);

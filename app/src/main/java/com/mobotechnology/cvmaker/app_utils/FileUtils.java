@@ -522,6 +522,26 @@ public class FileUtils {
      * @param encodedString
      * @return bitmap (from given string)
      */
+    /** Decodes an image no larger than about maxSide pixels on its longest side; null if it cannot be read. */
+    public static Bitmap decodeSampled(android.content.ContentResolver resolver, android.net.Uri uri, int maxSide) {
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            try (java.io.InputStream in = resolver.openInputStream(uri)) {
+                BitmapFactory.decodeStream(in, null, o);
+            }
+            o.inSampleSize = 1;
+            while (Math.max(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= maxSide) o.inSampleSize *= 2;
+            o.inJustDecodeBounds = false;
+            try (java.io.InputStream in = resolver.openInputStream(uri)) {
+                return BitmapFactory.decodeStream(in, null, o);
+            }
+        } catch (Exception | OutOfMemoryError e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     public static Bitmap stringToBitMap(String encodedString) {
         if (encodedString == null || encodedString.trim().isEmpty()) {
             return null;
