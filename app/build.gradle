@@ -28,8 +28,8 @@ android {
         applicationId "com.mobotechnology.cvmaker"
         minSdkVersion 24
         targetSdkVersion 36
-        versionName "18.1.36"
-        versionCode 9101005 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
+        versionName "18.1.37"
+        versionCode 9101006 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
