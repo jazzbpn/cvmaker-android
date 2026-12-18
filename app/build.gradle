@@ -28,8 +28,8 @@ android {
         applicationId "com.mobotechnology.cvmaker"
         minSdkVersion 24
         targetSdkVersion 36
-        versionName "18.1.39"
-        versionCode 9101008 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
+        versionName "18.1.40"
+        versionCode 9101009 /** TODO CHANGE App Version Code ONLY in different flavored apk ... */
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
@@ -181,6 +181,7 @@ dependencies {
     implementation 'com.google.ads.mediation:facebook:6.21.0.1'
     // Unity Ads as an AdMob bidder (adapter 4.16.6.0 is the newest for ads SDK 24.9.0)
     implementation 'com.google.ads.mediation:unity:4.16.6.0'
+    implementation 'com.unity3d.ads:unity-ads:4.16.6' // the adapter does not bring the Unity SDK itself
 //    implementation platform('com.google.firebase:firebase-bom:31.0.2')
 //    implementation platform('com.google.firebase:firebase-bom:33.11.0')
     implementation platform('com.google.firebase:firebase-bom:33.12.0')

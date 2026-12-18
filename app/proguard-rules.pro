@@ -135,3 +135,9 @@
 
 -dontwarn javax.lang.model.**
 -dontwarn javax.tools.**
+# Ad network SDKs used through AdMob mediation (Meta, Unity): keep their classes and AdMob's
+# mediation interfaces intact, or the adapters fail to initialize in release builds.
+-keep class com.google.android.gms.ads.mediation.** { *; }
+-keep class com.unity3d.ads.** { *; }
+-keep class com.unity3d.services.** { *; }
+-dontwarn com.unity3d.**

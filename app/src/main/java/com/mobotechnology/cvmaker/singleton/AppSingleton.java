@@ -235,7 +235,12 @@ public class AppSingleton extends Application implements
         MobileAds.initialize(this, new OnInitializationCompleteListener() {
             @Override
             public void onInitializationComplete(InitializationStatus initializationStatus) {
-                Log.i(TAG, "onInitializationComplete: " + initializationStatus);
+                // one line per ad network (AdMob, Meta, Unity): READY / NOT_READY and why
+                for (java.util.Map.Entry<String, com.google.android.gms.ads.initialization.AdapterStatus> e
+                        : initializationStatus.getAdapterStatusMap().entrySet()) {
+                    Log.i(TAG, "Ad network " + e.getKey() + ": " + e.getValue().getInitializationState()
+                            + " " + e.getValue().getDescription());
+                }
                 loadInterstitialAd();
             }
         });
